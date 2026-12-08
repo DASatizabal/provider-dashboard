@@ -69,7 +69,7 @@ def relabel(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-kpi = relabel(load(str(OUT / "kpi_monthly.csv")))
+kpi = relabel(load(str(OUT / "kpi_monthly.csv"))).drop_duplicates(["run_id", "month"])   # one run was exported twice
 reqlog = relabel(load(str(OUT / "requests_log.csv")))
 rl = relabel(load(str(OUT / "rl_training_log.csv")))
 mc = relabel(load(str(EXP / "monte_carlo.csv")))
@@ -156,13 +156,23 @@ with tab_inputs:
     dist = dist + np.where(saved_exit == ("" if exit_pick == "None" else exit_pick), 0, 1.0)
     closest = SCENARIOS[int(np.argmin(dist))]
     override = st.selectbox("Or pick a saved scenario directly", ["Use the closest match"] + SCENARIOS,
-                            format_func=lambda x: x if x == "Use the closest match" else LAB[x])
+                            format_func=lambda x: x if x == "Use the closest match" else LAB[x], key="scenario_override")
     scenario = closest if override == "Use the closest match" else override
     st.success(f"Showing saved run: **{LAB[scenario]}** with **{policy}**.")
     show = settings.copy()
     show["exitDay"] = show["exitDay"].map(lambda v: "" if pd.isna(v) else str(int(v)))
     show["exitGroup"] = show["exitGroup"].fillna("")
-    st.dataframe(show, hide_index=True, width="stretch")
+
+    def _pick_row():
+        ev_ = st.session_state.get("scen_table")
+        rows_ = (ev_.get("selection", {}).get("rows", []) if isinstance(ev_, dict)
+                 else getattr(getattr(ev_, "selection", None), "rows", []))
+        if rows_:
+            st.session_state["scenario_override"] = SCENARIOS[rows_[0]]
+
+    st.caption("Click a row (left edge) to pick that saved scenario.")
+    st.dataframe(show, hide_index=True, width="stretch", key="scen_table", on_select=_pick_row,
+                 selection_mode="single-row")
 
     st.markdown("#### Step 2 - What if another input changes? (estimate from the sensitivity analysis)")
     WHATIF = {"apptsPerWeekScale": ("Appointments per week scale", 0.5, 2.0, 1.0, 0.25),
@@ -286,12 +296,12 @@ with tab_kpis:
                marker_line_color="#ffffff", marker_line_width=2)
     fp.add_trace(go.Scatter(x=m_sel.month, y=m_sel.active_providers, name="Active providers (right axis)",
                             mode="lines+markers", line=dict(color="#257de0", width=2), yaxis="y2"))
-    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False),
+    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False, tickformat="d"),
                      title=f"Network size and recruiting ({policy})")
     fp.update_xaxes(dtick=1, title="Month")
     fp = style(vline(fp), y_title="Recruits activated")
     fp.update_yaxes(title_text="Active providers", secondary_y=None, selector=dict(overlaying="y"))
-    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False, tickformat=","))
+    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False, tickformat=",d"))
     b.plotly_chart(fp, width="stretch")
 
     # escalation outcomes by specialty (from requests_log)
@@ -381,28 +391,34 @@ with tab_kpis:
     street = c_b.toggle("Street map", value=True, help="Needs internet. Turn off to show the dots on a plain background.")
     play = c_c.button("Play the year", help="Steps through months 1 to 12")
     m1, m2 = st.columns([3, 2])
+    all_specs = sorted(network_state(12).specialty.unique())
+    with m2:
+        sp = st.multiselect("Specialty (the map shows only these)", all_specs, default=all_specs, key="map_spec")
     slot = m1.empty()
     if play:
         for k in range(1, 13):
-            slot.plotly_chart(map_fig(network_state(k), k, street), width="stretch")
+            frame = network_state(k)
+            slot.plotly_chart(map_fig(frame[frame.specialty.isin(sp)], k, street), width="stretch", key=f"play_frame_{k}")
             slot.caption(f"Month {k}")
             time.sleep(0.7)
         mo = 12
-    shown = network_state(mo)
+    shown_all = network_state(mo)
+    shown = shown_all[shown_all.specialty.isin(sp)]
     chosen = st.session_state.get("pick_provider")
     ev = slot.plotly_chart(map_fig(shown, mo, street, selected=chosen), key="netmap", on_select="rerun",
                            selection_mode="points", width="stretch")
     pts = ev.selection.points if (ev is not None and getattr(ev, "selection", None)) else []
     if pts and pts[0].get("customdata"):
         clicked = pts[0]["customdata"][0]
-        if clicked in shown.index and clicked != chosen:
+        if clicked in shown_all.index and clicked != chosen:
             st.session_state["pick_provider"] = clicked
             st.rerun()
-    m1.caption(f"Month {mo}. Click a dot to see that provider. Dots sit in their 1-mile grid cell, as in the model, not at the office address. "
-               "Provider names are made up.")
+    if not sp:
+        m1.warning("No specialty selected, so there are no dots. Pick at least one specialty on the right.")
+    m1.caption(f"Month {mo}: {len(shown)} of {len(shown_all)} providers shown. Click a dot to see that provider. "
+               "Dots sit in their 1-mile grid cell, as in the model, not at the office address. Provider names are made up.")
     with m2:
-        sp = st.multiselect("Specialty", sorted(shown.specialty.unique()), default=sorted(shown.specialty.unique()))
-        options = ["(none)"] + list(shown[shown.specialty.isin(sp)].sort_index().index)
+        options = ["(none)"] + list(shown.sort_index().index)
         cur = st.session_state.get("pick_provider")
         pick = st.selectbox("Provider", options, index=options.index(cur) if cur in options else 0)
         if pick != "(none)" and pick != cur:
@@ -419,7 +435,7 @@ with tab_kpis:
                 st.caption(f"Hours {int(r.open_hour)}:00 to {int(r.close_hour)}:00 - Languages: {r.languages} - "
                            f"Group exit month: {EXIT_MONTH if (EXIT_GROUP and r.group_name == EXIT_GROUP) else 'none'}")
         st.markdown("**All providers** (seats left = new-patient panel seats - members seated on day one - new patients booked since)")
-        tbl = shown[shown.specialty.isin(sp)].reset_index()[["provider_id", "specialty", "group_name", "status", "seats_left", "seats"]]
+        tbl = shown.reset_index()[["provider_id", "specialty", "group_name", "status", "seats_left", "seats"]]
         st.dataframe(tbl.sort_values(["seats_left", "provider_id"]), hide_index=True, height=360, width="stretch")
 
 # --------------------------------------------------------------------------- 3. Scenarios
@@ -454,7 +470,8 @@ with tab_scen:
     comp = pd.DataFrame({"KPI": [labels[k] for k in labels],
                          "Baseline (Nearest provider)": [fmt[k].format(b0[k]) for k in labels],
                          f"Improved ({pol_pick})": [fmt[k].format(b1[k]) for k in labels],
-                         "Change": [f"{b1[k] - b0[k]:+.3f}" for k in labels]})
+                         "Change": [(f"{(b1[k] - b0[k]) * 100:+.1f} pts" if k in ("realized_access", "gave_up_rate")
+                                    else f"{b1[k] - b0[k]:+.2f}") for k in labels]})
     st.dataframe(comp, hide_index=True, width="stretch")
     if len(opt) and opt.feasible.any():
         bo = opt[opt.feasible].sort_values("total_cost").iloc[0]
@@ -465,7 +482,10 @@ with tab_scen:
     st.markdown("#### All scenarios and policies")
     wide = g.pivot(index="scenario", columns="policy", values="mean").reindex(SCENARIOS)[[p_ for p_ in POLICIES if p_ in set(g.policy)]]
     wide.index = [LAB[x] for x in wide.index]
-    st.dataframe(wide.round(4), width="stretch")
+    _f = {"realized_access": "{:.1%}", "gave_up_rate": "{:.2%}", "avg_wait_days": "{:.2f}",
+          "escalations": "{:.0f}", "cost_per_member_month": "${:.2f}"}[metric]
+    st.dataframe(wide.map(_f.format), width="stretch")
+    st.download_button("Download this table (CSV)", wide.round(4).to_csv().encode(), "scenario_policy_means.csv", "text/csv")
 
 # --------------------------------------------------------------------------- 4. RL comparison
 with tab_rl:
@@ -611,7 +631,9 @@ with tab_exp:
                        f"**${best.total_cost:,.0f}**, realized access after the exit **{best.realized_access_after_exit:.1%}**.")
         else:
             st.warning("No design met the access target in these runs.")
-        fo.update_xaxes(title="Realized access after the exit")
+        fo.add_vline(x=0.90, line_dash="dash", line_color="#c0392b", annotation_text="90% target",
+                     annotation_position="top right")
+        fo.update_xaxes(title="Realized access after the exit", tickformat=".0%")
         st.plotly_chart(style(fo, height=360, hover="closest", y_title="Total cost ($)", y_fmt=",.0f"), width="stretch")
         st.dataframe(o.sort_values(["feasible", "total_cost"], ascending=[False, True]).head(10).drop(columns="Result"),
                      hide_index=True, width="stretch")
@@ -663,6 +685,10 @@ with tab_exp:
         st.markdown("**Validation:** outside benchmarks the model was never tuned on.")
         st.dataframe(bench, hide_index=True, width="stretch",
                      column_config={"url": st.column_config.LinkColumn("Source link")})
+        st.caption("Benchmarks come from published studies of provider-directory accuracy and appointment access; "
+                   "the links go to the agency page or a news summary of each study. Our model's share of listed "
+                   "providers with no new-patient appointment (about 77%) is higher than the 51% benchmark, so treat the "
+                   "absolute access levels as indicative and the comparisons between policies as the main result.")
 
 # --------------------------------------------------------------------------- 6. Report
 with tab_report:
@@ -714,3 +740,8 @@ with tab_report:
     st.markdown("- Providers, locations and acceptance status come from public directories; members, panel sizes, seats "
                 "and appointment slots are made up.\n- Distances use a 1-mile grid, not road routing.\n"
                 "- A synthetic model cannot show that a real plan is compliant.\n- Calibration is not validation; see the validation tab.")
+
+st.divider()
+st.caption("CAI4830C group project, Miami Dade College. Synthetic members, panel sizes and appointment slots; providers and "
+           "locations from public directories; provider names are made up. Results are saved runs of the simulation "
+           "model, not live runs. Policy comparison: 4 routing rules (nearest provider, earliest appointment, Q-learning, PPO).")
