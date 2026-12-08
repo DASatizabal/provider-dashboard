@@ -1,0 +1,365 @@
+provider_id,name,specialty,group_name,zip,city,lat,lon,grid_row,grid_col,plans,network_status,in_network,accepting_new,recruitable,excluded,languages,open_hour,close_hour,panel_capacity,panel_size,new_panel_seats,new_appts_per_week
+P0001,Dr. Martinez,primary care,Kendall Medical Group,33186,Miami,25.67986,-80.38723,38,12,,excluded (OIG LEIE),0,0,0,1,English,9,19,1200,931,0,5
+P0002,Dr. Mitchell,primary care,Homestead Medical Group,33030,Homestead,25.48576,-80.50819,52,4,Sunshine,in network,1,1,0,0,English;Spanish,7,19,800,495,2,5
+P0003,Dr. King,primary care,Plantation Medical Group,33317,Fort Lauderdale,26.12082,-80.20521,8,23,Humana;Sunshine,in network,1,1,0,0,English;Spanish,7,17,2000,951,2,5
+P0004,Dr. Navarro,primary care,Hollywood Medical Group,33024,Pembroke Pines,26.01206,-80.24902,15,20,Humana,not contracted,0,1,1,0,English;Spanish,9,18,800,382,0,5
+P0005,Dr. Taylor,primary care,Kendall Medical Group,33176,Miami,25.62936,-80.34918,42,14,Humana,in network,1,1,0,0,English,8,17,2000,1398,4,5
+P0006,Dr. Cabrera,primary care,Kendall Medical Group,33176,Miami,25.68773,-80.34082,38,14,Sunshine,in network,1,1,0,0,English,7,19,2000,1661,2,5
+P0007,Dr. Ruiz,primary care,Pembroke Pines Medical Group,33027,Miramar,25.97574,-80.35824,18,13,Humana,in network,1,1,0,0,English;Spanish,8,19,2000,1670,2,5
+P0008,Dr. Hernandez,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,7,16,1200,659,1,5
+P0009,Dr. Garcia,primary care,Hollywood Medical Group,33024,Hollywood,26.03803,-80.24729,13,20,Humana,in network,1,1,0,0,English;French;Portuguese;Spanish,8,19,1500,1382,5,5
+P0010,Dr. Campbell,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,9,20,2000,1314,4,5
+P0011,Dr. Vega,primary care,Pinecrest Medical Group,33176,Miami,25.68787,-80.33658,38,15,Sunshine,in network,1,1,0,0,English,7,18,800,784,1,5
+P0012,Dr. Salazar,primary care,Hialeah Medical Group,33012,Hialeah,25.8629,-80.31483,26,16,Sunshine,in network,1,1,0,0,English;Spanish,9,16,1200,617,1,5
+P0013,Dr. Suarez,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77732,-80.13735,31,27,,excluded (OIG LEIE),0,0,0,1,English,7,19,1200,1092,0,5
+P0014,Dr. Jones,primary care,Plantation Medical Group,33317,Fort Lauderdale,26.1126,-80.22787,8,21,Sunshine,in network,1,1,0,0,English;French,7,18,1500,1424,4,5
+P0015,Dr. Ortiz,primary care,Pembroke Pines Medical Group,33027,Pembroke Pines,25.98811,-80.34044,17,14,Sunshine,in network,1,1,0,0,English;Spanish,9,17,1500,1353,2,5
+P0016,Dr. Sandoval,primary care,Hialeah Medical Group,33012,Hialeah,25.86622,-80.30084,25,17,Humana,in network,1,1,0,0,English;Spanish,8,19,2000,1789,4,5
+P0017,Dr. Miranda,primary care,Miami Beach Medical Group,33139,Miami Beach,25.7829,-80.14138,31,27,Humana,in network,1,1,0,0,English;Spanish,9,18,1200,778,3,5
+P0018,Dr. Moore,primary care,Miramar Medical Group,33024,Pembroke Pines,26.00923,-80.27851,15,18,Humana,not contracted,0,1,1,0,English;Spanish,9,19,800,673,0,5
+P0019,Dr. Pacheco,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.97478,-80.35837,18,13,Sunshine,in network,1,1,0,0,English,9,18,800,614,5,5
+P0020,Dr. Rocha,primary care,The Hammocks Medical Group,33186,Miami,25.64309,-80.41277,41,10,Sunshine,in network,1,1,0,0,English,7,17,2000,1366,2,5
+P0021,Dr. Lima,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,7,20,1200,1195,4,5
+P0022,Dr. Morales,primary care,The Hammocks Medical Group,33186,Miami,25.64309,-80.41277,41,10,Sunshine,in network,1,1,0,0,English;Haitian Creole;Spanish,7,18,1500,914,1,5
+P0023,Dr. Williams,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English,8,17,1500,1015,5,5
+P0024,Dr. Louis,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,8,17,2000,1893,5,5
+P0025,Dr. Jackson,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English,9,16,800,487,4,5
+P0026,Dr. Walker,primary care,Hialeah Medical Group,33012,Hialeah,25.86182,-80.28284,26,18,Humana,not contracted,0,1,1,0,English;Spanish,7,18,800,427,0,5
+P0027,Dr. Moise,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,7,17,1500,930,3,5
+P0028,Dr. Price,primary care,The Hammocks Medical Group,33186,Miami,25.68478,-80.41392,38,10,Humana,in network,1,1,0,0,English;Spanish,8,20,1200,1041,2,5
+P0029,Dr. Castro,primary care,Miami Gardens Medical Group,33015,Hialeah,25.9419,-80.3075,20,16,Humana,in network,1,1,0,0,English;Spanish,8,20,2000,1845,5,5
+P0030,Dr. Rios,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.97478,-80.35837,18,13,Sunshine,in network,1,1,0,0,English,9,18,800,410,4,5
+P0031,Dr. Thomas,primary care,Kendall Medical Group,33176,Miami,25.6871,-80.3648,38,13,Humana,in network,1,1,0,0,English;Spanish,7,17,1200,950,2,5
+P0032,Dr. Lopez,primary care,Westchester Medical Group,33155,Miami,25.7414,-80.2951,34,17,Humana,not contracted,0,1,1,0,English;Spanish,8,18,2000,1524,0,5
+P0033,Dr. Fuentes,primary care,Miramar Medical Group,33025,Hollywood,25.97896,-80.29448,18,17,Humana;Sunshine,not contracted,0,1,1,0,English,9,16,2000,1635,0,5
+P0034,Dr. Ramos,primary care,The Hammocks Medical Group,33186,Miami,25.68349,-80.41656,38,10,Sunshine,in network,1,1,0,0,English;Spanish,8,19,800,655,3,5
+P0035,Dr. Miller,primary care,Westchester Medical Group,33155,Miami,25.73402,-80.29253,34,17,Humana,in network,1,1,0,0,English;Spanish,9,17,2000,1955,3,5
+P0036,Dr. Wright,primary care,Westchester Medical Group,33155,Miami,25.7414,-80.2951,34,17,Humana,in network,1,1,0,0,English,8,20,800,512,5,5
+P0037,Dr. Laurent,primary care,Kendall Medical Group,33176,Miami,25.6299,-80.33953,42,14,Humana,in network,1,1,0,0,English;Spanish,7,17,800,491,4,5
+P0038,Dr. Evans,primary care,Pembroke Pines West Medical Group,33029,Pembroke Pines,26.00779,-80.39351,16,11,Humana,in network,1,1,0,0,English;Spanish,9,17,2000,1539,4,5
+P0039,Dr. Diaz,primary care,Hialeah Medical Group,33012,Hialeah,25.86716,-80.30586,25,17,Humana,in network,1,1,0,0,English;Spanish,8,20,800,548,4,5
+P0040,Dr. Turner,primary care,The Hammocks Medical Group,33186,Miami,25.65621,-80.40202,40,11,Humana,in network,1,1,0,0,English;French;Spanish,7,17,1200,852,2,5
+P0041,Dr. Ibarra,primary care,Plantation Medical Group,33317,Plantation,26.12943,-80.20178,7,23,Humana,not contracted,0,1,1,0,English;Spanish,7,19,800,390,0,5
+P0042,Dr. Sanchez,primary care,Pembroke Pines Medical Group,33027,Miramar,25.97574,-80.35824,18,13,Humana,in network,1,1,0,0,English;Spanish,7,19,1500,797,2,5
+P0043,Dr. Soto,primary care,Pinecrest Medical Group,33156,Miami,25.67811,-80.30223,38,17,,excluded (OIG LEIE),0,0,0,1,English,7,17,800,771,0,5
+P0044,Dr. Rivera,primary care,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.18861,-80.15732,3,26,,excluded (OIG LEIE),0,0,0,1,English,9,17,1200,585,0,5
+P0045,Dr. Anderson,primary care,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,not contracted,0,1,1,0,English,8,18,1200,929,0,5
+P0046,Dr. Jimenez,primary care,Pembroke Pines Medical Group,33027,Pembroke Pines,25.98811,-80.34044,17,14,Sunshine,in network,1,1,0,0,English;Spanish,7,19,1500,1297,1,5
+P0047,Dr. Baptiste,primary care,Homestead Medical Group,33030,Homestead,25.48332,-80.47849,52,6,Humana,not contracted,0,1,1,0,English;Amharic;French;Haitian Creole,7,20,1200,547,0,5
+P0048,Dr. Valdez,primary care,Plantation Medical Group,33317,Plantation,26.10748,-80.23951,9,21,,excluded (OIG LEIE),0,0,0,1,English,7,17,800,458,0,5
+P0049,Dr. Pierre,primary care,Westchester Medical Group,33155,Miami,25.74254,-80.29521,34,17,Sunshine,in network,1,1,0,0,English;Spanish,9,18,1200,788,4,5
+P0050,Dr. White,primary care,Hialeah Medical Group,33012,Hialeah,25.85393,-80.31905,26,16,Humana,in network,1,1,0,0,English;Spanish,8,17,1200,874,3,5
+P0051,Dr. Ribeiro,primary care,Pinecrest Medical Group,33156,Miami,25.68446,-80.33446,38,15,Humana,in network,1,1,0,0,English;Spanish,7,18,1200,765,3,5
+P0052,Dr. Foster,primary care,Miami Beach Medical Group,33014,Miami Beach,25.81383,-80.12282,29,28,,excluded (OIG LEIE),0,0,0,1,English,9,19,1500,1210,0,5
+P0053,Dr. Luna,primary care,Little Havana Medical Group,33135,Miami,25.76834,-80.24987,32,20,,excluded (OIG LEIE),0,0,0,1,English,9,19,1200,689,0,5
+P0054,Dr. Johnson,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Spanish,7,17,1200,556,2,5
+P0055,Dr. Scott,primary care,Kendall Medical Group,33176,Miami,25.6299,-80.33953,42,14,Humana,in network,1,1,0,0,English;Farsi;Spanish,9,17,2000,901,2,5
+P0056,Dr. Desir,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91188,-80.31973,22,16,Humana,in network,1,1,0,0,English,9,17,1200,768,4,5
+P0057,Dr. Gomes,primary care,Westchester Medical Group,33155,Miami,25.74656,-80.28994,34,18,,excluded (OIG LEIE),0,0,0,1,English,7,16,1200,778,0,5
+P0058,Dr. Carvalho,primary care,Miramar Medical Group,33025,Hollywood,25.9807,-80.26299,17,19,Humana;Sunshine,in network,1,1,0,0,English;Spanish,9,17,800,777,2,5
+P0059,Dr. Delgado,primary care,Hollywood Medical Group,33024,Hollywood,26.02835,-80.24874,14,20,Sunshine,in network,1,1,0,0,English;Spanish,8,19,1500,711,1,5
+P0060,Dr. Green,primary care,Miami Gardens Medical Group,33015,Hialeah,25.93242,-80.30136,21,17,,excluded (OIG LEIE),0,0,0,1,English,8,17,1500,1112,0,5
+P0061,Dr. Coleman,primary care,The Hammocks Medical Group,33186,Miami,25.68349,-80.41656,38,10,Sunshine,in network,1,1,0,0,English,7,17,1500,1151,4,5
+P0062,Dr. Adams,primary care,Miramar Medical Group,33025,Hollywood,25.9807,-80.26299,17,19,Sunshine,in network,1,1,0,0,English;Spanish,7,18,800,667,2,5
+P0063,Dr. Guerrero,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Spanish,9,17,1200,961,2,5
+P0064,Dr. Gonzalez,primary care,Plantation Medical Group,33317,Fort Lauderdale,26.12537,-80.20335,7,23,Sunshine,in network,1,1,0,0,English;Spanish,9,17,1200,545,3,5
+P0065,Dr. Acosta,primary care,Hollywood Medical Group,33024,Pembroke Pines,26.01533,-80.24847,15,20,Humana,in network,1,1,0,0,English;Spanish,7,20,2000,1595,5,5
+P0066,Dr. Rodriguez,primary care,Plantation Medical Group,33317,Plantation,26.12943,-80.20178,7,23,Humana,in network,1,1,0,0,English;Spanish,7,16,1200,752,2,5
+P0067,Dr. Aguilar,primary care,Miramar Medical Group,33024,Hollywood,26.0084,-80.27915,15,18,Sunshine,not contracted,0,1,1,0,English;Spanish,8,17,1200,1050,0,5
+P0068,Dr. Fernandez,primary care,Homestead Medical Group,33030,Homestead,25.47637,-80.47722,52,6,Humana,in network,1,1,0,0,English;Spanish,9,18,1200,664,4,5
+P0069,Dr. Figueroa,primary care,Westchester Medical Group,33155,Miami,25.74254,-80.29521,34,17,Sunshine,in network,1,1,0,0,English,9,17,2000,1687,5,5
+P0070,Dr. Toussaint,primary care,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,in network,1,1,0,0,English;Spanish,9,17,1500,1191,4,5
+P0071,Dr. Martins,primary care,Kendall Medical Group,33176,Miami,25.68651,-80.37083,38,13,Humana,in network,1,1,0,0,English;Spanish,8,17,2000,1617,3,5
+P0072,Dr. Nelson,primary care,Hialeah Gardens Medical Group,33014,Miami Lakes,25.9112,-80.29586,22,17,Humana,not contracted,0,1,1,0,English;Spanish,7,17,1200,656,0,5
+P0073,Dr. Cortes,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,not contracted,0,1,1,0,English;Haitian Creole;Spanish,9,19,2000,1636,0,5
+P0074,Dr. Lewis,primary care,Plantation Medical Group,33317,Plantation,26.1268,-80.20352,7,23,Humana,in network,1,1,0,0,English;French;Spanish;Tamil,9,17,2000,1710,4,5
+P0075,Dr. Castillo,primary care,Hialeah Medical Group,33012,Hialeah,25.87706,-80.32178,25,16,Sunshine,in network,1,1,0,0,English;Spanish,8,17,1500,1078,3,5
+P0076,Dr. Gutierrez,primary care,Homestead Medical Group,33030,Homestead,25.47385,-80.47638,52,6,Sunshine,in network,1,1,0,0,English;Spanish,8,17,1500,955,2,5
+P0077,Dr. Beaumont,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,not contracted,0,1,1,0,English;Spanish,7,20,2000,1083,0,5
+P0078,Dr. Wilson,primary care,Little Havana Medical Group,33135,Miami,25.77153,-80.22518,32,22,Humana,in network,1,0,0,0,English;Spanish,8,16,2000,1218,0,5
+P0079,Dr. Bennett,primary care,Hollywood Medical Group,33024,Hollywood,26.02467,-80.24657,14,20,Humana,not contracted,0,1,1,0,English;Spanish,7,19,1200,1044,0,5
+P0080,Dr. Molina,primary care,Hialeah Medical Group,33012,Hialeah,25.85608,-80.32113,26,16,Humana,in network,1,1,0,0,English;Spanish,8,17,1500,1012,4,5
+P0081,Dr. Oliveira,primary care,Pinecrest Medical Group,33176,Miami,25.68787,-80.33658,38,15,Sunshine,in network,1,1,0,0,English,7,20,1200,1003,2,5
+P0082,Dr. Carter,primary care,Little Havana Medical Group,33135,Miami,25.77152,-80.22745,32,21,Humana,in network,1,1,0,0,English;Spanish,8,17,800,685,1,5
+P0083,Dr. Vargas,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91188,-80.31973,22,16,Humana,in network,1,1,0,0,English;Spanish,7,16,1200,984,2,5
+P0084,Dr. Torres,primary care,Pinecrest Medical Group,33176,Miami,25.68787,-80.33658,38,15,Sunshine,in network,1,1,0,0,English,9,17,2000,1640,1,5
+P0085,Dr. Mendoza,primary care,Hialeah Medical Group,33012,Hialeah,25.86737,-80.31075,25,16,Sunshine,in network,1,1,0,0,English;Spanish,8,17,2000,1571,2,5
+P0086,Dr. Clark,primary care,The Hammocks Medical Group,33186,Miami,25.68478,-80.41392,38,10,Humana,in network,1,1,0,0,English;Spanish,9,18,2000,1470,4,5
+P0087,Dr. Espinoza,primary care,Hollywood Medical Group,33024,Hollywood,26.03078,-80.24894,14,20,Sunshine,in network,1,1,0,0,English;Spanish,7,18,2000,1117,5,5
+P0088,Dr. Smith,primary care,Miami Beach Medical Group,33139,Miami Beach,25.79164,-80.13918,30,27,Humana,in network,1,1,0,0,English,7,18,1500,1370,1,5
+P0089,Dr. Hill,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Portuguese;Spanish,7,16,2000,1960,4,5
+P0090,Dr. Etienne,primary care,Pembroke Pines West Medical Group,33029,Pembroke Pines,26.01081,-80.39603,15,11,Humana,in network,1,1,0,0,English;Spanish,8,18,800,565,3,5
+P0091,Dr. Medina,primary care,Pembroke Pines Medical Group,33027,Miramar,25.97574,-80.35824,18,13,Humana,in network,1,1,0,0,English,7,17,1200,1155,1,5
+P0092,Dr. Hall,primary care,Westchester Medical Group,33155,Miami,25.75304,-80.28739,33,18,,excluded (OIG LEIE),0,0,0,1,English,9,20,800,799,0,5
+P0093,Dr. Harris,primary care,Miramar Medical Group,33025,Miramar,25.98932,-80.26379,17,19,,excluded (OIG LEIE),0,0,0,1,English,9,18,2000,1434,0,5
+P0094,Dr. Chavez,primary care,Pinecrest Medical Group,33176,Miami,25.68791,-80.33439,38,15,Humana,in network,1,1,0,0,English;Spanish,9,18,1500,1272,2,5
+P0095,Dr. Moreno,primary care,Westchester Medical Group,33155,Miami,25.7414,-80.2951,34,17,Humana,in network,1,0,0,0,English;Spanish,7,19,2000,1608,0,5
+P0096,Dr. Costa,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Spanish,8,18,1200,696,1,5
+P0097,Dr. Hughes,primary care,Westchester Medical Group,33155,Miami,25.74254,-80.29521,34,17,Sunshine,in network,1,1,0,0,English,8,18,1200,571,2,5
+P0098,Dr. Reyes,primary care,Westchester Medical Group,33155,Miami,25.73601,-80.29157,34,17,,excluded (OIG LEIE),0,0,0,1,English,8,17,1500,1049,0,5
+P0099,Dr. Phillips,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Spanish,8,18,1500,1324,2,5
+P0100,Dr. Perez,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91188,-80.31973,22,16,Humana,in network,1,1,0,0,English;Spanish,9,17,1200,754,2,5
+P0101,Dr. Almeida,primary care,Little Havana Medical Group,33135,Miami,25.77153,-80.22518,32,22,Humana,in network,1,0,0,0,English;German;Spanish,9,16,1200,1057,0,5
+P0102,Dr. Joseph,primary care,Miami Gardens Medical Group,33014,Hialeah,25.91331,-80.30927,22,16,Sunshine,in network,1,1,0,0,English;Spanish,7,19,1500,1215,4,5
+P0103,Dr. Augustin,primary care,Hialeah Medical Group,33012,Hialeah,25.86716,-80.30586,25,17,Humana,not contracted,0,1,1,0,English;Spanish,7,16,800,666,0,5
+P0104,Dr. Baker,primary care,Westchester Medical Group,33155,Miami,25.74254,-80.29521,34,17,Sunshine,in network,1,1,0,0,English;Spanish,7,18,800,485,1,5
+P0105,Dr. Davis,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,not contracted,0,1,1,0,English;Spanish,8,16,800,566,0,5
+P0106,Dr. Brown,primary care,Homestead Medical Group,33030,Homestead,25.47637,-80.47722,52,6,Humana,in network,1,1,0,0,English;Spanish,8,17,800,439,2,5
+P0107,Dr. Allen,primary care,Hialeah Medical Group,33012,Hialeah,25.86138,-80.31616,26,16,Humana,in network,1,1,0,0,English;Spanish,9,19,800,468,1,5
+P0108,Dr. Alvarez,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.97478,-80.35837,18,13,Sunshine,not contracted,0,1,1,0,English,7,16,800,399,0,5
+P0109,Dr. Roberts,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,7,18,800,415,4,5
+P0110,Dr. Ferreira,primary care,Miami Gardens Medical Group,33014,Hialeah,25.91331,-80.30927,22,16,Sunshine,in network,1,1,0,0,English;Spanish,7,18,2000,1131,2,5
+P0111,Dr. Charles,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,not contracted,0,1,1,0,English;Spanish,7,19,800,615,0,5
+P0112,Dr. Cruz,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,not contracted,0,1,1,0,English;Spanish,7,16,1500,1038,0,5
+P0113,Dr. Pereira,primary care,Kendall Medical Group,33176,Miami,25.6299,-80.33953,42,14,Humana,in network,1,1,0,0,English;Spanish,7,18,800,477,4,5
+P0114,Dr. Santos,primary care,Westchester Medical Group,33155,Miami,25.7414,-80.2951,34,17,Humana,in network,1,1,0,0,English;Spanish,9,17,2000,1847,2,5
+P0115,Dr. Silva,primary care,Westchester Medical Group,33155,Miami,25.74185,-80.29314,34,17,Sunshine,not contracted,0,1,1,0,English;Spanish,9,17,800,591,0,5
+P0116,Dr. Herrera,primary care,Hialeah Medical Group,33012,Hialeah,25.86795,-80.31131,25,16,Humana,in network,1,1,0,0,English,9,17,1500,1436,1,5
+P0117,Dr. Young,primary care,Westchester Medical Group,33155,Miami,25.73779,-80.31119,34,16,Sunshine,in network,1,1,0,0,English;Spanish,8,17,1500,1198,5,5
+P0118,Dr. Dupont,primary care,Homestead Medical Group,33030,Homestead,25.48455,-80.47415,52,6,Sunshine,in network,1,1,0,0,English;Spanish,8,17,2000,917,1,5
+P0119,Dr. Romero,primary care,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English,9,16,1500,1428,1,5
+P0120,Dr. Rojas,primary care,Hialeah Gardens Medical Group,33014,Hialeah,25.89251,-80.30702,23,16,,excluded (OIG LEIE),0,0,0,1,English,7,17,1500,1382,0,5
+P0121,Dr. Ramirez,primary care,Hialeah Medical Group,33012,Hialeah,25.86611,-80.30111,25,17,Humana;Sunshine,in network,1,1,0,0,English;Spanish,8,18,2000,1598,1,5
+P0122,Dr. Guerrero-Dupont,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,not contracted,0,1,1,0,English;Spanish,9,17,2000,1488,0,5
+P0123,Dr. Martinez-Romero,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,8,16,1200,838,5,5
+P0124,Dr. Walker-Williams,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,7,17,2000,1430,4,5
+P0125,Dr. Espinoza-Guerrero,primary care,Miami Gardens Medical Group,33014,Hialeah,25.91331,-80.30927,22,16,Humana;Sunshine,in network,1,1,0,0,English;Spanish,8,17,2000,1746,4,5
+P0126,Dr. Guerrero-Young,primary care,Hialeah Medical Group,33012,Hialeah,25.86651,-80.31958,25,16,Sunshine,in network,1,1,0,0,English;Spanish,9,18,1500,1098,5,5
+P0127,Dr. Chavez-Turner,primary care,Homestead Medical Group,33030,Homestead,25.47385,-80.47638,52,6,Sunshine,not contracted,0,1,1,0,English;Spanish,7,19,2000,1093,0,5
+P0128,Dr. Jackson-Castro,primary care,Miramar Medical Group,33025,Hollywood,25.97896,-80.29448,18,17,Sunshine,in network,1,1,0,0,English;Spanish,8,18,800,385,1,5
+P0129,Dr. Adams-Valdez,primary care,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Sunshine,in network,1,1,0,0,English,7,18,1500,779,5,5
+P0130,Dr. Sanchez-Phillips,primary care,Pembroke Pines West Medical Group,33029,Miramar,25.98974,-80.37198,17,12,Humana,in network,1,1,0,0,English,7,16,1500,882,2,5
+P0131,Dr. Mendoza-Vega,primary care,Westchester Medical Group,33155,Miami,25.74251,-80.31456,34,16,,excluded (OIG LEIE),0,0,0,1,English,9,20,2000,1304,0,5
+P0132,Dr. Phillips-Mitchell,primary care,Hialeah Medical Group,33012,Hialeah,25.85608,-80.32113,26,16,Humana,in network,1,1,0,0,English;Spanish,8,17,800,752,4,5
+P0133,Dr. Almeida-Baptiste,primary care,Westchester Medical Group,33155,Miami,25.74841,-80.31239,33,16,Humana,in network,1,1,0,0,English;Spanish,7,17,2000,1162,3,5
+P0134,Dr. Allen-Price,primary care,Miramar Medical Group,33025,Hollywood,25.97896,-80.29448,18,17,Sunshine,in network,1,1,0,0,English;Spanish,8,17,800,500,2,5
+P0135,Dr. Jones-Molina,primary care,Little Havana Medical Group,33135,Miami,25.77192,-80.227,32,21,Humana,in network,1,1,0,0,English,7,16,1200,687,5,5
+P0136,Dr. Mitchell-Alvarez,primary care,Homestead Medical Group,33030,Homestead,25.47922,-80.47659,52,6,Humana,in network,1,1,0,0,English;Spanish,9,18,1500,1125,1,5
+P0137,Dr. Rojas-Dupont,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Spanish,9,17,1200,947,5,5
+P0138,Dr. Cabrera-Lewis,primary care,Pinecrest Medical Group,33156,Miami,25.68591,-80.3111,38,16,,excluded (OIG LEIE),0,0,0,1,English,7,17,2000,1485,0,5
+P0139,Dr. Miller-Cortes,primary care,Pinecrest Medical Group,33156,Miami,25.6509,-80.29722,40,17,,excluded (OIG LEIE),0,0,0,1,English,7,16,2000,1947,0,5
+P0140,Dr. Pereira-Cortes,primary care,Kendall Medical Group,33176,Miami,25.68615,-80.35048,38,14,Sunshine,not contracted,0,1,1,0,English;Spanish,9,20,800,797,0,5
+P0141,Dr. Price-Wright,primary care,Hialeah Medical Group,33012,Hialeah,25.86611,-80.30112,25,17,,excluded (OIG LEIE),0,0,0,1,English,9,18,1200,1092,0,5
+P0142,Dr. Ruiz-Anderson,primary care,Miami Beach Medical Group,33139,Miami Beach,25.79164,-80.13918,30,27,Humana,in network,1,0,0,0,English,9,20,800,714,0,5
+P0143,Dr. Salazar-Fuentes,primary care,Westchester Medical Group,33155,Miami,25.72111,-80.29838,35,17,,excluded (OIG LEIE),0,0,0,1,English,9,19,1500,976,0,5
+P0144,Dr. Oliveira-Scott,primary care,Little Havana Medical Group,33135,Miami,25.76972,-80.23866,32,21,Humana,not contracted,0,1,1,0,English;Spanish,9,19,2000,1537,0,5
+P0145,Dr. Ferreira-Costa,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.97478,-80.35837,18,13,Sunshine,in network,1,1,0,0,English,8,17,1500,964,2,5
+P0146,Dr. Roberts-Beaumont,primary care,Pembroke Pines Medical Group,33029,Miramar,25.99004,-80.36887,17,13,Humana,in network,1,1,0,0,English,9,16,800,705,4,5
+P0147,Dr. Toussaint-Rocha,primary care,Pembroke Pines West Medical Group,33027,Pembroke Pines,25.99823,-80.37567,16,12,,excluded (OIG LEIE),0,0,0,1,English,9,17,800,435,0,5
+P0148,Dr. Navarro-King,primary care,Little Havana Medical Group,33135,Miami,25.77153,-80.22518,32,22,Humana,in network,1,1,0,0,English;French,7,17,800,455,5,5
+P0149,Dr. Fernandez-Jackson,primary care,Plantation Medical Group,33317,Fort Lauderdale,26.12638,-80.20424,7,23,Sunshine,in network,1,1,0,0,English;Spanish,7,18,1200,565,1,5
+P0150,Dr. Scott-Pierre,primary care,Pembroke Pines Medical Group,33027,Miramar,25.97574,-80.35824,18,13,Humana,in network,1,1,0,0,English;Spanish,8,16,1500,1177,5,5
+P0151,Dr. Jimenez-Ramirez,primary care,Westchester Medical Group,33155,Miami,25.73504,-80.33193,34,15,,excluded (OIG LEIE),0,0,0,1,English,9,16,800,662,0,5
+P0152,Dr. Phillips-King,primary care,Miramar Medical Group,33025,Miramar,25.97856,-80.30463,18,17,Humana,not contracted,0,1,1,0,English;Spanish,9,18,2000,903,0,5
+P0153,Dr. Herrera-Sandoval,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,7,16,1200,877,4,5
+P0154,Dr. Gonzalez-Nelson,primary care,Miami Beach Medical Group,33139,Miami Beach,25.79164,-80.13918,30,27,Humana,in network,1,1,0,0,English;Spanish;Tagalog,8,16,1500,985,4,5
+P0155,Dr. Suarez-Herrera,primary care,Pinecrest Medical Group,33156,Miami,25.67016,-80.32341,39,15,,excluded (OIG LEIE),0,0,0,1,English,9,16,1500,1328,0,5
+P0156,Dr. Ruiz-Jones,primary care,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,in network,1,1,0,0,English,7,18,1500,707,1,5
+P0157,Dr. Rodriguez-Turner,primary care,Kendall Medical Group,33176,Miami,25.67023,-80.36978,39,13,,excluded (OIG LEIE),0,0,0,1,English,9,16,1200,572,0,5
+P0158,Dr. Soto-Rocha,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Abkhazian;French;Haitian Creole;Spanish,7,16,1200,949,4,5
+P0159,Dr. Moore-White,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.96219,-80.3475,19,14,,excluded (OIG LEIE),0,0,0,1,English,7,17,1200,930,0,5
+P0160,Dr. Mitchell-Cortes,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,not contracted,0,1,1,0,English;Spanish,7,18,800,725,0,5
+P0161,Dr. Santos-Medina,primary care,Pembroke Pines Medical Group,33027,Hollywood,25.97478,-80.35837,18,13,Humana;Sunshine,not contracted,0,1,1,0,English;Spanish,9,17,1200,930,0,5
+P0162,Dr. Louis-Pereira,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,9,16,2000,1944,4,5
+P0163,Dr. Pereira-Perez,primary care,Kendall Medical Group,33176,Miami,25.68661,-80.35061,38,14,Humana,in network,1,1,0,0,English;French,7,19,2000,1245,3,5
+P0164,Dr. Beaumont-Espinoza,primary care,Hialeah Medical Group,33012,Hialeah,25.85393,-80.31905,26,16,Humana,in network,1,1,0,0,English;Spanish,8,19,2000,1337,1,5
+P0165,Dr. King-Lopez,primary care,Miami Beach Medical Group,33139,Miami Beach,25.79164,-80.13918,30,27,Humana,not contracted,0,0,1,0,English;German;Spanish,7,16,1200,1185,0,5
+P0166,Dr. Adams-Lopez,primary care,Westchester Medical Group,33155,Miami,25.74911,-80.30711,33,16,,excluded (OIG LEIE),0,0,0,1,English,9,17,1200,610,0,5
+P0167,Dr. Rojas-Hernandez,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,in network,1,1,0,0,English;Spanish,9,16,800,710,2,5
+P0168,Dr. Gomes-Baptiste,primary care,Plantation Medical Group,33317,Fort Lauderdale,26.1126,-80.22787,8,21,Sunshine,in network,1,1,0,0,English;Spanish,9,18,1200,547,5,5
+P0169,Dr. Harris-Ramirez,primary care,Miami Gardens Medical Group,33015,Hialeah,25.94119,-80.29979,20,17,Humana,in network,1,1,0,0,English;Spanish,8,17,1500,1076,1,5
+P0170,Dr. Beaumont-Morales,primary care,Westchester Medical Group,33155,Miami,25.74155,-80.29506,34,17,Humana,in network,1,1,0,0,English;Gujarati;Hindi;Marathi;Spanish,7,20,1200,641,4,5
+P0171,Dr. Castro-King,primary care,Pembroke Pines West Medical Group,33029,Hollywood,26.00533,-80.38374,16,12,Sunshine,not contracted,0,1,1,0,English;Spanish,7,19,1500,1169,0,5
+P0172,Dr. Ibarra-Chavez,primary care,Hialeah Medical Group,33012,Hialeah,25.86716,-80.30586,25,17,Humana,in network,1,1,0,0,English;Spanish,9,18,800,711,5,5
+P0173,Dr. Martinez-Augustin,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,8,16,1200,561,1,5
+P0174,Dr. Chavez-Cruz,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.91417,-80.30871,22,16,Humana,in network,1,1,0,0,English;Haitian Creole;Yoruba,7,19,1200,648,2,5
+P0175,Dr. Acosta-Cortes,primary care,Hialeah Medical Group,33012,Hialeah,25.86138,-80.31616,26,16,Humana,not contracted,0,1,1,0,English;Spanish,9,18,1200,766,0,5
+P0176,Dr. Rodriguez-Hernandez,primary care,Homestead Medical Group,33030,Homestead,25.48367,-80.47495,52,6,Sunshine,in network,1,1,0,0,English;Haitian Creole;Spanish,7,18,800,472,4,5
+P0177,Dr. Santos-Coleman,primary care,Miramar Medical Group,33025,Miramar,25.97983,-80.26288,17,19,Humana,in network,1,1,0,0,English;Spanish,9,16,1200,792,1,5
+P0178,Dr. Rocha-Desir,primary care,Westchester Medical Group,33155,Miami,25.73051,-80.30055,35,17,,excluded (OIG LEIE),0,0,0,1,English,7,18,2000,1947,0,5
+P0179,Dr. Torres-Fuentes,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.90748,-80.31377,22,16,,excluded (OIG LEIE),0,0,0,1,English,8,19,2000,1011,0,5
+P0180,Dr. Allen-Romero,primary care,Pembroke Pines Medical Group,33027,Miramar,25.97574,-80.35824,18,13,Humana,in network,1,1,0,0,English,7,20,1200,819,4,5
+P0181,Dr. Carvalho-Joseph,primary care,Miami Gardens Medical Group,33015,Hialeah,25.94248,-80.34157,20,14,Sunshine,not contracted,0,1,1,0,English;Spanish,9,18,1200,841,0,5
+P0182,Dr. Pacheco-Cortes,primary care,Westchester Medical Group,33155,Miami,25.74799,-80.30191,33,17,Sunshine,in network,1,1,0,0,English,8,17,1500,906,4,5
+P0183,Dr. Santos-Vargas,primary care,Miramar Medical Group,33027,Hollywood,25.97918,-80.31748,17,16,Sunshine,in network,1,1,0,0,English;Spanish,8,17,1200,723,4,5
+P0184,Dr. Carvalho-Aguilar,primary care,Little Havana Medical Group,33135,Miami,25.77198,-80.25221,32,20,Sunshine,in network,1,0,0,0,English;Spanish,8,18,1500,1264,0,5
+P0185,Dr. Baker-Ruiz,primary care,Miami Beach Medical Group,33139,Miami Beach,25.77722,-80.1412,31,27,Humana,not contracted,0,1,1,0,English,9,20,1200,947,0,5
+P0186,Dr. Figueroa-Rodriguez,primary care,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.18653,-80.19679,3,23,Sunshine,in network,1,1,0,0,English;French;Haitian Creole;Spanish,7,18,2000,1794,2,5
+P0187,Dr. Delgado-Jones,primary care,Hialeah Medical Group,33012,Hialeah,25.86667,-80.30668,25,17,Humana;Sunshine,in network,1,1,0,0,English;Spanish,7,17,1500,1009,4,5
+P0188,Dr. Torres-Gutierrez,primary care,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,7,16,2000,1567,4,5
+P0189,Dr. Ribeiro-Vega,primary care,Little Havana Medical Group,33135,Miami,25.7711,-80.24577,32,20,,excluded (OIG LEIE),0,0,0,1,English,9,18,2000,1882,0,5
+P0190,Dr. Vargas-Medina,primary care,Miami Gardens Medical Group,33014,Miami Lakes,25.92348,-80.31989,21,16,,excluded (OIG LEIE),0,0,0,1,English,9,19,1200,1101,0,5
+P0191,Dr. Beaumont-Silva,cardiology,Hialeah Medical Group,33012,Hialeah,25.86749,-80.31283,25,16,Humana;Sunshine,in network,1,1,0,0,English;Spanish,8,16,700,669,3,3
+P0192,Dr. Fuentes-Dupont,cardiology,Miami Gardens Medical Group,33014,Miami Lakes,25.91052,-80.30921,22,16,Humana,in network,1,1,0,0,English;Spanish,7,17,500,298,1,3
+P0193,Dr. Delgado-Herrera,cardiology,Miami Gardens Medical Group,33014,Miami Lakes,25.91052,-80.30921,22,16,Humana,in network,1,1,0,0,English;Spanish,9,20,300,297,2,3
+P0194,Dr. Baker-White,cardiology,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,not contracted,0,1,1,0,English;Amharic,9,17,700,629,0,3
+P0195,Dr. Brown-Etienne,cardiology,Hollywood Medical Group,33024,Pembroke Pines,26.0292,-80.24879,14,20,Humana,in network,1,1,0,0,English;Gujarati;Hindi;Spanish,9,17,500,443,3,3
+P0196,Dr. Luna-Nelson,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,not contracted,0,1,1,0,English;Spanish,9,17,700,572,0,3
+P0197,Dr. Scott-Jackson,cardiology,The Hammocks Medical Group,33186,Miami,25.65542,-80.41206,40,10,Humana,in network,1,1,0,0,English;Spanish;Urdu,7,17,300,297,0,3
+P0198,Dr. Johnson-Chavez,cardiology,The Hammocks Medical Group,33186,Miami,25.65542,-80.41206,40,10,Humana,in network,1,1,0,0,English;Spanish,9,16,700,485,2,3
+P0199,Dr. Rodriguez-Vargas,cardiology,Hollywood Medical Group,33024,Pembroke Pines,26.02888,-80.2482,14,20,Humana,in network,1,1,0,0,English;Spanish,8,18,300,257,2,3
+P0200,Dr. Scott-Luna,cardiology,Kendall Medical Group,33176,Miami,25.68773,-80.34082,38,14,Sunshine,not contracted,0,1,1,0,English,8,18,700,584,0,3
+P0201,Dr. Mitchell-Romero,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,7,18,500,426,2,3
+P0202,Dr. Martinez-Roberts,cardiology,The Hammocks Medical Group,33186,Miami,25.65542,-80.41206,40,10,Humana,in network,1,1,0,0,English;Spanish,8,18,700,604,1,3
+P0203,Dr. Pacheco-Jackson,cardiology,Hollywood Medical Group,33024,Pembroke Pines,26.02888,-80.2482,14,20,Humana,in network,1,1,0,0,English;Spanish,9,16,500,277,1,3
+P0204,Dr. Hernandez-Joseph,cardiology,Homestead Medical Group,33030,Homestead,25.48696,-80.47685,51,6,Humana,in network,1,1,0,0,English;Spanish,8,16,300,192,1,3
+P0205,Dr. Davis-Ibarra,cardiology,Kendall Medical Group,33176,Miami,25.63041,-80.34463,42,14,Humana,not contracted,0,1,1,0,English;Burmese;Malayalam;Tamil,9,16,300,199,0,3
+P0206,Dr. Hughes-Delgado,cardiology,Westchester Medical Group,33155,Miami,25.73369,-80.33345,34,15,Humana,in network,1,1,0,0,English;Spanish,9,16,500,430,2,3
+P0207,Dr. Rivera-Alvarez,cardiology,Kendall Medical Group,33176,Miami,25.6304,-80.34462,42,14,Humana,in network,1,1,0,0,English;Spanish,7,18,300,253,2,3
+P0208,Dr. Martins-Price,cardiology,Hollywood Medical Group,33024,Pembroke Pines,26.02888,-80.2482,14,20,Humana,in network,1,1,0,0,English,9,16,500,454,0,3
+P0209,Dr. Smith-White,cardiology,Westchester Medical Group,33155,Miami,25.73779,-80.31119,34,16,Sunshine,in network,1,1,0,0,English;Spanish,9,18,300,265,1,3
+P0210,Dr. Rivera-Hughes,cardiology,Kendall Medical Group,33176,Miami,25.6304,-80.34462,42,14,Humana,in network,1,1,0,0,English;Spanish,8,16,500,388,3,3
+P0211,Dr. Adams-Navarro,cardiology,Hollywood Medical Group,33024,Hollywood,26.03569,-80.24418,14,20,Humana,in network,1,1,0,0,English;Hebrew;Spanish,8,16,300,158,0,3
+P0212,Dr. Walker-Herrera,cardiology,Hollywood Medical Group,33024,Hollywood,26.02445,-80.24855,14,20,Sunshine,in network,1,1,0,0,English;Spanish,8,16,300,239,1,3
+P0213,Dr. Molina-Young,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Hindi,9,17,500,468,2,3
+P0214,Dr. Miranda-Romero,cardiology,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,in network,1,1,0,0,English;Spanish,9,18,500,401,1,3
+P0215,Dr. Hill-Acosta,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,not contracted,0,1,1,0,English;Hindi;Spanish;Tamil,7,19,500,471,0,3
+P0216,Dr. Charles-Navarro,cardiology,Kendall Medical Group,33176,Miami,25.63041,-80.34463,42,14,Humana,in network,1,1,0,0,English;Amharic;Arabic,7,16,500,499,1,3
+P0217,Dr. Diaz-Etienne,cardiology,Hollywood Medical Group,33024,Hollywood,26.04444,-80.27843,13,18,Sunshine,in network,1,1,0,0,English;Afrikaans;Hindi;Kannada;Russian;Spanish;Telugu,7,18,500,323,1,3
+P0218,Dr. King-Ramos,cardiology,Pinecrest Medical Group,33176,Miami,25.68727,-80.33469,38,15,Humana,in network,1,1,0,0,English;Spanish,8,18,500,423,1,3
+P0219,Dr. Molina-Harris,cardiology,Homestead Medical Group,33030,Homestead,25.48576,-80.50819,52,4,Sunshine,in network,1,1,0,0,English;Spanish,9,17,500,373,2,3
+P0220,Dr. Rocha-Herrera,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,0,0,0,English;Spanish,8,16,700,490,0,3
+P0221,Dr. Anderson-Johnson,cardiology,Pembroke Pines West Medical Group,33029,Pembroke Pines,26.0078,-80.3952,16,11,Humana,in network,1,1,0,0,English;Spanish,7,16,500,290,2,3
+P0222,Dr. Gutierrez-Valdez,cardiology,The Hammocks Medical Group,33186,Miami,25.65542,-80.41206,40,10,Humana,in network,1,1,0,0,English,9,16,500,292,2,3
+P0223,Dr. Ribeiro-Ferreira,cardiology,Pembroke Pines West Medical Group,33029,Hollywood,26.0089,-80.38508,15,12,Humana;Sunshine,in network,1,1,0,0,English;French;Haitian Creole;Hebrew;Spanish;Yiddish,8,19,700,386,0,3
+P0224,Dr. Jackson-Garcia,cardiology,Plantation Medical Group,33317,Plantation,26.12527,-80.24164,7,21,Humana,in network,1,1,0,0,"English;Farsi;Persian, Modern;Spanish",8,17,500,398,3,3
+P0225,Dr. Sandoval-Green,cardiology,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,in network,1,1,0,0,English;Spanish,9,17,700,369,1,3
+P0226,Dr. Hernandez-Castillo,cardiology,Homestead Medical Group,33030,Homestead,25.47962,-80.47783,52,6,Humana,in network,1,1,0,0,English;Spanish,7,18,500,343,2,3
+P0227,Dr. Figueroa-Williams,cardiology,Kendall Medical Group,33176,Miami,25.67674,-80.36857,38,13,Humana,not contracted,0,1,1,0,English;Spanish,8,17,300,221,0,3
+P0228,Dr. Allen-Wright,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,7,18,500,345,1,3
+P0229,Dr. Valdez-Etienne,cardiology,Homestead Medical Group,33030,Homestead,25.47962,-80.47783,52,6,Humana,in network,1,1,0,0,English;Spanish,8,16,700,644,2,3
+P0230,Dr. Evans-Alvarez,cardiology,Kendall Medical Group,33176,Miami,25.6304,-80.34462,42,14,Humana,in network,1,1,0,0,English;Spanish,8,17,300,208,1,3
+P0231,Dr. Suarez-Costa,cardiology,Homestead Medical Group,33030,Homestead,25.48576,-80.50819,52,4,Sunshine,in network,1,1,0,0,English,8,16,300,148,1,3
+P0232,Dr. Taylor-Fuentes,cardiology,Pinecrest Medical Group,33156,Pinecrest,25.66384,-80.3241,39,15,Humana,in network,1,1,0,0,English;Spanish,9,17,500,497,2,3
+P0233,Dr. Roberts-Moreno,cardiology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,7,17,700,640,0,3
+P0234,Dr. Scott-Lopez,dermatology,The Hammocks Medical Group,33186,Miami,25.65679,-80.3982,40,11,Sunshine,not contracted,0,1,1,0,English;Spanish,9,18,500,406,0,3
+P0235,Dr. Allen-Miller,dermatology,Plantation Medical Group,33317,Plantation,26.12493,-80.24104,7,21,Sunshine,not contracted,0,1,1,0,English;Spanish,9,18,500,432,0,3
+P0236,Dr. Navarro-Lopez,dermatology,Miami Beach Medical Group,33139,Miami Beach,25.77517,-80.13378,32,27,Humana,not contracted,0,1,1,0,English;Hebrew,8,18,500,260,0,3
+P0237,Dr. Joseph-Campbell,dermatology,Plantation Medical Group,33317,Plantation,26.12493,-80.24104,7,21,Sunshine,in network,1,1,0,0,English,7,16,500,435,3,3
+P0238,Dr. Rodriguez-Moore,dermatology,Miramar Medical Group,33027,Pembroke Pines,26.00573,-80.31956,16,16,Humana,in network,1,1,0,0,English,7,20,300,169,5,3
+P0239,Dr. Valdez-Navarro,dermatology,Miami Beach Medical Group,33014,Miami Lakes,25.81383,-80.12282,29,28,,excluded (OIG LEIE),0,0,0,1,English,8,16,500,359,0,3
+P0240,Dr. Ibarra-Rojas,dermatology,Plantation Medical Group,33317,Plantation,26.12493,-80.24104,7,21,Sunshine,not contracted,0,1,1,0,English,9,19,700,383,0,3
+P0241,Dr. Santos-Luna,dermatology,Miramar Medical Group,33027,Pembroke Pines,26.00573,-80.31956,16,16,Humana,in network,1,1,0,0,"English;Greek, Modern;Spanish",8,18,700,605,6,3
+P0242,Dr. Espinoza-Rocha,dermatology,Pinecrest Medical Group,33156,Pinecrest,25.6736,-80.31913,39,16,Humana,not contracted,0,1,1,0,English;Hebrew;Spanish,9,18,700,409,0,3
+P0243,Dr. Price-Perez,dermatology,Miramar Medical Group,33024,Pembroke Pines,26.00768,-80.26533,16,19,Humana,not contracted,0,1,1,0,English,7,17,300,176,0,3
+P0244,Dr. Vega-Suarez,dermatology,The Hammocks Medical Group,33186,Miami,25.65679,-80.3982,40,11,Sunshine,in network,1,1,0,0,English;French;Portuguese;Spanish,8,18,500,255,2,3
+P0245,Dr. Beaumont-Castillo,dermatology,Miramar Medical Group,33027,Hollywood,25.99313,-80.31203,17,16,Sunshine,in network,1,1,0,0,English;Spanish,9,18,300,253,6,3
+P0246,Dr. Costa-Sanchez,dermatology,Miramar Medical Group,33027,Pembroke Pines,26.00573,-80.31956,16,16,Humana,in network,1,1,0,0,English,8,16,300,183,6,3
+P0247,Dr. King-Bennett,dermatology,Pinecrest Medical Group,33156,Miami,25.687,-80.3157,38,16,Humana,in network,1,1,0,0,English,9,18,700,514,6,3
+P0248,Dr. Pereira-Mitchell,dermatology,Miami Beach Medical Group,33139,Miami Beach,25.77517,-80.13378,32,27,Humana,in network,1,1,0,0,English,7,16,500,316,5,3
+P0249,Dr. Augustin-Mitchell,dermatology,Pinecrest Medical Group,33156,Pinecrest,25.6736,-80.31913,39,16,Humana,in network,1,1,0,0,English;Spanish,9,17,300,262,5,3
+P0250,Dr. Rocha-Fuentes,endocrinology,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,in network,1,1,0,0,English;Spanish,9,18,700,402,7,3
+P0251,Dr. Cabrera-Anderson,endocrinology,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana,not contracted,0,1,1,0,English,8,19,700,677,0,3
+P0252,Dr. Hughes-Louis,endocrinology,Westchester Medical Group,33155,Miami,25.74779,-80.30639,33,17,Humana,not contracted,0,1,1,0,English;French;Spanish,8,17,500,313,0,3
+P0253,Dr. Cortes-Foster,endocrinology,Little Havana Medical Group,33135,Miami,25.77198,-80.25221,32,20,Humana;Sunshine,in network,1,1,0,0,English;Spanish,9,17,700,354,8,3
+P0254,Dr. Guerrero-Miranda,endocrinology,Hialeah Medical Group,33012,Hialeah,25.86696,-80.28907,25,18,Humana,in network,1,1,0,0,English;Spanish,8,17,700,407,10,3
+P0255,Dr. Anderson-Acosta,endocrinology,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,7,17,500,245,4,3
+P0256,Dr. Carvalho-Chavez,endocrinology,Miami Gardens Medical Group,33015,Hialeah,25.94248,-80.34157,20,14,Humana;Sunshine,in network,1,1,0,0,English;Spanish,9,17,700,495,6,3
+P0257,Dr. Turner-Smith,endocrinology,Little Havana Medical Group,33135,Miami,25.77198,-80.25221,32,20,Sunshine,in network,1,1,0,0,English;Spanish,7,17,300,176,3,3
+P0258,Dr. Ramos-Medina,endocrinology,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37279,17,12,Humana;Sunshine,in network,1,1,0,0,English;Spanish,8,18,500,468,10,3
+P0259,Dr. Moreno-Smith,endocrinology,Little Havana Medical Group,33135,Miami,25.77198,-80.25221,32,20,Sunshine,not contracted,0,1,1,0,English;Egyptian Arabic,7,17,500,367,0,3
+P0260,Dr. Molina-Hill,ob-gyn,Miramar Medical Group,33024,Pembroke Pines,26.00923,-80.2785,15,18,Humana,in network,1,1,0,0,English;Spanish,9,16,700,404,2,3
+P0261,Dr. Price-Gonzalez,ob-gyn,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Humana;Sunshine,in network,1,1,0,0,English;French;Haitian Creole;Spanish,9,17,500,349,3,3
+P0262,Dr. Joseph-Luna,ob-gyn,Kendall Medical Group,33176,Miami,25.62936,-80.34918,42,14,Humana,in network,1,1,0,0,English,8,16,500,278,3,3
+P0263,Dr. Guerrero-Vega,ob-gyn,Hialeah Medical Group,33012,Hialeah,25.85938,-80.31472,26,16,,excluded (OIG LEIE),0,0,0,1,English,8,17,300,164,0,3
+P0264,Dr. Rivera-Ferreira,ob-gyn,Pinecrest Medical Group,33156,Miami,25.687,-80.3157,38,16,Humana,in network,1,1,0,0,English;French;Spanish,8,17,500,307,4,3
+P0265,Dr. Wilson-Santos,ob-gyn,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English,8,17,300,152,1,3
+P0266,Dr. Thomas-Diaz,ob-gyn,Hollywood Medical Group,33024,Pembroke Pines,26.0292,-80.24879,14,20,Humana;Sunshine,in network,1,1,0,0,English;Hebrew;Spanish,9,17,500,276,3,3
+P0267,Dr. Louis-Molina,ob-gyn,Kendall Medical Group,33176,Miami,25.62936,-80.34918,42,14,Humana,in network,1,1,0,0,English;Spanish,7,18,500,482,4,3
+P0268,Dr. Gutierrez-Herrera,ob-gyn,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English;Arabic;Spanish,9,19,700,571,1,3
+P0269,Dr. Davis-Scott,ob-gyn,Pinecrest Medical Group,33156,Miami,25.6682,-80.29701,39,17,,excluded (OIG LEIE),0,0,0,1,English,8,17,500,478,0,3
+P0270,Dr. Lima-Joseph,ob-gyn,Pinecrest Medical Group,33156,Miami,25.68533,-80.30576,38,17,,excluded (OIG LEIE),0,0,0,1,English,9,17,300,177,0,3
+P0271,Dr. Luna-Ribeiro,ob-gyn,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Sunshine,in network,1,1,0,0,English;Spanish,8,16,500,460,3,3
+P0272,Dr. Allen-Oliveira,ob-gyn,Miramar Medical Group,33027,Miramar,25.98051,-80.31702,17,16,Humana,in network,1,1,0,0,English;Spanish,9,16,300,194,1,3
+P0273,Dr. Almeida-Beaumont,ob-gyn,Hollywood Medical Group,33024,Hollywood,26.02467,-80.24657,14,20,Humana,in network,1,1,0,0,English;Haitian Creole,8,18,500,264,3,3
+P0274,Dr. Nelson-Carvalho,ob-gyn,Plantation Medical Group,33317,Plantation,26.12566,-80.20356,7,23,Humana,in network,1,1,0,0,English;Haitian Creole,8,18,300,267,2,3
+P0275,Dr. Aguilar-Valdez,ob-gyn,Kendall Medical Group,33176,Miami,25.68661,-80.35061,38,14,Humana,in network,1,1,0,0,English,7,16,300,144,1,3
+P0276,Dr. Martinez-Young,ob-gyn,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English;Spanish,7,16,700,470,1,3
+P0277,Dr. Davis-Rivera,ob-gyn,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,not contracted,0,1,1,0,English,7,17,300,270,0,3
+P0278,Dr. Molina-Rocha,ob-gyn,Plantation Medical Group,33317,Plantation,26.10983,-80.2449,8,20,,excluded (OIG LEIE),0,0,0,1,English,8,17,500,394,0,3
+P0279,Dr. Moreno-Oliveira,ob-gyn,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Sunshine,in network,1,1,0,0,English;Romanian;Spanish,9,20,700,514,1,3
+P0280,Dr. Cortes-Wright,ob-gyn,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English;Hindi,9,17,500,322,1,3
+P0281,Dr. Guerrero-Hernandez,ob-gyn,Kendall Medical Group,33176,Miami,25.68661,-80.35061,38,14,Humana,in network,1,1,0,0,English,9,16,700,343,3,3
+P0282,Dr. Miranda-Louis,ob-gyn,Pembroke Pines West Medical Group,33029,Miramar,25.99229,-80.3942,17,11,Sunshine,not contracted,0,1,1,0,English;Chinese;Spanish,8,17,500,497,0,3
+P0283,Dr. Turner-Toussaint,ob-gyn,Pinecrest Medical Group,33176,Miami,25.68208,-80.33633,38,15,Humana,in network,1,1,0,0,English;Spanish,8,16,700,382,1,3
+P0284,Dr. Santos-White,ob-gyn,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Sunshine,in network,1,1,0,0,English,9,16,500,295,1,3
+P0285,Dr. Salazar-Castro,ob-gyn,Homestead Medical Group,33030,Homestead,25.46906,-80.48785,53,5,Humana,in network,1,1,0,0,English;French;Haitian Creole;Spanish,7,17,300,173,3,3
+P0286,Dr. Wright-Lewis,ob-gyn,Pembroke Pines West Medical Group,33029,Miramar,25.99064,-80.37278,17,12,Humana,not contracted,0,1,1,0,English;Spanish,9,17,700,664,0,3
+P0287,Dr. Miranda-Hughes,ob-gyn,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Sunshine,in network,1,1,0,0,English,9,16,700,609,3,3
+P0288,Dr. Medina-Acosta,ob-gyn,Kendall Medical Group,33176,Miami,25.68661,-80.35061,38,14,Humana,in network,1,1,0,0,English;Spanish,9,18,700,491,3,3
+P0289,Dr. Medina-Fernandez,ob-gyn,Kendall Medical Group,33176,Miami,25.68661,-80.35061,38,14,Humana,in network,1,1,0,0,English,7,17,300,292,4,3
+P0290,Dr. Gonzalez-King,ob-gyn,Plantation Medical Group,33317,Fort Lauderdale,26.12082,-80.20521,8,23,Sunshine,in network,1,1,0,0,English;French;Spanish,9,16,700,335,1,3
+P0291,Dr. Alvarez-Valdez,ob-gyn,Kendall Medical Group,33176,Miami,25.62936,-80.34918,42,14,Humana,in network,1,1,0,0,English;Spanish,8,19,500,470,3,3
+P0292,Dr. Coleman-Phillips,ob-gyn,Pinecrest Medical Group,33176,Miami,25.68208,-80.33633,38,15,Humana,in network,1,1,0,0,English;Spanish,8,17,700,338,1,3
+P0293,Dr. Vega-Cortes,orthopedic surgery,Miami Gardens Medical Group,33025,Hollywood,25.97858,-80.30883,18,16,Sunshine,not contracted,0,1,1,0,English,7,20,700,465,0,3
+P0294,Dr. Thomas-Mendoza,orthopedic surgery,Pembroke Pines West Medical Group,33029,Miramar,25.98974,-80.37198,17,12,Humana,in network,1,1,0,0,English,8,20,300,143,6,3
+P0295,Dr. Jackson-Lewis,orthopedic surgery,Pinecrest Medical Group,33156,Miami,25.68894,-80.32076,38,16,Humana,in network,1,1,0,0,English;Spanish,8,17,500,499,7,3
+P0296,Dr. Martins-Baker,orthopedic surgery,Kendall Medical Group,33176,Miami,25.68615,-80.35048,38,14,Sunshine,not contracted,0,1,1,0,English;Portuguese;Spanish,9,17,300,285,0,3
+P0297,Dr. Hughes-Ruiz,orthopedic surgery,Miami Gardens Medical Group,33025,Hollywood,25.97858,-80.30883,18,16,Sunshine,in network,1,1,0,0,English;Spanish,8,19,300,231,6,3
+P0298,Dr. Fuentes-Hill,orthopedic surgery,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,7,17,500,284,4,3
+P0299,Dr. Pierre-Brown,orthopedic surgery,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,9,16,500,301,5,3
+P0300,Dr. Medina-Carvalho,orthopedic surgery,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,not contracted,0,1,1,0,English;Spanish,7,18,500,348,0,3
+P0301,Dr. Phillips-Romero,orthopedic surgery,Miami Gardens Medical Group,33025,Miramar,25.97858,-80.30883,18,16,Sunshine,in network,1,1,0,0,English,9,17,700,439,3,3
+P0302,Dr. Bennett-Adams,orthopedic surgery,Pembroke Pines West Medical Group,33029,Hollywood,25.99229,-80.3942,17,11,Humana;Sunshine,in network,1,1,0,0,English,9,19,300,138,6,3
+P0303,Dr. Rojas-Beaumont,orthopedic surgery,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.20182,-80.17222,2,25,Humana,in network,1,1,0,0,English;Spanish,7,18,300,243,6,3
+P0304,Dr. Scott-Campbell,orthopedic surgery,Miami Gardens Medical Group,33025,Hollywood,25.97858,-80.30883,18,16,Humana;Sunshine,in network,1,1,0,0,English;Spanish,9,19,700,551,7,3
+P0305,Dr. Gonzalez-Taylor,orthopedic surgery,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English,9,18,300,284,4,3
+P0306,Dr. Cruz-Gutierrez,orthopedic surgery,Kendall Medical Group,33176,Miami,25.68638,-80.3502,38,14,Humana,in network,1,1,0,0,English;Spanish,8,18,300,213,2,3
+P0307,Dr. Figueroa-Etienne,orthopedic surgery,Kendall Medical Group,33176,Miami,25.62945,-80.34919,42,14,Humana,in network,1,1,0,0,English;Spanish,9,17,500,319,5,3
+P0308,Dr. Pereira-Coleman,orthopedic surgery,Plantation Medical Group,33317,Plantation,26.12706,-80.20359,7,23,Humana,in network,1,1,0,0,English;Spanish,7,20,300,219,2,3
+P0309,Dr. Chavez-Oliveira,orthopedic surgery,Pinecrest Medical Group,33176,Miami,25.68516,-80.33599,38,15,Humana,not contracted,0,1,1,0,English,8,20,300,167,0,3
+P0310,Dr. Pereira-Adams,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03188,-80.23607,14,21,Humana,in network,1,1,0,0,English;Spanish,8,19,300,238,1,3
+P0311,Dr. Anderson-Rodriguez,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03188,-80.23607,14,21,Humana,not contracted,0,1,1,0,English;Russian;Ukranian,8,18,500,436,0,3
+P0312,Dr. Acosta-Rivera,psychiatry,Kendall Medical Group,33176,Miami,25.68503,-80.3818,38,12,Humana,not contracted,0,1,1,0,English;Haitian Creole;Portuguese;Spanish,9,18,700,374,0,3
+P0313,Dr. Medina-Perez,psychiatry,Hialeah Gardens Medical Group,33014,Miami Lakes,25.9112,-80.29586,22,17,Humana,in network,1,1,0,0,English;Spanish,9,17,700,437,2,3
+P0314,Dr. Fuentes-Clark,psychiatry,Homestead Medical Group,33030,Homestead,25.4794,-80.4684,52,6,Humana;Sunshine,in network,1,1,0,0,English;Spanish,8,19,700,649,3,3
+P0315,Dr. Navarro-Mendoza,psychiatry,Pinecrest Medical Group,33176,Miami,25.68445,-80.33894,38,15,Humana,in network,1,1,0,0,English;Spanish,8,16,700,509,2,3
+P0316,Dr. Chavez-Lima,psychiatry,Little Havana Medical Group,33135,Miami,25.77208,-80.24534,32,20,Sunshine,not contracted,0,1,1,0,English;Spanish,8,17,500,371,0,3
+P0317,Dr. Roberts-Coleman,psychiatry,Pinecrest Medical Group,33176,Miami,25.68521,-80.33848,38,15,Humana,in network,1,1,0,0,English;Spanish,7,17,500,423,2,3
+P0318,Dr. Ferreira-Soto,psychiatry,Pembroke Pines West Medical Group,33029,Pembroke Pines,26.01081,-80.39603,15,11,Humana,in network,1,1,0,0,English;French;Haitian Creole;Spanish,8,18,700,537,1,3
+P0319,Dr. Moreno-Mendoza,psychiatry,Plantation Medical Group,33317,Plantation,26.10799,-80.20112,9,23,Humana,in network,1,1,0,0,English;French;Haitian Creole,7,18,300,146,0,3
+P0320,Dr. Williams-Dupont,psychiatry,Hollywood Medical Group,33025,Pembroke Pines,25.99741,-80.25402,16,20,Sunshine,in network,1,1,0,0,English;Spanish,9,16,700,624,1,3
+P0321,Dr. Scott-Acosta,psychiatry,The Hammocks Medical Group,33186,Miami,25.68274,-80.41673,38,10,Humana,not contracted,0,1,1,0,English;Italian;Polish;Spanish,9,16,700,670,0,3
+P0322,Dr. Hall-Alvarez,psychiatry,Westchester Medical Group,33155,Miami,25.73107,-80.31065,35,16,Humana,in network,1,1,0,0,English;French;Spanish,9,17,500,239,0,3
+P0323,Dr. Desir-Morales,psychiatry,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.20888,-80.14023,2,27,Humana,in network,1,1,0,0,English,9,17,500,258,3,3
+P0324,Dr. Ramirez-Clark,psychiatry,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,8,16,700,585,1,3
+P0325,Dr. Green-Sandoval,psychiatry,Westchester Medical Group,33155,Miami,25.74155,-80.29506,34,17,Humana,in network,1,1,0,0,English;Spanish,8,18,700,547,2,3
+P0326,Dr. Harris-Carter,psychiatry,Kendall Medical Group,33176,Miami,25.68799,-80.36534,38,13,Humana,in network,1,1,0,0,English;Spanish,8,17,300,198,0,3
+P0327,Dr. Pacheco-Etienne,psychiatry,Homestead Medical Group,33030,Homestead,25.4794,-80.4684,52,6,Humana;Sunshine,in network,1,1,0,0,English;French;Haitian Creole;Japanese;Spanish;Tagalog,8,17,700,522,1,3
+P0328,Dr. Navarro-Luna,psychiatry,Pinecrest Medical Group,33156,Miami,25.67417,-80.32237,39,16,Humana,in network,1,1,0,0,English;American Sign Language;Spanish,7,17,500,418,1,3
+P0329,Dr. Santos-Pierre,psychiatry,Westchester Medical Group,33155,Miami,25.73779,-80.31119,34,16,Sunshine,not contracted,0,1,1,0,English;Spanish,9,17,300,218,0,3
+P0330,Dr. Hill-Baptiste,psychiatry,Hollywood Medical Group,33024,Hollywood,26.02636,-80.24463,14,20,Sunshine,in network,1,1,0,0,English,8,19,300,158,1,3
+P0331,Dr. Ramirez-Smith,psychiatry,Pembroke Pines West Medical Group,33029,Pembroke Pines,26.0078,-80.3952,16,11,Humana,in network,1,1,0,0,English;French;Haitian Creole;Spanish,9,16,700,349,2,3
+P0332,Dr. Acosta-Laurent,psychiatry,Hialeah Medical Group,33012,Hialeah,25.86634,-80.30126,25,17,Humana,in network,1,1,0,0,English;Spanish,7,17,500,345,3,3
+P0333,Dr. Pacheco-Figueroa,psychiatry,Homestead Medical Group,33030,Homestead,25.4794,-80.4684,52,6,Sunshine,in network,1,1,0,0,English;Spanish,8,18,300,287,3,3
+P0334,Dr. Perez-Cabrera,psychiatry,Westchester Medical Group,33155,Miami,25.74643,-80.31777,34,16,Humana,in network,1,1,0,0,English;Spanish,8,16,500,378,0,3
+P0335,Dr. Cortes-Evans,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03182,-80.23425,14,21,Humana,in network,1,1,0,0,English;French;Spanish,9,19,500,323,2,3
+P0336,Dr. Moise-Herrera,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03188,-80.23607,14,21,Humana,in network,1,1,0,0,English;Armenian,8,20,300,284,0,3
+P0337,Dr. Rocha-Molina,psychiatry,Hollywood Medical Group,33025,Pembroke Pines,25.99741,-80.25402,16,20,Sunshine,not contracted,0,1,1,0,English;Spanish,7,18,500,331,0,3
+P0338,Dr. Cortes-Valdez,psychiatry,Kendall Medical Group,33176,Miami,25.67474,-80.36759,39,13,Sunshine,not contracted,0,1,1,0,English,8,20,500,365,0,3
+P0339,Dr. Dupont-Ramirez,psychiatry,Westchester Medical Group,33155,Miami,25.74154,-80.29507,34,17,Humana,in network,1,1,0,0,English;Spanish,9,17,700,359,3,3
+P0340,Dr. Roberts-Hill,psychiatry,Hialeah Medical Group,33012,Hialeah,25.85975,-80.32175,26,16,Humana,in network,1,1,0,0,English;Spanish,7,17,500,427,2,3
+P0341,Dr. Coleman-King,psychiatry,The Hammocks Medical Group,33186,Miami,25.68536,-80.41395,38,10,Sunshine,in network,1,1,0,0,English;Hebrew;Romanian;Spanish,8,16,300,250,1,3
+P0342,Dr. Joseph-Torres,psychiatry,Hialeah Medical Group,33012,Hialeah,25.85939,-80.31504,26,16,Humana,in network,1,1,0,0,English;Spanish,7,16,500,443,0,3
+P0343,Dr. Moise-Medina,psychiatry,Hialeah Gardens Medical Group,33014,Miami Lakes,25.91121,-80.29585,22,17,Humana,not contracted,0,1,1,0,English;Spanish,9,17,700,440,0,3
+P0344,Dr. Morales-Jimenez,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03182,-80.23425,14,21,Humana,not contracted,0,1,1,0,English;Spanish,7,17,300,206,0,3
+P0345,Dr. Pacheco-Davis,psychiatry,Kendall Medical Group,33176,Miami,25.68737,-80.36348,38,13,Humana,in network,1,1,0,0,English;French;Haitian Creole;Spanish,8,17,700,379,0,3
+P0346,Dr. Rios-Evans,psychiatry,Westchester Medical Group,33155,Miami,25.74643,-80.31777,34,16,Humana,not contracted,0,1,1,0,"English;Haitian Creole;Serbo-Croation, Cyril;Spanish",9,17,300,294,0,3
+P0347,Dr. Carvalho-Acosta,psychiatry,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.20888,-80.14023,2,27,Humana,in network,1,1,0,0,English;Russian,9,18,500,248,1,3
+P0348,Dr. White-Ruiz,psychiatry,Hialeah Gardens Medical Group,33014,Miami Lakes,25.9145,-80.30656,22,17,Humana,in network,1,1,0,0,English;Haitian Creole;Spanish,7,16,500,403,3,3
+P0349,Dr. Green-Vargas,psychiatry,Pinecrest Medical Group,33176,Miami,25.68794,-80.33355,38,15,Humana,in network,1,1,0,0,English;Spanish,7,17,700,586,2,3
+P0350,Dr. Guerrero-Martins,psychiatry,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.20888,-80.14023,2,27,Humana,in network,1,1,0,0,English;Spanish,7,16,700,375,3,3
+P0351,Dr. Costa-Turner,psychiatry,Hollywood Medical Group,33139,Miami Beach,26.0,-80.13694,16,27,Humana,not contracted,0,1,1,0,English;Hindi;Spanish;Urdu,8,18,700,455,0,3
+P0352,Dr. Rodriguez-Rivera,psychiatry,Miami Beach Medical Group,33139,Miami Beach,25.78821,-80.13185,31,27,,excluded (OIG LEIE),0,0,0,1,English,9,17,700,331,0,3
+P0353,Dr. Ramirez-King,psychiatry,Hollywood Medical Group,33025,Pembroke Pines,25.99741,-80.25402,16,20,Sunshine,in network,1,1,0,0,English,7,18,700,529,0,3
+P0354,Dr. Ramirez-Bennett,psychiatry,Little Havana Medical Group,33135,Miami,25.7655,-80.2256,32,22,Humana,in network,1,1,0,0,English;Portuguese;Spanish,7,16,300,299,2,3
+P0355,Dr. Romero-Coleman,psychiatry,Hollywood Medical Group,33024,Hollywood,26.0285,-80.24874,14,20,Sunshine,in network,1,1,0,0,English;Italian;Spanish,8,17,500,343,1,3
+P0356,Dr. Hill-Rocha,psychiatry,Westchester Medical Group,33155,Miami,25.74254,-80.29521,34,17,Sunshine,in network,1,1,0,0,English,9,20,700,696,2,3
+P0357,Dr. Almeida-Coleman,psychiatry,Hialeah Medical Group,33012,Hialeah,25.86634,-80.30126,25,17,Humana,in network,1,1,0,0,English;Spanish,8,16,300,155,1,3
+P0358,Dr. Mitchell-Etienne,psychiatry,Fort Lauderdale Medical Group,33309,Fort Lauderdale,26.16686,-80.15423,5,26,Humana,in network,1,1,0,0,English;Russian;Ukranian,8,17,500,332,1,3
+P0359,Dr. Ramirez-Jimenez,psychiatry,Little Havana Medical Group,33135,Miami,25.7723,-80.22527,32,22,Humana,in network,1,1,0,0,English;Spanish,9,16,500,473,2,3
+P0360,Dr. Rocha-Espinoza,psychiatry,Hollywood Medical Group,33024,Hollywood,26.03188,-80.23607,14,21,Humana,in network,1,1,0,0,English;French;Portuguese;Spanish,9,16,700,652,1,3
+P0361,Dr. Ferreira-Scott,psychiatry,The Hammocks Medical Group,33186,Miami,25.68349,-80.41656,38,10,Sunshine,in network,1,1,0,0,English;Spanish,8,17,300,188,2,3
+P0362,Dr. Baptiste-Hernandez,psychiatry,Pinecrest Medical Group,33156,Miami,25.68206,-80.32348,38,15,Humana,not contracted,0,1,1,0,English;Spanish,8,16,300,246,0,3
+P0363,Dr. Nelson-Walker,psychiatry,Kendall Medical Group,33176,Miami,25.63337,-80.33845,41,15,Humana,in network,1,1,0,0,English;Spanish,8,17,300,281,2,3
+P0364,Dr. Guerrero-Mitchell,psychiatry,Miami Gardens Medical Group,33015,Hialeah,25.93119,-80.2994,21,17,Humana,in network,1,1,0,0,English;American Sign Language;French;Spanish,7,20,500,435,0,3

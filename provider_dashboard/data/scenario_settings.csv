@@ -1,0 +1,6 @@
+scenario,description,exitOn,exitGroup,exitDay,growthPct,backgroundShare
+baseline,No exit and no growth,false,,120,0,0.8
+exit_pinecrest,Pinecrest Medical Group (17 in network) leaves on day 120,true,Pinecrest Medical Group,120,0,0.8
+exit_westchester,Westchester Medical Group (35 in network) leaves on day 120,true,Westchester Medical Group,120,0,0.8
+growth_20,Enrollment grows 20% over the year,false,,120,20,0.8
+exit_pinecrest_growth_20,Pinecrest exit on day 120 plus 20% enrollment growth,true,Pinecrest Medical Group,120,20,0.8

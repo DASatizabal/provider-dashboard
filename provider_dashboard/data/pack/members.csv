@@ -1,0 +1,601 @@
+member_id,zip,grid_row,grid_col,age,plan_type,need_specialty,chronic_conditions,need_tier,start_provider_id,start_miles
+M0001,33156,40,14,70,Medicare Advantage,endocrinology,6,higher,P0255,9
+M0002,33030,52,1,60,Medicaid,ob-gyn,0,standard,P0285,5
+M0003,33014,23,17,71,Medicare Advantage,dermatology,2,standard,P0245,7
+M0004,33015,19,17,43,Medicaid,cardiology,2,standard,P0191,7
+M0005,33176,38,16,54,Marketplace,primary care,3,higher,P0117,4
+M0006,33176,41,12,50,Medicaid,primary care,0,standard,P0113,3
+M0007,33309,3,27,65,Medicare Advantage,endocrinology,1,standard,,
+M0008,33029,15,8,44,Medicaid,primary care,0,standard,P0090,3
+M0009,33024,15,22,43,Medicaid,dermatology,0,standard,P0238,7
+M0010,33176,40,12,38,Medicaid,primary care,0,standard,P0031,3
+M0011,33176,42,16,61,Medicaid,endocrinology,2,standard,P0255,9
+M0012,33024,13,21,59,Medicaid,ob-gyn,2,standard,P0273,2
+M0013,33155,32,19,50,Medicaid,cardiology,0,standard,P0213,4
+M0014,33024,16,20,43,Marketplace,primary care,0,standard,P0065,1
+M0015,33156,39,16,67,Medicare Advantage,cardiology,1,standard,P0232,1
+M0016,33309,4,25,50,Marketplace,primary care,0,standard,P0186,3
+M0017,33176,37,11,42,Medicaid,primary care,0,standard,P0086,2
+M0018,33139,29,26,50,Marketplace,ob-gyn,3,higher,,
+M0019,33015,19,19,46,Marketplace,primary care,1,standard,P0029,4
+M0020,33155,36,17,66,Medicare Advantage,primary care,1,standard,P0035,2
+M0021,33024,14,20,69,Medicare Advantage,primary care,1,standard,P0087,0
+M0022,33135,33,21,29,Medicaid,primary care,0,standard,P0182,4
+M0023,33030,51,4,42,Marketplace,primary care,0,standard,P0068,3
+M0024,33156,42,14,70,Medicare Advantage,primary care,4,higher,,
+M0025,33317,8,18,72,Medicare Advantage,primary care,0,standard,P0014,3
+M0026,33012,28,16,47,Marketplace,orthopedic surgery,1,standard,P0299,7
+M0027,33155,35,17,58,Medicaid,cardiology,0,standard,P0209,2
+M0028,33317,8,18,61,Marketplace,primary care,2,standard,P0014,3
+M0029,33029,18,12,82,Medicare Advantage,cardiology,3,higher,,
+M0030,33186,38,7,51,Marketplace,primary care,0,standard,P0028,3
+M0031,33309,1,22,40,Marketplace,ob-gyn,0,standard,P0274,7
+M0032,33014,26,18,95,Medicare Advantage,psychiatry,1,standard,P0325,9
+M0033,33014,25,18,44,Marketplace,cardiology,1,standard,P0201,10
+M0034,33309,1,28,76,Medicare Advantage,orthopedic surgery,5,higher,P0303,4
+M0035,33012,24,15,49,Marketplace,primary care,2,standard,P0075,2
+M0036,33155,31,18,60,Medicaid,primary care,1,standard,P0182,3
+M0037,33025,15,19,45,Medicaid,primary care,0,standard,P0062,2
+M0038,33176,37,11,42,Medicaid,psychiatry,0,standard,P0361,2
+M0039,33012,28,16,46,Medicaid,primary care,0,standard,P0080,2
+M0040,33015,18,18,36,Marketplace,orthopedic surgery,1,standard,P0301,2
+M0041,33176,38,13,62,Marketplace,primary care,3,higher,P0031,0
+M0042,33139,34,23,76,Medicare Advantage,primary care,1,standard,P0148,3
+M0043,33027,14,11,34,Marketplace,primary care,1,standard,P0090,1
+M0044,33024,17,20,51,Medicaid,cardiology,1,standard,P0203,3
+M0045,33024,12,23,68,,psychiatry,1,standard,P0358,10
+M0046,33024,13,18,63,Medicaid,primary care,2,standard,P0009,2
+M0047,33139,34,26,57,Medicaid,endocrinology,0,standard,P0253,8
+M0048,33024,11,22,52,Medicaid,endocrinology,0,standard,,
+M0049,33024,14,17,66,Medicare Advantage,primary care,0,standard,P0059,3
+M0050,33014,20,20,67,Medicare Advantage,psychiatry,2,standard,P0348,5
+M0051,33186,40,10,62,Marketplace,dermatology,1,standard,P0244,1
+M0052,33024,11,18,61,Medicaid,psychiatry,3,higher,P0330,5
+M0053,33186,42,8,33,Medicaid,ob-gyn,0,standard,P0262,6
+M0054,33024,16,21,45,Medicaid,ob-gyn,1,standard,P0260,4
+M0055,33012,27,16,48,Marketplace,primary care,3,higher,P0107,1
+M0056,33139,31,27,28,Marketplace,primary care,0,standard,P0010,0
+M0057,33025,20,21,89,Medicare Advantage,primary care,5,higher,P0029,5
+M0058,33012,27,15,63,Medicaid,ob-gyn,1,standard,P0292,11
+M0059,33024,17,19,65,Medicare Advantage,primary care,0,standard,P0015,5
+M0060,33024,17,20,53,Marketplace,primary care,0,standard,P0177,1
+M0061,33317,8,18,75,Medicare Advantage,primary care,3,higher,P0014,3
+M0062,33012,26,14,58,Medicaid,orthopedic surgery,3,higher,P0297,10
+M0063,33024,17,18,93,Medicare Advantage,cardiology,4,higher,P0225,6
+M0064,33309,1,26,39,Marketplace,ob-gyn,0,standard,P0274,9
+M0065,33186,41,12,73,Medicare Advantage,orthopedic surgery,1,standard,P0307,3
+M0066,33176,37,14,62,Marketplace,dermatology,2,standard,P0247,3
+M0067,33024,16,22,60,Medicaid,orthopedic surgery,0,standard,P0297,8
+M0068,33015,20,18,61,Marketplace,primary care,3,higher,P0054,4
+M0069,33014,21,15,87,Medicare Advantage,primary care,3,higher,P0102,2
+M0070,33029,16,14,56,Medicaid,endocrinology,2,standard,P0250,3
+M0071,33186,41,11,87,Medicare Advantage,primary care,1,standard,P0055,4
+M0072,33176,43,12,65,Medicare Advantage,ob-gyn,1,standard,P0262,3
+M0073,33135,29,21,74,Medicare Advantage,primary care,2,standard,P0135,3
+M0074,33176,39,10,59,Marketplace,dermatology,0,standard,P0244,2
+M0075,33155,35,13,31,Medicaid,primary care,0,standard,P0024,5
+M0076,33176,37,14,83,Medicare Advantage,ob-gyn,1,standard,P0265,1
+M0077,33186,37,11,37,Marketplace,primary care,1,standard,P0086,2
+M0078,33024,12,22,77,Medicare Advantage,cardiology,2,standard,P0195,4
+M0079,33012,27,14,65,Medicare Advantage,primary care,2,standard,P0050,3
+M0080,33186,42,9,68,Medicare Advantage,primary care,3,higher,P0040,4
+M0081,33139,32,24,48,Medicaid,endocrinology,3,higher,P0253,4
+M0082,33176,39,16,61,Medicaid,primary care,1,standard,P0117,5
+M0083,33029,16,9,64,Medicaid,psychiatry,0,standard,P0331,2
+M0084,33015,18,13,83,Medicare Advantage,cardiology,2,standard,,
+M0085,33156,39,18,58,Medicaid,psychiatry,0,standard,P0328,2
+M0086,33030,52,3,67,Medicare Advantage,orthopedic surgery,1,standard,,
+M0087,33024,14,19,50,Marketplace,primary care,1,standard,P0087,1
+M0088,33176,41,10,36,Medicaid,primary care,1,standard,P0061,3
+M0089,33029,17,12,62,Medicaid,primary care,1,standard,P0070,0
+M0090,33176,43,13,49,Marketplace,ob-gyn,0,standard,P0262,2
+M0091,33030,49,2,60,Marketplace,primary care,0,standard,P0002,5
+M0092,33309,4,26,46,Medicaid,primary care,0,standard,P0186,4
+M0093,33024,11,17,66,Medicare Advantage,primary care,0,standard,P0009,5
+M0094,33317,11,20,24,Marketplace,ob-gyn,0,standard,P0260,6
+M0095,33176,38,14,70,Medicare Advantage,psychiatry,1,standard,P0315,1
+M0096,33139,28,24,80,Medicare Advantage,primary care,2,standard,P0088,5
+M0097,33024,15,23,81,Medicare Advantage,dermatology,1,standard,P0238,8
+M0098,33024,14,20,32,Marketplace,primary care,0,standard,P0087,0
+M0099,33155,34,17,34,Marketplace,primary care,0,standard,P0035,0
+M0100,33309,6,28,55,Marketplace,endocrinology,4,higher,,
+M0101,33317,10,20,39,Marketplace,primary care,0,standard,P0168,3
+M0102,33135,30,19,63,Marketplace,primary care,1,standard,P0135,4
+M0103,33029,16,14,76,Medicare Advantage,dermatology,0,standard,P0238,2
+M0104,33024,15,17,55,Marketplace,primary care,1,standard,P0015,5
+M0105,33024,17,22,60,Marketplace,primary care,0,standard,P0062,3
+M0106,33135,29,24,57,Marketplace,primary care,1,standard,P0154,4
+M0107,33025,20,19,39,Medicaid,primary care,1,standard,P0054,5
+M0108,33014,24,14,76,Medicare Advantage,cardiology,1,standard,P0191,3
+M0109,33155,34,18,61,Marketplace,primary care,1,standard,P0036,1
+M0110,33012,26,17,38,Medicaid,dermatology,0,standard,P0245,10
+M0111,33012,27,18,59,Marketplace,psychiatry,1,standard,P0325,8
+M0112,33012,27,15,44,Marketplace,primary care,0,standard,P0050,2
+M0113,33014,20,16,69,Medicare Advantage,orthopedic surgery,1,standard,P0301,2
+M0114,33027,14,16,65,Medicare Advantage,primary care,2,standard,P0183,3
+M0115,33155,37,15,24,Marketplace,orthopedic surgery,0,standard,P0295,2
+M0116,33024,11,17,45,Medicaid,primary care,0,standard,P0009,5
+M0117,33030,49,4,65,Medicare Advantage,primary care,1,standard,P0068,5
+M0118,33155,37,19,52,Medicaid,dermatology,0,standard,P0247,4
+M0119,33025,19,17,69,Medicare Advantage,primary care,4,higher,P0083,4
+M0120,33030,52,5,41,Medicaid,ob-gyn,1,standard,P0285,1
+M0121,33024,14,20,50,Marketplace,primary care,2,standard,P0087,0
+M0122,33015,20,13,84,Medicare Advantage,primary care,2,standard,P0042,2
+M0123,33186,43,11,31,Medicaid,primary care,0,standard,P0020,3
+M0124,33012,22,16,18,Medicaid,primary care,0,standard,P0110,0
+M0125,33176,42,16,54,Medicaid,endocrinology,2,standard,P0253,14
+M0126,33317,9,21,40,Marketplace,cardiology,0,standard,P0224,2
+M0127,33176,39,12,63,Marketplace,orthopedic surgery,1,standard,P0295,5
+M0128,33186,40,9,45,Medicaid,orthopedic surgery,2,standard,P0306,7
+M0129,33014,25,20,42,Medicaid,primary care,0,standard,P0016,3
+M0130,33135,32,20,44,Medicaid,primary care,0,standard,P0182,4
+M0131,33309,4,23,67,Medicare Advantage,primary care,3,higher,P0064,3
+M0132,33309,6,25,62,Medicaid,endocrinology,2,standard,,
+M0133,33030,54,5,79,Medicare Advantage,ob-gyn,3,higher,,
+M0134,33155,35,15,38,Medicaid,ob-gyn,2,standard,P0264,4
+M0135,33024,14,20,37,Medicaid,cardiology,0,standard,P0195,0
+M0136,33030,54,1,37,Medicaid,primary care,1,standard,P0002,5
+M0137,33155,35,16,29,Medicaid,primary care,1,standard,P0036,2
+M0138,33014,22,16,71,Medicare Advantage,primary care,2,standard,P0125,0
+M0139,33015,17,16,79,Medicare Advantage,cardiology,2,standard,P0221,6
+M0140,33186,42,10,70,Medicare Advantage,primary care,0,standard,P0005,4
+M0141,33309,2,26,61,Marketplace,endocrinology,0,standard,,
+M0142,33176,37,15,36,Medicaid,ob-gyn,0,standard,P0268,2
+M0143,33025,14,19,50,Marketplace,primary care,2,standard,P0087,1
+M0144,33139,31,27,66,Medicare Advantage,primary care,1,standard,P0010,0
+M0145,33139,29,26,18,Medicaid,primary care,0,standard,P0154,2
+M0146,33027,15,15,25,Marketplace,primary care,0,standard,P0090,4
+M0147,33176,43,10,67,Medicare Advantage,primary care,1,standard,P0005,5
+M0148,33176,38,12,92,Medicare Advantage,primary care,3,higher,,
+M0149,33024,11,22,28,Medicaid,primary care,0,standard,P0149,5
+M0150,33014,24,14,55,Medicaid,primary care,0,standard,P0075,3
+M0151,33025,17,21,43,Medicaid,dermatology,2,standard,P0245,5
+M0152,33015,17,13,29,Marketplace,ob-gyn,0,standard,P0261,2
+M0153,33027,16,13,29,Marketplace,primary care,0,standard,P0007,2
+M0154,33012,28,15,18,Medicaid,cardiology,0,standard,P0206,6
+M0155,33027,19,17,72,Medicare Advantage,primary care,3,higher,P0089,4
+M0156,33027,15,15,65,Medicare Advantage,ob-gyn,2,standard,P0261,6
+M0157,33015,23,13,79,Medicare Advantage,endocrinology,1,standard,P0256,4
+M0158,33186,40,9,50,Marketplace,primary care,3,higher,P0020,2
+M0159,33024,13,23,50,Medicaid,cardiology,0,standard,P0199,4
+M0160,33309,4,25,19,Marketplace,primary care,1,standard,P0064,5
+M0161,33025,18,15,42,Marketplace,cardiology,1,standard,P0221,6
+M0162,33317,5,21,40,Marketplace,primary care,0,standard,P0066,4
+M0163,33139,30,28,67,Medicare Advantage,primary care,2,standard,P0154,1
+M0164,33309,1,25,69,Medicare Advantage,orthopedic surgery,4,higher,P0303,1
+M0165,33012,23,20,31,Marketplace,primary care,1,standard,P0063,5
+M0166,33176,40,12,56,Marketplace,primary care,1,standard,P0071,3
+M0167,33014,26,14,82,Medicare Advantage,primary care,5,higher,P0050,2
+M0168,33309,4,27,38,Medicaid,endocrinology,0,standard,,
+M0169,33309,2,23,62,Medicaid,primary care,0,standard,P0064,5
+M0170,33309,0,28,30,Medicaid,dermatology,0,standard,,
+M0171,33012,23,18,26,Medicaid,primary care,1,standard,P0121,3
+M0172,33135,32,23,66,Medicare Advantage,ob-gyn,2,standard,P0264,13
+M0173,33027,15,16,40,Marketplace,dermatology,0,standard,P0238,1
+M0174,33015,23,16,42,Medicaid,primary care,0,standard,P0125,1
+M0175,33135,30,24,68,Medicare Advantage,primary care,1,standard,P0017,4
+M0176,33309,1,25,27,Medicaid,primary care,0,standard,,
+M0177,33155,36,19,87,Medicare Advantage,primary care,3,higher,P0024,4
+M0178,33012,26,20,58,Marketplace,primary care,1,standard,P0016,4
+M0179,33024,16,20,35,Medicaid,primary care,0,standard,P0128,5
+M0180,33030,52,4,73,Medicare Advantage,primary care,1,standard,P0076,2
+M0181,33176,39,16,39,Medicaid,primary care,1,standard,P0117,5
+M0182,33012,25,19,66,Medicare Advantage,dermatology,1,standard,,
+M0183,33309,0,24,76,Medicare Advantage,orthopedic surgery,1,standard,P0303,3
+M0184,33135,32,23,39,Marketplace,primary care,1,standard,P0008,5
+M0185,33155,36,15,55,Medicaid,psychiatry,1,standard,P0315,2
+M0186,33012,25,20,54,Marketplace,ob-gyn,0,standard,P0273,11
+M0187,33015,23,17,63,Medicaid,primary care,1,standard,P0125,2
+M0188,33024,11,21,38,Marketplace,primary care,0,standard,P0168,3
+M0189,33176,43,16,38,Marketplace,primary care,3,higher,P0005,3
+M0190,33176,43,12,58,Medicaid,cardiology,2,standard,P0207,3
+M0191,33155,34,18,84,Medicare Advantage,primary care,4,higher,P0027,1
+M0192,33176,42,13,42,Marketplace,primary care,1,standard,P0113,1
+M0193,33155,34,14,90,Medicare Advantage,primary care,2,standard,P0035,3
+M0194,33176,37,11,60,Marketplace,primary care,0,standard,P0086,2
+M0195,33012,24,18,74,Medicare Advantage,psychiatry,0,standard,P0332,2
+M0196,33024,13,23,58,Medicaid,primary care,1,standard,P0009,3
+M0197,33024,13,18,25,Marketplace,psychiatry,0,standard,P0320,5
+M0198,33317,9,23,57,Marketplace,orthopedic surgery,2,standard,P0303,9
+M0199,33025,20,20,51,Medicaid,primary care,1,standard,P0029,4
+M0200,33309,1,24,40,Medicaid,psychiatry,1,standard,P0323,4
+M0201,33014,26,15,57,Marketplace,primary care,0,standard,P0132,1
+M0202,33176,37,15,61,Marketplace,psychiatry,0,standard,P0317,1
+M0203,33030,53,1,62,Medicaid,primary care,1,standard,,
+M0204,33317,5,21,29,Medicaid,dermatology,0,standard,P0237,2
+M0205,33024,11,21,52,Medicaid,orthopedic surgery,2,standard,P0308,6
+M0206,33155,32,18,66,Medicare Advantage,primary care,0,standard,P0036,3
+M0207,33156,36,15,85,Medicare Advantage,psychiatry,1,standard,P0317,2
+M0208,33176,42,12,36,Medicaid,primary care,1,standard,P0005,2
+M0209,33024,15,20,67,Medicare Advantage,primary care,1,standard,P0065,0
+M0210,33176,39,16,82,Medicare Advantage,cardiology,1,standard,P0232,1
+M0211,33025,16,15,43,Medicaid,orthopedic surgery,1,standard,P0304,3
+M0212,33012,23,14,89,Medicare Advantage,cardiology,3,higher,,
+M0213,33015,19,16,58,Marketplace,psychiatry,1,standard,P0348,4
+M0214,33030,49,7,63,Medicaid,cardiology,0,standard,P0204,3
+M0215,33027,20,11,72,Medicare Advantage,orthopedic surgery,2,standard,P0302,3
+M0216,33135,29,19,78,Medicare Advantage,primary care,3,higher,P0082,5
+M0217,33024,16,23,64,Marketplace,endocrinology,2,standard,P0250,12
+M0218,33024,17,23,66,Medicare Advantage,primary care,0,standard,P0058,4
+M0219,33029,14,10,95,Medicare Advantage,ob-gyn,5,higher,P0261,4
+M0220,33025,19,18,60,Marketplace,primary care,1,standard,P0056,5
+M0221,33309,3,28,53,Medicaid,primary care,1,standard,,
+M0222,33024,17,23,53,Medicaid,dermatology,1,standard,P0245,7
+M0223,33186,41,10,40,Marketplace,primary care,0,standard,P0061,3
+M0224,33012,24,15,65,Medicare Advantage,psychiatry,2,standard,P0332,3
+M0225,33024,11,21,64,Medicaid,primary care,0,standard,P0003,5
+M0226,33176,41,15,52,Marketplace,dermatology,2,standard,P0249,3
+M0227,33186,42,7,80,Medicare Advantage,primary care,0,standard,,
+M0228,33155,33,16,60,Marketplace,orthopedic surgery,2,standard,P0298,2
+M0229,33135,31,22,50,Marketplace,primary care,2,standard,P0010,5
+M0230,33317,7,20,69,Medicare Advantage,dermatology,3,higher,P0237,1
+M0231,33309,6,23,82,Medicare Advantage,ob-gyn,7,higher,P0266,11
+M0232,33025,16,17,40,Medicaid,primary care,0,standard,P0146,5
+M0233,33024,12,23,63,Marketplace,orthopedic surgery,2,standard,P0308,5
+M0234,33012,23,20,22,Marketplace,psychiatry,0,standard,P0348,4
+M0235,33027,16,12,75,Medicare Advantage,psychiatry,0,standard,P0331,1
+M0236,33139,31,27,66,Medicare Advantage,primary care,2,standard,P0017,0
+M0237,33135,31,20,71,Medicare Advantage,orthopedic surgery,1,standard,P0298,6
+M0238,33012,25,14,69,Medicare Advantage,dermatology,3,higher,P0245,10
+M0239,33025,16,20,67,Medicare Advantage,orthopedic surgery,0,standard,P0304,6
+M0240,33155,37,15,54,,ob-gyn,0,standard,P0275,2
+M0241,33014,24,20,60,Marketplace,primary care,0,standard,P0016,4
+M0242,33012,23,18,55,Medicaid,primary care,2,standard,P0125,3
+M0243,33176,40,16,56,Marketplace,primary care,1,standard,P0081,3
+M0244,33176,38,11,56,Marketplace,ob-gyn,2,standard,P0276,3
+M0245,33015,20,14,42,Marketplace,primary care,2,standard,P0091,3
+M0246,33135,35,20,48,Medicaid,psychiatry,0,standard,P0339,4
+M0247,33024,15,17,59,Marketplace,orthopedic surgery,0,standard,P0304,4
+M0248,33024,16,20,31,Marketplace,primary care,0,standard,P0134,5
+M0249,33012,23,18,71,Medicare Advantage,dermatology,3,higher,P0245,8
+M0250,33030,52,4,56,Marketplace,primary care,1,standard,P0106,2
+M0251,33030,51,2,77,Medicare Advantage,primary care,1,standard,P0118,5
+M0252,33139,29,28,39,Medicaid,ob-gyn,2,standard,,
+M0253,33176,43,13,72,Medicare Advantage,endocrinology,3,higher,P0255,13
+M0254,33014,22,20,53,Medicaid,primary care,1,standard,P0056,4
+M0255,33317,7,19,63,Medicaid,primary care,0,standard,P0074,4
+M0256,33309,1,22,45,Marketplace,ob-gyn,1,standard,P0290,8
+M0257,33139,32,26,56,Medicaid,primary care,3,higher,P0017,2
+M0258,33176,42,15,53,Medicaid,ob-gyn,1,standard,P0267,1
+M0259,33015,20,18,59,Medicaid,ob-gyn,2,standard,P0271,10
+M0260,33156,40,17,87,Medicare Advantage,primary care,0,standard,P0011,4
+M0261,33025,18,18,69,Medicare Advantage,primary care,0,standard,P0007,5
+M0262,33024,16,18,75,Medicare Advantage,primary care,2,standard,P0046,5
+M0263,33024,17,23,69,Medicare Advantage,primary care,0,standard,P0058,4
+M0264,33030,53,5,18,Medicaid,primary care,0,standard,P0136,2
+M0265,33139,34,25,32,Marketplace,cardiology,0,standard,P0201,8
+M0266,33176,39,10,88,Medicare Advantage,primary care,6,higher,,
+M0267,33135,31,20,56,Medicaid,primary care,0,standard,P0135,2
+M0268,33176,40,12,45,Medicaid,primary care,1,standard,P0071,3
+M0269,33012,23,14,72,Medicare Advantage,endocrinology,4,higher,P0256,3
+M0270,33309,2,23,34,Medicaid,orthopedic surgery,1,standard,P0303,2
+M0271,33024,16,23,84,Medicare Advantage,primary care,4,higher,,
+M0272,33317,11,19,90,Medicare Advantage,cardiology,2,standard,P0217,3
+M0273,33139,28,23,40,Marketplace,primary care,0,standard,P0148,5
+M0274,33024,12,20,56,Medicaid,orthopedic surgery,0,standard,P0297,10
+M0275,33015,18,17,95,Medicare Advantage,primary care,1,standard,P0030,4
+M0276,33025,14,17,54,Medicaid,psychiatry,0,standard,P0318,7
+M0277,33024,11,19,19,Medicaid,primary care,0,standard,P0168,5
+M0278,33156,36,18,79,Medicare Advantage,cardiology,1,standard,P0206,5
+M0279,33309,1,25,70,Medicare Advantage,psychiatry,1,standard,P0323,3
+M0280,33176,39,15,48,Marketplace,psychiatry,0,standard,P0349,1
+M0281,33014,22,14,59,Medicaid,primary care,1,standard,P0102,2
+M0282,33024,17,22,67,Medicare Advantage,primary care,1,standard,,
+M0283,33176,37,11,86,Medicare Advantage,primary care,3,higher,,
+M0284,33135,32,23,50,Marketplace,psychiatry,2,standard,P0359,1
+M0285,33029,15,14,83,Medicare Advantage,primary care,3,higher,P0019,4
+M0286,33012,25,15,47,Medicaid,primary care,1,standard,P0075,1
+M0287,33317,7,18,74,Medicare Advantage,primary care,1,standard,P0014,4
+M0288,33012,23,15,57,Marketplace,primary care,3,higher,P0110,2
+M0289,33186,38,8,68,Medicare Advantage,primary care,1,standard,P0034,2
+M0290,33015,21,14,64,Medicaid,cardiology,2,standard,P0192,3
+M0291,33309,6,25,64,Marketplace,primary care,1,standard,P0066,3
+M0292,33176,41,15,23,Medicaid,primary care,0,standard,P0081,3
+M0293,33156,42,15,57,Medicaid,primary care,0,standard,P0051,4
+M0294,33027,16,13,50,Medicaid,ob-gyn,1,standard,P0271,3
+M0295,33012,23,18,31,Medicaid,orthopedic surgery,0,standard,P0297,7
+M0296,33012,28,19,58,Medicaid,primary care,2,standard,P0012,5
+M0297,33176,40,13,53,Medicaid,psychiatry,0,standard,P0363,3
+M0298,33015,20,15,18,Medicaid,primary care,0,standard,P0089,3
+M0299,33156,37,15,64,Medicaid,primary care,1,standard,P0024,5
+M0300,33309,5,28,64,Medicaid,primary care,1,standard,,
+M0301,33024,15,19,57,Marketplace,dermatology,1,standard,P0238,4
+M0302,33014,24,18,62,Marketplace,primary care,0,standard,P0172,2
+M0303,33024,14,20,39,,psychiatry,0,standard,P0335,1
+M0304,33176,39,12,89,Medicare Advantage,primary care,1,standard,P0071,2
+M0305,33176,43,11,44,Marketplace,primary care,0,standard,P0022,3
+M0306,33012,26,17,40,Medicaid,psychiatry,2,standard,P0324,8
+M0307,33155,34,18,56,Medicaid,primary care,2,standard,P0036,1
+M0308,33176,39,10,63,Marketplace,ob-gyn,1,standard,P0280,5
+M0309,33012,22,17,51,Medicaid,primary care,0,standard,P0137,1
+M0310,33317,11,20,28,Marketplace,primary care,0,standard,P0168,4
+M0311,33027,15,13,80,Medicare Advantage,orthopedic surgery,3,higher,P0294,3
+M0312,33176,43,15,72,Medicare Advantage,orthopedic surgery,2,standard,P0307,2
+M0313,33024,17,20,67,,cardiology,1,standard,P0212,3
+M0314,33030,54,4,78,Medicare Advantage,primary care,5,higher,P0068,4
+M0315,33015,18,19,59,Medicaid,primary care,0,standard,P0029,5
+M0316,33156,38,14,42,Marketplace,psychiatry,1,standard,P0349,1
+M0317,33309,2,23,26,Marketplace,psychiatry,1,standard,P0323,4
+M0318,33012,23,14,67,Medicare Advantage,psychiatry,1,standard,P0313,4
+M0319,33309,2,25,49,Medicaid,primary care,1,standard,,
+M0320,33186,38,7,69,Medicare Advantage,dermatology,0,standard,P0247,9
+M0321,33176,43,10,31,Medicaid,psychiatry,0,standard,P0341,5
+M0322,33317,9,20,95,Medicare Advantage,primary care,4,higher,,
+M0323,33015,19,14,54,Medicaid,primary care,1,standard,P0145,2
+M0324,33139,32,27,42,Medicaid,primary care,1,standard,P0021,1
+M0325,33155,37,15,53,Medicaid,primary care,1,standard,P0024,5
+M0326,33014,21,15,62,Marketplace,cardiology,3,higher,,
+M0327,33030,49,5,77,Medicare Advantage,primary care,3,higher,P0068,4
+M0328,33012,25,16,82,Medicare Advantage,dermatology,1,standard,P0241,9
+M0329,33030,49,1,52,Medicaid,primary care,0,standard,,
+M0330,33176,40,11,56,Medicaid,ob-gyn,1,standard,P0267,5
+M0331,33135,30,19,59,Marketplace,primary care,2,standard,P0148,5
+M0332,33139,33,24,45,Medicaid,primary care,0,standard,P0010,5
+M0333,33176,39,14,36,Medicaid,primary care,0,standard,P0163,1
+M0334,33155,34,16,59,Marketplace,primary care,1,standard,P0036,1
+M0335,33155,32,17,55,Medicaid,primary care,2,standard,P0049,2
+M0336,33024,17,18,86,Medicare Advantage,primary care,3,higher,P0146,5
+M0337,33176,42,10,71,Medicare Advantage,primary care,1,standard,P0037,4
+M0338,33014,25,16,63,Medicaid,primary care,0,standard,P0085,0
+M0339,33024,15,23,39,Medicaid,primary care,1,standard,P0065,3
+M0340,33156,39,16,38,Medicaid,ob-gyn,1,standard,P0281,3
+M0341,33176,38,16,80,Medicare Advantage,primary care,1,standard,P0027,5
+M0342,33015,18,17,22,Marketplace,ob-gyn,0,standard,P0271,7
+M0343,33027,16,14,67,Medicare Advantage,primary care,1,standard,P0019,3
+M0344,33025,14,21,61,Marketplace,psychiatry,1,standard,P0310,0
+M0345,33135,29,19,36,Medicaid,dermatology,0,standard,,
+M0346,33186,43,7,50,Medicaid,primary care,0,standard,,
+M0347,33309,4,22,68,Medicare Advantage,primary care,4,higher,,
+M0348,33012,25,16,38,Marketplace,primary care,1,standard,P0085,0
+M0349,33156,36,16,42,Medicaid,orthopedic surgery,0,standard,P0295,2
+M0350,33029,19,14,62,Medicaid,primary care,2,standard,P0145,2
+M0351,33186,40,7,44,Medicaid,primary care,1,standard,P0040,4
+M0352,33024,13,19,45,Medicaid,psychiatry,1,standard,P0360,3
+M0353,33176,37,10,45,Medicaid,primary care,2,standard,P0061,1
+M0354,33027,18,16,51,Medicaid,primary care,1,standard,P0150,3
+M0355,33176,39,16,47,Marketplace,psychiatry,0,standard,P0363,3
+M0356,33015,18,17,31,Marketplace,primary care,1,standard,P0030,4
+M0357,33156,39,17,33,Marketplace,primary care,0,standard,P0024,5
+M0358,33012,24,18,20,Medicaid,primary care,0,standard,P0172,2
+M0359,33012,27,14,46,Marketplace,primary care,1,standard,P0080,3
+M0360,33015,22,17,74,Medicare Advantage,primary care,2,standard,P0137,1
+M0361,33014,25,15,55,Medicaid,endocrinology,1,standard,P0254,3
+M0362,33015,23,13,63,Marketplace,psychiatry,1,standard,P0340,6
+M0363,33155,31,17,77,Medicare Advantage,primary care,3,higher,P0182,2
+M0364,33024,16,18,81,Medicare Advantage,primary care,3,higher,P0183,3
+M0365,33186,40,12,62,Medicaid,primary care,1,standard,P0086,4
+M0366,33024,16,21,46,Marketplace,primary care,2,standard,P0065,2
+M0367,33176,41,12,45,Medicaid,primary care,1,standard,P0113,3
+M0368,33156,38,15,77,Medicare Advantage,orthopedic surgery,2,standard,P0295,1
+M0369,33176,37,13,64,Medicaid,orthopedic surgery,2,standard,P0295,4
+M0370,33135,30,21,60,Medicaid,primary care,1,standard,P0135,2
+M0371,33186,37,12,74,Medicare Advantage,orthopedic surgery,1,standard,P0307,7
+M0372,33155,36,13,66,,endocrinology,6,higher,P0253,11
+M0373,33024,17,23,58,Marketplace,cardiology,3,higher,P0195,6
+M0374,33015,18,17,46,Medicaid,orthopedic surgery,1,standard,P0304,1
+M0375,33155,33,13,53,Marketplace,primary care,0,standard,P0133,3
+M0376,33030,53,6,70,Medicare Advantage,orthopedic surgery,2,standard,,
+M0377,33015,19,16,88,Medicare Advantage,psychiatry,1,standard,P0340,7
+M0378,33015,21,16,58,Marketplace,primary care,1,standard,P0137,1
+M0379,33015,21,14,60,Marketplace,primary care,4,higher,P0089,3
+M0380,33029,20,14,74,Medicare Advantage,dermatology,2,standard,P0241,6
+M0381,33309,3,23,40,Marketplace,cardiology,2,standard,P0224,6
+M0382,33317,6,21,68,Medicare Advantage,orthopedic surgery,2,standard,P0303,8
+M0383,33015,19,19,48,Medicaid,endocrinology,0,standard,P0256,6
+M0384,33176,43,14,48,Medicaid,primary care,0,standard,P0037,1
+M0385,33156,41,14,28,Medicaid,primary care,0,standard,P0006,3
+M0386,33155,32,18,60,Medicaid,endocrinology,1,standard,P0253,2
+M0387,33014,20,20,62,Medicaid,primary care,0,standard,P0029,4
+M0388,33176,40,11,19,Marketplace,cardiology,1,standard,P0198,1
+M0389,33030,50,2,48,Marketplace,primary care,1,standard,,
+M0390,33025,20,17,75,Medicare Advantage,primary care,3,higher,P0063,3
+M0391,33030,49,5,59,Marketplace,ob-gyn,0,standard,P0285,4
+M0392,33156,36,16,58,Medicaid,orthopedic surgery,0,standard,P0299,3
+M0393,33012,28,18,49,Medicaid,primary care,1,standard,P0016,4
+M0394,33024,15,23,44,Marketplace,primary care,0,standard,P0065,3
+M0395,33025,19,19,35,Marketplace,endocrinology,1,standard,P0256,6
+M0396,33317,10,24,63,Medicaid,primary care,2,standard,P0074,4
+M0397,33139,31,28,46,Medicaid,cardiology,0,standard,,
+M0398,33012,28,16,87,Medicare Advantage,dermatology,1,standard,P0247,10
+M0399,33024,13,19,44,Medicaid,endocrinology,1,standard,P0250,11
+M0400,33015,21,18,55,Medicaid,primary care,0,standard,P0083,3
+M0401,33015,22,18,50,Medicaid,ob-gyn,2,standard,P0279,12
+M0402,33014,25,15,77,Medicare Advantage,psychiatry,2,standard,P0332,2
+M0403,33012,26,17,82,Medicare Advantage,primary care,1,standard,P0132,1
+M0404,33014,24,15,41,Medicaid,primary care,0,standard,P0116,2
+M0405,33030,52,5,63,Marketplace,primary care,3,higher,P0076,1
+M0406,33309,3,23,62,Marketplace,ob-gyn,1,standard,P0266,14
+M0407,33309,1,25,55,Medicaid,psychiatry,2,standard,P0347,3
+M0408,33135,32,22,65,Medicare Advantage,dermatology,0,standard,P0248,7
+M0409,33156,36,20,66,Medicare Advantage,cardiology,2,standard,P0228,5
+M0410,33176,38,14,24,Marketplace,primary care,0,standard,P0163,0
+M0411,33027,18,16,50,Medicaid,psychiatry,1,standard,P0357,8
+M0412,33012,23,19,53,Marketplace,orthopedic surgery,0,standard,P0297,8
+M0413,33025,16,19,43,Marketplace,primary care,0,standard,P0134,4
+M0414,33030,52,5,43,Medicaid,orthopedic surgery,0,standard,,
+M0415,33027,14,12,65,Medicare Advantage,cardiology,1,standard,P0214,3
+M0416,33135,31,18,53,Medicaid,endocrinology,0,standard,P0254,6
+M0417,33029,17,12,72,Medicare Advantage,orthopedic surgery,0,standard,P0294,0
+M0418,33025,14,21,58,Marketplace,cardiology,0,standard,P0199,1
+M0419,33029,14,13,61,Medicaid,primary care,0,standard,P0019,4
+M0420,33317,6,19,46,Marketplace,primary care,2,standard,P0168,4
+M0421,33024,14,21,69,Medicare Advantage,primary care,4,higher,,
+M0422,33176,41,11,62,Medicaid,primary care,3,higher,P0055,4
+M0423,33186,39,9,62,Medicaid,primary care,1,standard,P0034,2
+M0424,33155,34,18,37,Medicaid,psychiatry,1,standard,P0339,1
+M0425,33029,20,11,82,Medicare Advantage,primary care,3,higher,P0129,3
+M0426,33015,20,15,50,Medicaid,primary care,2,standard,P0089,3
+M0427,33135,30,22,61,Medicaid,ob-gyn,1,standard,P0264,14
+M0428,33024,15,18,44,Marketplace,dermatology,0,standard,P0241,3
+M0429,33309,6,22,31,Medicaid,primary care,0,standard,P0074,2
+M0430,33176,38,13,48,,primary care,0,standard,P0163,1
+M0431,33309,2,22,38,Marketplace,primary care,0,standard,,
+M0432,33030,55,4,65,Medicare Advantage,psychiatry,0,standard,P0314,5
+M0433,33317,5,21,78,Medicare Advantage,dermatology,2,standard,P0237,2
+M0434,33012,27,20,52,Marketplace,endocrinology,2,standard,P0254,4
+M0435,33155,32,14,77,,cardiology,1,standard,P0218,7
+M0436,33030,54,7,40,Medicaid,primary care,1,standard,P0176,3
+M0437,33025,19,15,43,Medicaid,endocrinology,0,standard,P0256,2
+M0438,33176,40,11,57,Medicaid,orthopedic surgery,1,standard,P0306,5
+M0439,33135,32,18,59,Marketplace,endocrinology,0,standard,P0257,2
+M0440,33024,17,20,27,Marketplace,endocrinology,0,standard,P0250,8
+M0441,33317,7,24,58,Marketplace,primary care,0,standard,P0074,1
+M0442,33176,40,12,61,Medicaid,orthopedic surgery,2,standard,P0307,4
+M0443,33030,50,6,48,Marketplace,orthopedic surgery,1,standard,,
+M0444,33024,15,20,53,,endocrinology,0,standard,P0250,10
+M0445,33027,17,12,50,Medicaid,primary care,1,standard,P0070,0
+M0446,33027,14,17,59,Medicaid,dermatology,0,standard,P0241,3
+M0447,33139,32,26,61,Marketplace,primary care,3,higher,P0021,2
+M0448,33015,17,18,48,Medicaid,primary care,0,standard,P0146,5
+M0449,33012,23,14,61,Medicaid,primary care,1,standard,P0137,3
+M0450,33024,11,18,64,Marketplace,psychiatry,1,standard,P0355,5
+M0451,33135,30,22,64,Medicaid,ob-gyn,1,standard,P0264,14
+M0452,33186,42,9,95,Medicare Advantage,primary care,0,standard,P0037,5
+M0453,33012,25,19,34,Medicaid,psychiatry,0,standard,P0354,10
+M0454,33014,21,14,78,Medicare Advantage,primary care,2,standard,P0096,3
+M0455,33030,51,1,57,Marketplace,psychiatry,0,standard,P0314,6
+M0456,33012,25,16,46,Marketplace,primary care,1,standard,P0126,0
+M0457,33012,28,20,60,Marketplace,cardiology,2,standard,P0213,9
+M0458,33015,23,18,67,Medicare Advantage,orthopedic surgery,2,standard,P0297,7
+M0459,33012,28,16,49,Marketplace,primary care,2,standard,P0080,2
+M0460,33015,23,18,70,Medicare Advantage,endocrinology,3,higher,P0254,2
+M0461,33139,30,24,73,Medicare Advantage,primary care,2,standard,P0021,4
+M0462,33014,21,19,34,Marketplace,orthopedic surgery,1,standard,P0301,6
+M0463,33025,14,17,38,Marketplace,primary care,0,standard,P0183,4
+M0464,33024,17,19,95,Medicare Advantage,endocrinology,0,standard,P0250,7
+M0465,33176,43,12,27,Marketplace,endocrinology,0,standard,P0255,14
+M0466,33030,55,4,87,Medicare Advantage,primary care,0,standard,P0176,5
+M0467,33012,27,17,74,Medicare Advantage,primary care,0,standard,P0039,2
+M0468,33027,15,12,52,Medicaid,primary care,1,standard,P0038,2
+M0469,33027,19,16,48,Medicaid,primary care,0,standard,P0099,3
+M0470,33015,17,14,21,Medicaid,primary care,0,standard,P0019,2
+M0471,33309,1,26,60,Medicaid,psychiatry,3,higher,P0350,2
+M0472,33012,23,16,50,Medicaid,primary care,2,standard,P0137,1
+M0473,33156,40,17,60,Medicaid,primary care,1,standard,P0051,4
+M0474,33176,42,16,72,Medicare Advantage,psychiatry,2,standard,P0339,9
+M0475,33030,52,1,28,Marketplace,dermatology,0,standard,,
+M0476,33156,40,18,49,Marketplace,dermatology,1,standard,P0249,3
+M0477,33317,10,19,64,Medicaid,primary care,0,standard,P0009,4
+M0478,33027,15,17,66,,primary care,0,standard,P0169,5
+M0479,33027,20,11,71,Medicare Advantage,primary care,3,higher,P0129,3
+M0480,33015,23,14,59,Medicaid,cardiology,0,standard,P0193,3
+M0481,33015,21,14,65,Medicare Advantage,ob-gyn,0,standard,P0284,7
+M0482,33030,52,7,51,Medicaid,psychiatry,2,standard,P0314,1
+M0483,33024,17,20,72,Medicare Advantage,ob-gyn,2,standard,P0287,9
+M0484,33027,17,15,52,Marketplace,primary care,1,standard,P0019,3
+M0485,33155,32,18,41,Medicaid,ob-gyn,1,standard,P0281,10
+M0486,33012,22,16,56,Marketplace,dermatology,2,standard,P0241,6
+M0487,33186,38,12,68,Medicare Advantage,primary care,1,standard,P0006,2
+M0488,33155,37,14,45,Medicaid,primary care,1,standard,P0117,5
+M0489,33030,54,3,80,Medicare Advantage,primary care,3,higher,P0106,5
+M0490,33317,8,19,95,Medicare Advantage,psychiatry,2,standard,P0335,8
+M0491,33029,16,9,39,Marketplace,primary care,0,standard,P0038,2
+M0492,33176,39,13,58,Marketplace,endocrinology,3,higher,P0253,14
+M0493,33309,0,27,94,Medicare Advantage,dermatology,4,higher,,
+M0494,33186,41,11,28,Medicaid,orthopedic surgery,0,standard,P0307,4
+M0495,33029,20,11,67,Medicare Advantage,primary care,0,standard,P0129,3
+M0496,33015,19,17,58,Medicaid,primary care,0,standard,P0099,4
+M0497,33027,16,12,54,Medicaid,primary care,2,standard,P0038,1
+M0498,33156,39,19,59,Medicaid,cardiology,1,standard,P0207,8
+M0499,33012,22,20,65,Medicare Advantage,primary care,1,standard,P0056,4
+M0500,33139,34,24,74,Medicare Advantage,primary care,1,standard,P0148,4
+M0501,33012,22,15,58,Medicaid,cardiology,1,standard,P0193,1
+M0502,33176,37,16,59,Medicaid,dermatology,2,standard,P0247,1
+M0503,33176,40,14,61,Marketplace,cardiology,0,standard,P0210,2
+M0504,33176,43,10,62,Marketplace,primary care,3,higher,P0037,5
+M0505,33029,18,14,42,Medicaid,primary care,0,standard,P0030,1
+M0506,33156,40,16,42,Medicaid,primary care,1,standard,P0084,3
+M0507,33155,35,13,74,Medicare Advantage,primary care,2,standard,P0027,5
+M0508,33155,35,14,45,Marketplace,primary care,0,standard,P0049,4
+M0509,33186,39,8,69,Medicare Advantage,primary care,1,standard,P0028,3
+M0510,33029,19,10,63,Medicaid,primary care,2,standard,P0129,3
+M0511,33176,41,12,44,Medicaid,primary care,0,standard,P0113,3
+M0512,33015,23,19,71,Medicare Advantage,primary care,3,higher,P0100,4
+M0513,33014,24,16,65,Medicare Advantage,primary care,1,standard,P0126,1
+M0514,33317,11,21,60,Marketplace,psychiatry,1,standard,,
+M0515,33024,11,23,24,Medicaid,cardiology,0,standard,P0224,6
+M0516,33176,41,10,62,Marketplace,primary care,2,standard,P0061,3
+M0517,33176,42,15,74,Medicare Advantage,primary care,2,standard,P0051,4
+M0518,33317,7,22,78,Medicare Advantage,primary care,3,higher,,
+M0519,33317,11,24,45,Marketplace,primary care,0,standard,P0003,4
+M0520,33317,11,18,42,Marketplace,primary care,0,standard,,
+M0521,33015,18,19,90,Medicare Advantage,cardiology,2,standard,P0191,10
+M0522,33024,16,20,72,Medicare Advantage,primary care,1,standard,P0183,5
+M0523,33176,37,15,64,Medicaid,primary care,3,higher,P0117,4
+M0524,33015,21,17,53,Marketplace,primary care,0,standard,P0102,2
+M0525,33029,19,10,18,Marketplace,primary care,1,standard,P0129,3
+M0526,33135,30,22,60,Medicaid,endocrinology,2,standard,P0257,4
+M0527,33025,17,15,57,Medicaid,primary care,1,standard,P0030,3
+M0528,33030,50,1,72,Medicare Advantage,endocrinology,0,standard,,
+M0529,33012,24,16,23,Medicaid,primary care,0,standard,P0126,1
+M0530,33030,54,3,55,Marketplace,primary care,2,standard,P0176,5
+M0531,33012,26,15,68,Medicare Advantage,ob-gyn,4,higher,P0283,12
+M0532,33176,41,11,20,Marketplace,cardiology,0,standard,P0198,2
+M0533,33029,17,13,84,Medicare Advantage,psychiatry,1,standard,P0313,9
+M0534,33012,28,17,95,Medicare Advantage,primary care,3,higher,P0039,3
+M0535,33012,22,20,71,Medicare Advantage,primary care,2,standard,P0056,4
+M0536,33156,36,16,85,Medicare Advantage,orthopedic surgery,3,higher,P0295,2
+M0537,33317,5,20,58,Marketplace,ob-gyn,1,standard,P0266,9
+M0538,33155,35,18,31,Medicaid,primary care,0,standard,P0049,2
+M0539,33030,49,3,69,Medicare Advantage,primary care,2,standard,,
+M0540,33030,53,1,70,Medicare Advantage,primary care,1,standard,,
+M0541,33014,25,20,50,Marketplace,primary care,2,standard,P0039,3
+M0542,33012,26,14,50,Marketplace,endocrinology,3,higher,P0254,5
+M0543,33156,41,14,67,Medicare Advantage,dermatology,1,standard,P0249,4
+M0544,33027,18,13,51,Marketplace,orthopedic surgery,1,standard,P0294,2
+M0545,33317,7,23,29,Medicaid,endocrinology,1,standard,,
+M0546,33012,26,15,45,Marketplace,primary care,0,standard,P0132,1
+M0547,33176,37,11,53,Medicaid,primary care,1,standard,P0119,4
+M0548,33024,16,17,77,Medicare Advantage,primary care,2,standard,P0146,5
+M0549,33012,28,20,32,Marketplace,primary care,0,standard,P0135,5
+M0550,33015,18,17,53,Marketplace,ob-gyn,1,standard,P0287,7
+M0551,33135,34,23,62,Medicaid,primary care,0,standard,P0148,3
+M0552,33176,43,14,67,Medicare Advantage,cardiology,0,standard,P0210,1
+M0553,33176,41,15,51,Marketplace,endocrinology,1,standard,P0253,14
+M0554,33176,40,13,48,Marketplace,primary care,0,standard,P0094,4
+M0555,33186,37,9,59,Marketplace,primary care,2,standard,P0034,2
+M0556,33024,14,22,25,Medicaid,primary care,0,standard,,
+M0557,33024,11,18,46,Medicaid,primary care,2,standard,,
+M0558,33012,23,18,69,Medicare Advantage,dermatology,1,standard,P0241,9
+M0559,33024,17,22,67,Medicare Advantage,ob-gyn,3,higher,P0273,5
+M0560,33135,34,24,61,Marketplace,endocrinology,1,standard,P0257,6
+M0561,33030,55,3,61,Marketplace,primary care,1,standard,,
+M0562,33012,26,14,59,Medicaid,primary care,1,standard,P0080,2
+M0563,33025,14,21,57,Medicaid,psychiatry,1,standard,,
+M0564,33029,17,12,45,Marketplace,cardiology,0,standard,,
+M0565,33135,33,24,48,Medicaid,endocrinology,2,standard,P0254,14
+M0566,33027,20,15,75,Medicare Advantage,primary care,1,standard,P0100,3
+M0567,33139,28,28,64,Marketplace,dermatology,0,standard,P0248,5
+M0568,33309,5,23,87,Medicare Advantage,dermatology,3,higher,,
+M0569,33309,4,26,58,Medicaid,ob-gyn,2,standard,,
+M0570,33135,32,22,54,Marketplace,orthopedic surgery,0,standard,P0298,7
+M0571,33186,39,11,27,Medicaid,primary care,0,standard,P0094,5
+M0572,33309,0,23,51,Medicaid,primary care,2,standard,,
+M0573,33014,20,18,62,Medicaid,orthopedic surgery,1,standard,P0304,4
+M0574,33024,13,22,43,Medicaid,orthopedic surgery,1,standard,,
+M0575,33015,23,16,66,Medicare Advantage,primary care,1,standard,P0174,1
+M0576,33014,26,18,57,Marketplace,primary care,1,standard,P0039,2
+M0577,33135,34,19,66,Medicare Advantage,primary care,2,standard,P0049,2
+M0578,33176,38,14,22,Marketplace,ob-gyn,2,standard,P0281,0
+M0579,33014,22,14,82,Medicare Advantage,ob-gyn,3,higher,P0272,7
+M0580,33176,38,12,80,Medicare Advantage,primary care,2,standard,,
+M0581,33012,23,14,65,Medicare Advantage,primary care,0,standard,P0174,3
+M0582,33025,16,21,68,Medicare Advantage,primary care,1,standard,,
+M0583,33135,33,21,44,Medicaid,primary care,1,standard,P0069,5
+M0584,33176,40,14,41,Medicaid,endocrinology,0,standard,P0253,14
+M0585,33012,24,14,74,Medicare Advantage,orthopedic surgery,2,standard,P0304,8
+M0586,33156,41,17,68,Medicare Advantage,orthopedic surgery,1,standard,P0299,7
+M0587,33015,18,17,30,Marketplace,primary care,0,standard,P0042,4
+M0588,33015,22,17,25,Medicaid,primary care,0,standard,P0172,3
+M0589,33176,41,15,61,Medicaid,primary care,1,standard,,
+M0590,33176,39,15,54,Marketplace,primary care,1,standard,,
+M0591,33014,22,14,47,Medicaid,primary care,1,standard,P0102,2
+M0592,33012,26,16,57,Marketplace,primary care,1,standard,P0132,0
+M0593,33155,31,16,46,Marketplace,orthopedic surgery,0,standard,P0298,4
+M0594,33012,24,16,55,Medicaid,endocrinology,1,standard,P0254,3
+M0595,33139,29,24,59,Medicaid,psychiatry,1,standard,P0354,5
+M0596,33176,38,15,77,Medicare Advantage,orthopedic surgery,3,higher,P0295,1
+M0597,33176,40,15,54,Medicaid,orthopedic surgery,0,standard,P0299,8
+M0598,33012,22,15,56,Marketplace,ob-gyn,0,standard,P0287,9
+M0599,33014,23,17,85,Medicare Advantage,primary care,1,standard,P0172,2
+M0600,33030,55,2,40,Medicaid,primary care,1,standard,,

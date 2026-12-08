@@ -1,0 +1,4 @@
+metric,value,source,url
+share_listed_providers_no_new_patient_appt,0.51,"HHS OIG 2014, OEI-02-13-00670",https://oig.hhs.gov/newsroom/podcasts/2014/access-trans.asp
+share_at_location_in_plan_not_accepting_new,0.08,"HHS OIG 2014, OEI-02-13-00670",https://californiahealthline.org/morning-breakout/half-of-listed-medicaid-doctors-unavailable-oig-report-finds
+share_psych_listed_reachable_accepting_with_new_appt,0.178,"JAMA secret shopper study (psychiatry, 4 cities)",https://hcplive.com/view/medicaid-enrollees-struggle-to-receive-psychiatric-care

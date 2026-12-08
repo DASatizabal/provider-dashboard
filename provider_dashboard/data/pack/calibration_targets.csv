@@ -1,0 +1,6 @@
+metric,target_value,source
+members_day1,600,AI Part 1 planner on the real-directory network
+members_seated_day1,537,AI Part 1 planner on the real-directory network
+avg_miles_seated_day1,4.01,AI Part 1 planner on the real-directory network
+unseated_no_provider_in_range,22,AI Part 1 planner on the real-directory network
+unseated_providers_full,41,AI Part 1 planner on the real-directory network

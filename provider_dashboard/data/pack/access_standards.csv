@@ -1,0 +1,8 @@
+specialty,max_miles,routine_wait_days,visit_cost_usd,recruit_seats
+primary care,5,30,150,3
+cardiology,10,30,280,1
+dermatology,10,30,220,5
+endocrinology,15,30,260,7
+ob-gyn,15,30,240,3
+orthopedic surgery,10,30,300,5
+psychiatry,10,30,230,1

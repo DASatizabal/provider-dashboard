@@ -1,0 +1,8 @@
+metric,target,model_value
+members_day1,600,600
+members_seated_day1,537,537
+avg_miles_seated_day1,4.01,4.0149
+unseated_no_provider_in_range,22,22
+unseated_providers_full,41,41
+share_listed_providers_no_new_patient_appt,0.51,0.7698
+share_psych_listed_reachable_accepting_with_new_appt,0.178,0.1429

@@ -1,0 +1,712 @@
+"""
+Provider Network Access and Cost - Streamlit dashboard (built on CONTRACT v2.5, section 8)
+
+Reads:
+  data/outputs/            kpi_monthly.csv, requests_log.csv, rl_training_log.csv
+  data/outputs/experiments monte_carlo.csv, sensitivity.csv, compare_runs.csv, optimization.csv, calibration.csv
+  data/pack/               David's data pack (providers, zips, county_grid, canal_cells, ...)
+  data/scenario_settings.csv   (Diego owns it: scenario, description, exitOn, exitGroup, exitDay, growthPct, backgroundShare)
+
+Right now data/outputs holds SAMPLE files from make_sample_outputs.py.
+When the real AnyLogic files exist: copy them into data/outputs (same names), then put the word
+"model" in data/DATA_SOURCE.txt.
+
+Run:  streamlit run app.py
+"""
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+from plotly.subplots import make_subplots
+
+st.set_page_config(page_title="Provider Network Access and Cost", layout="wide")
+
+DATA = Path(__file__).parent / "data"
+OUT = DATA / "outputs"
+EXP = OUT / "experiments"
+PACK = DATA / "pack"
+
+POLICY_LABEL = {"BASELINE": "Nearest provider", "EARLIEST_SLOT": "Earliest appointment",
+                "QTABLE": "Q-learning", "PPO": "PPO"}
+POLICIES = list(POLICY_LABEL.values())
+POLICY_COLORS = {"Nearest provider": "#257de0", "Earliest appointment": "#5b6b7b",
+                 "Q-learning": "#f47230", "PPO": "#00b894"}
+SCENARIO_LABEL = {"baseline": "Baseline", "exit_pinecrest": "Pinecrest exit",
+                  "exit_westchester": "Westchester exit (largest group)", "growth_20": "20% enrollment growth",
+                  "exit_pinecrest_growth_20": "Pinecrest exit + 20% growth"}
+MEASURE_COLORS = {"Geographic adequacy": "#257de0", "Appointment availability": "#f47230",
+                  "Realized access": "#00b894"}
+# Same colors and words as the 3D map legend in AnyLogic (seats LEFT, not share used).
+SEAT_COLORS = {"2 or more seats left": "#0aac23", "1 seat left": "#fbb315",
+               "Panel full": "#dc3c3d", "Left the network": "#8a8a8a",
+               "Recruited provider": "#8e5bd9"}
+SEAT_SYMBOLS = {"2 or more seats left": "circle", "1 seat left": "square",
+                "Panel full": "diamond", "Left the network": "x", "Recruited provider": "star"}
+INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
+# Contract v2.5: waits are business days (42 CFR 422.112(a)(6)(i)(C)). Keep equal to the AnyLogic slider label.
+WAIT_UNIT = "business days"
+
+
+# --------------------------------------------------------------------------- loading
+@st.cache_data
+def load(path: str, **kw) -> pd.DataFrame:
+    p = Path(path)
+    if not p.exists():
+        st.error(f"Missing file: {p.relative_to(DATA.parent)}")
+        st.stop()
+    return pd.read_csv(p, **kw)
+
+
+def relabel(df: pd.DataFrame) -> pd.DataFrame:
+    if "policy" in df.columns:
+        df = df.copy()
+        df["policy"] = df["policy"].map(lambda x: POLICY_LABEL.get(x, x))
+    return df
+
+
+kpi = relabel(load(str(OUT / "kpi_monthly.csv")))
+reqlog = relabel(load(str(OUT / "requests_log.csv")))
+rl = relabel(load(str(OUT / "rl_training_log.csv")))
+mc = relabel(load(str(EXP / "monte_carlo.csv")))
+cmp_runs = relabel(load(str(EXP / "compare_runs.csv")))
+cmp_sum = relabel(load(str(EXP / "compare_runs_summary.csv")))   # real: Andy's Python RL model, contract v2.5
+sens = load(str(EXP / "sensitivity.csv"))
+opt = load(str(EXP / "optimization.csv"))
+opt["feasible"] = opt["feasible"].astype(bool)
+calib = load(str(EXP / "calibration.csv"))
+settings = load(str(DATA / "scenario_settings.csv"))
+providers = load(str(PACK / "providers.csv"), dtype={"zip": str})
+zips = load(str(PACK / "zips.csv"), dtype={"zip": str})
+members = load(str(PACK / "members.csv"), dtype={"zip": str})
+canals = load(str(PACK / "canal_cells.csv"))
+bench = load(str(PACK / "validation_benchmarks.csv"))
+grid = pd.read_csv(PACK / "county_grid.csv", header=None).to_numpy()
+
+src = DATA / "DATA_SOURCE.txt"
+IS_SAMPLE = (not src.exists()) or src.read_text().strip().lower() != "model"
+SCENARIOS = list(settings["scenario"])
+standards = load(str(PACK / "access_standards.csv")).set_index("specialty")
+if "description" in settings.columns:
+    desc = dict(zip(settings.scenario, settings.description))
+else:
+    desc = {}
+LAB = {sc: SCENARIO_LABEL.get(sc, sc) for sc in SCENARIOS}
+
+
+def style(fig, height=330, y_title=None, y_fmt=None, legend=True, hover="x unified"):
+    fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=40, b=10),
+                      font=dict(color=INK, size=13), legend_title_text="", hovermode=hover,
+                      showlegend=legend, legend=dict(orientation="h", y=-0.28))
+    fig.update_xaxes(gridcolor=GRID, linecolor="#c2c2c2")
+    fig.update_yaxes(gridcolor=GRID, linecolor="#c2c2c2", title=y_title, tickformat=y_fmt)
+    return fig
+
+
+def year_summary(df):
+    """Year summary of the monthly KPI rows for each scenario x policy (request-weighted)."""
+    def f(g):
+        w = np.maximum(g.requests.to_numpy(), 1)
+        ra_h, ra_s = g.realized_access_higher.fillna(g.realized_access), g.realized_access_standard.fillna(g.realized_access)
+        return pd.Series(dict(
+            realized_access=np.average(g.realized_access.fillna(0), weights=w),
+            geo_adequacy=g.geo_adequacy.mean(), appt_availability=g.appt_availability.mean(),
+            avg_wait_days=g.avg_wait_days.mean(), gave_up_rate=np.average(g.gave_up_rate.fillna(0), weights=w),
+            escalations=g.escalations.mean(), utilization=g.utilization.mean(),
+            cost_per_member_month=g.cost_per_member_month.mean(),
+            equity_gap=np.average(ra_s, weights=w) - np.average(ra_h, weights=w)))
+    return df.groupby(["scenario", "policy"]).apply(f, include_groups=False).reset_index()
+
+
+ann = year_summary(kpi)
+
+# --------------------------------------------------------------------------- header
+st.title("Provider Network Access and Cost")
+st.caption("South Florida Medicaid network, Fort Lauderdale to Homestead. One simulated year: "
+           "Nearest-provider and earliest-appointment rules vs Q-learning vs PPO.")
+if IS_SAMPLE:
+    st.warning("SAMPLE DATA - made by a Python stand-in so the dashboard could be built before the AnyLogic "
+               "model exists. The providers, map and members are David's real data pack; the results are not "
+               "model results.")
+
+tab_inputs, tab_kpis, tab_scen, tab_rl, tab_exp, tab_report = st.tabs(
+    ["Inputs", "KPIs", "Scenarios", "RL comparison", "Experiments", "Report"])
+
+# --------------------------------------------------------------------------- 1. Inputs
+with tab_inputs:
+    st.subheader("Choose the conditions")
+    st.markdown("The AnyLogic model can't run inside this web page, so the dashboard works from the **saved runs** "
+                "the model exported. Step 1 picks a saved scenario. Step 2 shows what other inputs would do, "
+                "estimated from the sensitivity analysis.")
+    st.markdown("#### Step 1 - Pick a saved scenario")
+    c1, c2, c3 = st.columns(3)
+    with c1:
+        growth = st.slider("Enrollment growth (growthPct)", 0, 30, 0, 5, format="%d%%")
+    with c2:
+        exit_pick = st.selectbox("Provider group exit (day 120)",
+                                 ["None", "Pinecrest Medical Group", "Westchester Medical Group"])
+    with c3:
+        policy = st.selectbox("Routing policy", POLICIES, index=3)
+    saved_exit = settings["exitGroup"].fillna("").to_numpy()
+    dist = np.abs(settings["growthPct"].to_numpy(float) - growth) / 30.0
+    dist = dist + np.where(saved_exit == ("" if exit_pick == "None" else exit_pick), 0, 1.0)
+    closest = SCENARIOS[int(np.argmin(dist))]
+    override = st.selectbox("Or pick a saved scenario directly", ["Use the closest match"] + SCENARIOS,
+                            format_func=lambda x: x if x == "Use the closest match" else LAB[x])
+    scenario = closest if override == "Use the closest match" else override
+    st.success(f"Showing saved run: **{LAB[scenario]}** with **{policy}**.")
+    show = settings.copy()
+    show["exitDay"] = show["exitDay"].map(lambda v: "" if pd.isna(v) else str(int(v)))
+    show["exitGroup"] = show["exitGroup"].fillna("")
+    st.dataframe(show, hide_index=True, width="stretch")
+
+    st.markdown("#### Step 2 - What if another input changes? (estimate from the sensitivity analysis)")
+    WHATIF = {"apptsPerWeekScale": ("Appointments per week scale", 0.5, 2.0, 1.0, 0.25),
+              "networkAnalysts": ("Network analysts", 1, 5, 2, 1),
+              "gapThreshold": ("Gap threshold (escalations per 30 days)", 1, 20, 5, 1),
+              "recruitSuccess": ("Recruit success (recruitSuccess)", 0.2, 1.0, 0.6, 0.1),
+              "routineWaitDays": (f"Routine wait standard ({WAIT_UNIT})", 7, 45, 30, 1),
+              "backgroundShare": ("Share of slots already taken by other patients (backgroundShare)", 0.0, 0.95, 0.8, 0.05)}
+    shown_pars = [p_ for p_ in WHATIF if p_ in set(sens.parameter)]
+    cols_ = st.columns(3)
+    picks = {}
+    for k_, p_ in enumerate(shown_pars):
+        lab_, lo_, hi_, df_, stp_ = WHATIF[p_]
+        with cols_[k_ % 3]:
+            picks[p_] = st.slider(lab_, lo_, hi_, df_, stp_)
+    est = 0.0
+    parts = []
+    for p_ in shown_pars:
+        t_ = sens[sens.parameter == p_].sort_values("value")
+        f_ = lambda v: float(np.interp(v, t_.value, t_.realized_access_mean))
+        dlt = f_(picks[p_]) - f_(WHATIF[p_][3])
+        est += dlt
+        if abs(dlt) > 1e-9:
+            parts.append(f"{WHATIF[p_][0]}: {dlt * 100:+.1f} pts")
+    sens_ref = sens[sens.parameter == "growthPct"].sort_values("value")
+    ref_acc = float(np.interp(0, sens_ref.value, sens_ref.realized_access_mean)) if len(sens_ref) else np.nan
+    e1, e2 = st.columns(2)
+    e1.metric("Estimated realized access (Pinecrest exit, PPO)", f"{(ref_acc + est):.1%}",
+              f"{est * 100:+.1f} pts vs defaults", delta_color="normal")
+    e2.markdown("**Where the change comes from:** " + ("; ".join(parts) if parts else "all inputs are at their defaults."))
+    st.caption("Each input is read from the sensitivity runs on its own and the changes are added, so treat it as a "
+               "rough guide, not a new simulation. To get an exact answer, run the AnyLogic model with those settings.")
+
+srow = settings[settings.scenario == scenario].iloc[0]
+EXIT_GROUP = srow.exitGroup if isinstance(srow.exitGroup, str) and srow.exitGroup else ""
+EXIT_DAY = int(srow.exitDay) if "exitDay" in srow and pd.notna(srow.exitDay) and str(srow.exitDay) != "" else 120
+EXIT_MONTH = int(min(12, EXIT_DAY // 30.4167 + 1))
+
+# --------------------------------------------------------------------------- 2. KPIs
+with tab_kpis:
+    st.subheader(f"KPIs - {LAB[scenario]}, {policy}")
+    cur = ann[(ann.scenario == scenario) & (ann.policy == policy)].iloc[0]
+    ref = ann[(ann.scenario == scenario) & (ann.policy == "Nearest provider")].iloc[0]
+    is_ref = policy == "Nearest provider"
+    st.caption("Year averages from the seed-42 run. Arrows compare with the Nearest-provider rule in the same "
+               "scenario (green = better). The Nearest-provider rule is the baseline, so it shows no arrows.")
+
+    def d(x):
+        # no arrow for the baseline itself or when the change rounds to zero
+        return None if is_ref or float(x.split()[0].replace("+", "").replace(",", "")) == 0 else x
+
+    t = st.columns(7)
+    t[0].metric("Realized access", f"{cur.realized_access:.1%}", d(f"{(cur.realized_access - ref.realized_access) * 100:+.1f} pts"))
+    t[1].metric("Avg wait", f"{cur.avg_wait_days:.1f} d", d(f"{cur.avg_wait_days - ref.avg_wait_days:+.1f} d"), delta_color="inverse")
+    t[2].metric("Gave up", f"{cur.gave_up_rate:.1%}", d(f"{(cur.gave_up_rate - ref.gave_up_rate) * 100:+.1f} pts"), delta_color="inverse")
+    t[3].metric("Escalations / mo", f"{cur.escalations:.0f}", d(f"{cur.escalations - ref.escalations:+.0f}"), delta_color="inverse")
+    t[4].metric("Slot utilization", f"{cur.utilization:.1%}", d(f"{(cur.utilization - ref.utilization) * 100:+.1f} pts"), delta_color="off")
+    t[5].metric("Cost / member / mo", f"${cur.cost_per_member_month:,.0f}", d(f"{cur.cost_per_member_month - ref.cost_per_member_month:+,.0f}"), delta_color="inverse")
+    t[6].metric("Equity gap", f"{cur.equity_gap * 100:.1f} pts", d(f"{(cur.equity_gap - ref.equity_gap) * 100:+.1f} pts"),
+                delta_color="inverse", help="Realized access of standard-need members minus higher-need members.")
+    st.caption(
+        f"**Realized access** (contract v2.5) scores every care request once. A request seen within the distance "
+        f"limit and the wait standard ({WAIT_UNIT}) is a success in the month of its visit. Any other request is a "
+        f"miss in the month it ended or passed the wait standard, whichever came first, so requests stuck in the "
+        f"escalation queue count as misses. **Avg wait** is in {WAIT_UNIT}. **Slot utilization** = (our bookings + "
+        f"other patients' bookings) / appointment slots.")
+
+    m_sel = kpi[(kpi.scenario == scenario) & (kpi.policy == policy)]
+    m_all = kpi[kpi.scenario == scenario]
+
+    def vline(fig):
+        if EXIT_GROUP:
+            fig.add_vline(x=EXIT_MONTH, line_dash="dot", line_color=MUTED)
+        return fig
+
+    # the three kinds of access
+    long = m_sel.melt(id_vars="month", value_vars=["geo_adequacy", "appt_availability", "realized_access"],
+                      var_name="measure", value_name="share")
+    long["measure"] = long["measure"].map({"geo_adequacy": "Geographic adequacy",
+                                           "appt_availability": "Appointment availability",
+                                           "realized_access": "Realized access"})
+    f3 = px.line(long, x="month", y="share", color="measure", markers=True, color_discrete_map=MEASURE_COLORS,
+                 title="Three kinds of access: paper adequacy vs what members actually get" +
+                       (" (dotted line = group exit)" if EXIT_GROUP else ""))
+    f3.update_traces(line=dict(width=2), marker=dict(size=7))
+    f3.update_xaxes(dtick=1, title="Month")
+    st.plotly_chart(style(vline(f3), height=340, y_fmt=".1%"), width="stretch")
+
+    def line(df, y, title, fmt=None):
+        f = px.line(df, x="month", y=y, color="policy", markers=True, color_discrete_map=POLICY_COLORS,
+                    category_orders={"policy": POLICIES}, title=title)
+        f.update_traces(line=dict(width=2), marker=dict(size=7))
+        f.update_xaxes(dtick=1, title="Month")
+        return style(vline(f), y_fmt=fmt)
+
+    a, b = st.columns(2)
+    a.plotly_chart(line(m_all, "realized_access", "Realized access by month", ".0%"), width="stretch")
+    b.plotly_chart(line(m_all, "avg_wait_days", f"Average wait ({WAIT_UNIT})"), width="stretch")
+    a, b = st.columns(2)
+    a.plotly_chart(line(m_all, "escalations", "Escalations per month"), width="stretch")
+    b.plotly_chart(line(m_all, "cost_per_member_month", "Cost per member per month ($)"), width="stretch")
+
+    # equity and network capacity
+    a, b = st.columns(2)
+    eq = m_sel.melt(id_vars="month", value_vars=["realized_access_higher", "realized_access_standard"],
+                    var_name="group", value_name="share")
+    eq["group"] = eq["group"].map({"realized_access_higher": "Higher-need members",
+                                   "realized_access_standard": "Standard-need members"})
+    fe = px.line(eq, x="month", y="share", color="group", markers=True,
+                 color_discrete_map={"Higher-need members": "#f47230", "Standard-need members": "#257de0"},
+                 title=f"Equity check: realized access by need tier ({policy})")
+    fe.update_traces(line=dict(width=2), marker=dict(size=7))
+    fe.update_xaxes(dtick=1, title="Month")
+    a.plotly_chart(style(vline(fe), y_fmt=".1%"), width="stretch")
+    fp = make_subplots(specs=[[{"secondary_y": False}]])
+    fp.add_bar(x=m_sel.month, y=m_sel.recruits_activated, name="Recruits activated", marker_color="#8e5bd9",
+               marker_line_color="#ffffff", marker_line_width=2)
+    fp.add_trace(go.Scatter(x=m_sel.month, y=m_sel.active_providers, name="Active providers (right axis)",
+                            mode="lines+markers", line=dict(color="#257de0", width=2), yaxis="y2"))
+    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False),
+                     title=f"Network size and recruiting ({policy})")
+    fp.update_xaxes(dtick=1, title="Month")
+    fp = style(vline(fp), y_title="Recruits activated")
+    fp.update_yaxes(title_text="Active providers", secondary_y=None, selector=dict(overlaying="y"))
+    fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False, tickformat=","))
+    b.plotly_chart(fp, width="stretch")
+
+    # escalation outcomes by specialty (from requests_log)
+    run_ids = m_sel.run_id.unique()
+    rl_ = reqlog[reqlog.run_id.isin(run_ids)].copy()
+    rl_["month"] = np.minimum(12, (rl_.request_day // 30.4167 + 1)).astype(int)
+    esc = rl_[rl_.outcome.isin(["escalated_seen", "unmet"])].groupby(["month", "specialty"]).size().reset_index(name="escalations")
+    if len(esc):
+        fx = px.bar(esc, x="month", y="escalations", color="specialty", barmode="stack",
+                    title=f"Escalated requests by specialty ({policy})",
+                    color_discrete_sequence=["#257de0", "#f47230", "#00b894", "#8d5fd3", "#c84f6e", "#0f8fb5", "#7a7a28"])
+        fx.update_traces(marker_line_color="#ffffff", marker_line_width=2)
+        fx.update_xaxes(dtick=1, title="Month")
+        st.plotly_chart(style(fx, y_title="Requests"), width="stretch")
+
+    # ----- network map: street map, click a provider, play the months
+    st.markdown("#### Network map (green 2+ seats left, yellow 1, red panel full, purple recruited, gray left the network)")
+    META = json.load(open(PACK / "grid_meta.json"))
+    pr = providers.set_index("provider_id").copy()
+    # Dots sit at the center of their 1-mile grid cell (the model's own position), nudged a little so dots in one cell don't stack.
+    jit = np.random.default_rng(42).uniform(-0.3, 0.3, size=(len(pr), 2))
+    pr["map_lat"] = META["lat_north"] - (pr.grid_row + 0.5 + jit[:, 0]) * META["cell_deg_lat"]
+    pr["map_lon"] = META["lon_west"] + (pr.grid_col + 0.5 + jit[:, 1]) * META["cell_deg_lon"]
+    start = members.set_index("member_id")["start_provider_id"]
+    seated0 = members.start_provider_id.value_counts()
+
+    def network_state(mo):
+        log = rl_[(rl_.month <= mo) & rl_.outcome.isin(["seen", "escalated_seen"]) & rl_.provider_id.notna()].copy()
+        log["start"] = log.member_id.map(start)
+        newpat = log[log.provider_id != log.start].drop_duplicates(["provider_id", "member_id"])
+        used = newpat.groupby("provider_id").size()
+        shown = pr[(pr.in_network == 1) | pr.index.isin(used.index)].copy()
+        # Seats left = new-patient panel seats - members already seated on day one - new patients booked since.
+        # This is the same number the 3D map colors by (panelSeatsLeft in the model).
+        rec_seats = shown.specialty.map(standards["recruit_seats"])
+        shown["seats"] = np.where(shown.recruitable == 1, rec_seats, shown.new_panel_seats).astype(int)
+        shown["used"] = used.reindex(shown.index).fillna(0).astype(int)
+        shown["day_one"] = seated0.reindex(shown.index).fillna(0).astype(int)
+        shown["seats_left"] = (shown.seats - shown.day_one - shown.used).clip(lower=0)
+
+        def cat(r):
+            if EXIT_GROUP and r.group_name == EXIT_GROUP and mo >= EXIT_MONTH and r.in_network == 1:
+                return "Left the network"
+            if r.recruitable == 1:
+                return "Recruited provider"
+            if r.seats_left >= 2:
+                return "2 or more seats left"
+            return "1 seat left" if r.seats_left == 1 else "Panel full"
+
+        shown["status"] = shown.apply(cat, axis=1)
+        return shown
+
+    def map_fig(shown, mo, street, selected=None):
+        fm = go.Figure()
+        fm.add_trace(go.Scattermap(lat=zips.map_lat, lon=zips.map_lon, mode="text", text=zips.area,
+                                   textfont=dict(size=11, color="#555555"), hoverinfo="skip", showlegend=False))
+        for status in SEAT_COLORS:
+            g = shown[shown.status == status]
+            if not len(g):
+                continue
+            fm.add_trace(go.Scattermap(
+                lat=g.map_lat, lon=g.map_lon, mode="markers", name=f"{status} ({len(g)})",
+                marker=dict(size=11, color=SEAT_COLORS[status], opacity=0.95),
+                customdata=np.stack([g.index, g.specialty, g.group_name, g.seats_left, g.seats, g["name"]], axis=1),
+                hovertemplate="<b>%{customdata[5]}</b> - %{customdata[1]}<br>%{customdata[0]} - %{customdata[2]}<br>"
+                              "%{customdata[3]} of %{customdata[4]} new-patient seats left<extra></extra>"))
+        if selected is not None and selected in shown.index:
+            r = shown.loc[selected]
+            fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
+                                       marker=dict(size=26, color="rgba(25,25,25,0)")))
+            fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
+                                       marker=dict(size=19, color="#191919")))
+            fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
+                                       marker=dict(size=13, color=SEAT_COLORS[r.status])))
+        fm.update_layout(template="plotly_white", height=720, margin=dict(l=0, r=0, t=0, b=0), hovermode="closest",
+                         map=dict(style="carto-positron" if street else "white-bg",
+                                  center=dict(lat=25.83, lon=-80.30), zoom=9.0),
+                         legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(255,255,255,0.85)"), legend_title_text="")
+        return fm
+
+    zips = zips.copy()
+    zips["map_lat"] = META["lat_north"] - (zips.grid_row + 0.5) * META["cell_deg_lat"]
+    zips["map_lon"] = META["lon_west"] + (zips.grid_col + 0.5) * META["cell_deg_lon"]
+
+    c_a, c_b, c_c = st.columns([4, 1.4, 1.2])
+    mo = c_a.slider("Show the network at the end of month", 1, 12, 12, key="map_month")
+    street = c_b.toggle("Street map", value=True, help="Needs internet. Turn off to show the dots on a plain background.")
+    play = c_c.button("Play the year", help="Steps through months 1 to 12")
+    m1, m2 = st.columns([3, 2])
+    slot = m1.empty()
+    if play:
+        for k in range(1, 13):
+            slot.plotly_chart(map_fig(network_state(k), k, street), width="stretch")
+            slot.caption(f"Month {k}")
+            time.sleep(0.7)
+        mo = 12
+    shown = network_state(mo)
+    chosen = st.session_state.get("pick_provider")
+    ev = slot.plotly_chart(map_fig(shown, mo, street, selected=chosen), key="netmap", on_select="rerun",
+                           selection_mode="points", width="stretch")
+    pts = ev.selection.points if (ev is not None and getattr(ev, "selection", None)) else []
+    if pts and pts[0].get("customdata"):
+        clicked = pts[0]["customdata"][0]
+        if clicked in shown.index and clicked != chosen:
+            st.session_state["pick_provider"] = clicked
+            st.rerun()
+    m1.caption(f"Month {mo}. Click a dot to see that provider. Dots sit in their 1-mile grid cell, as in the model, not at the office address. "
+               "Provider names are made up.")
+    with m2:
+        sp = st.multiselect("Specialty", sorted(shown.specialty.unique()), default=sorted(shown.specialty.unique()))
+        options = ["(none)"] + list(shown[shown.specialty.isin(sp)].sort_index().index)
+        cur = st.session_state.get("pick_provider")
+        pick = st.selectbox("Provider", options, index=options.index(cur) if cur in options else 0)
+        if pick != "(none)" and pick != cur:
+            st.session_state["pick_provider"] = pick
+            st.rerun()
+        if cur in shown.index:
+            r = shown.loc[cur]
+            with st.container(border=True):
+                st.markdown(f"**{r['name']}** - {r.specialty}  \n{cur} - {r.group_name}, {r.city}")
+                k1, k2, k3 = st.columns(3)
+                k1.metric("Status", r.status)
+                k2.metric("Seats left", f"{r.seats_left} of {r.seats}")
+                k3.metric("New patients booked", int(r.used))
+                st.caption(f"Hours {int(r.open_hour)}:00 to {int(r.close_hour)}:00 - Languages: {r.languages} - "
+                           f"Group exit month: {EXIT_MONTH if (EXIT_GROUP and r.group_name == EXIT_GROUP) else 'none'}")
+        st.markdown("**All providers** (seats left = new-patient panel seats - members seated on day one - new patients booked since)")
+        tbl = shown[shown.specialty.isin(sp)].reset_index()[["provider_id", "specialty", "group_name", "status", "seats_left", "seats"]]
+        st.dataframe(tbl.sort_values(["seats_left", "provider_id"]), hide_index=True, height=360, width="stretch")
+
+# --------------------------------------------------------------------------- 3. Scenarios
+with tab_scen:
+    st.subheader("Scenarios (Monte Carlo means with 95% intervals)")
+    labels = {"realized_access": "Realized access", "avg_wait_days": f"Average wait ({WAIT_UNIT})",
+              "gave_up_rate": "Gave-up rate", "escalations": "Escalations (year total)",
+              "cost_per_member_month": "Cost per member per month ($)"}
+    metric = st.selectbox("Metric", list(labels), format_func=labels.get)
+    g = mc.groupby(["scenario", "policy"])[metric].agg(["mean", "std", "count"]).reset_index()
+    g["half"] = 1.96 * g["std"] / np.sqrt(g["count"])
+    fb = go.Figure()
+    for k, pol in enumerate(POLICIES):
+        gg = g[g.policy == pol].set_index("scenario").reindex(SCENARIOS)
+        fb.add_trace(go.Scatter(x=np.arange(len(SCENARIOS)) + (k - 1.5) * 0.15, y=gg["mean"], mode="markers", name=pol,
+                                marker=dict(size=12, color=POLICY_COLORS[pol], line=dict(width=2, color="#ffffff")),
+                                error_y=dict(type="data", array=gg["half"], color=POLICY_COLORS[pol], thickness=2)))
+    fb.update_xaxes(tickvals=list(range(len(SCENARIOS))), ticktext=[LAB[x] for x in SCENARIOS])
+    fb.update_layout(title=f"{labels[metric]} by scenario (dots = mean of {int(g['count'].max())} runs, bars = 95% interval)")
+    st.plotly_chart(style(fb, height=380, hover="closest",
+                          y_fmt=".1%" if metric in ("realized_access", "gave_up_rate") else None), width="stretch")
+
+    st.markdown("#### Baseline vs improved")
+    st.caption("Baseline = the nearest-provider rule. Improved = a smarter routing policy in the same scenario.")
+    k1, k2 = st.columns(2)
+    scen_pick = k1.selectbox("Scenario", SCENARIOS, index=min(1, len(SCENARIOS) - 1), format_func=LAB.get, key="scen_pick")
+    pol_pick = k2.selectbox("Improved policy", POLICIES[1:], index=2, key="scen_pol")
+    b0 = mc[(mc.scenario == scen_pick) & (mc.policy == "Nearest provider")][list(labels)].mean()
+    b1 = mc[(mc.scenario == scen_pick) & (mc.policy == pol_pick)][list(labels)].mean()
+    fmt = {"realized_access": "{:.1%}", "avg_wait_days": "{:.2f}", "gave_up_rate": "{:.2%}",
+           "escalations": "{:.0f}", "cost_per_member_month": "{:.2f}"}
+    comp = pd.DataFrame({"KPI": [labels[k] for k in labels],
+                         "Baseline (Nearest provider)": [fmt[k].format(b0[k]) for k in labels],
+                         f"Improved ({pol_pick})": [fmt[k].format(b1[k]) for k in labels],
+                         "Change": [f"{b1[k] - b0[k]:+.3f}" for k in labels]})
+    st.dataframe(comp, hide_index=True, width="stretch")
+    if len(opt) and opt.feasible.any():
+        bo = opt[opt.feasible].sort_values("total_cost").iloc[0]
+        st.info(f"Cheapest design that meets the access target after the exit (from the optimization): "
+                f"{int(bo.networkAnalysts)} analysts, appointments scale {bo.apptsPerWeekScale}, gap threshold "
+                f"{int(bo.gapThreshold)} - total cost ${bo.total_cost:,.0f}.")
+
+    st.markdown("#### All scenarios and policies")
+    wide = g.pivot(index="scenario", columns="policy", values="mean").reindex(SCENARIOS)[[p_ for p_ in POLICIES if p_ in set(g.policy)]]
+    wide.index = [LAB[x] for x in wide.index]
+    st.dataframe(wide.round(4), width="stretch")
+
+# --------------------------------------------------------------------------- 4. RL comparison
+with tab_rl:
+    st.subheader("Q-learning vs PPO")
+    st.caption("Training curves are real, from the team's Python RL model (Dec 5 run). Q-learning and PPO were trained "
+               "in the same simulated setting; their final results are below.")
+    win = st.slider("Smoothing window (episodes)", 1, 50, 15)
+    r = rl.sort_values(["policy", "episode"]).copy()
+    for c in ("total_reward", "realized_access"):
+        r[c + "_s"] = r.groupby("policy")[c].transform(lambda s: s.rolling(win, min_periods=1).mean())
+    a, b = st.columns(2)
+    f1 = px.line(r, x="episode", y="total_reward_s", color="policy", color_discrete_map=POLICY_COLORS,
+                 title="Learning curve: total reward per episode (higher is better)")
+    f1.update_xaxes(title="Training episode")
+    a.plotly_chart(style(f1, y_title="Smoothed reward"), width="stretch")
+    f2 = px.line(r, x="episode", y="realized_access_s", color="policy", color_discrete_map=POLICY_COLORS,
+                 title="Realized access during training")
+    f2.update_xaxes(title="Training episode")
+    b.plotly_chart(style(f2, y_fmt=".1%"), width="stretch")
+    fin = r.groupby("policy").apply(lambda g_: g_.tail(30)[["total_reward", "realized_access"]].mean(),
+                                    include_groups=False)
+    c1, c2 = st.columns(2)
+    c1.metric("Q-learning, last 30 episodes", f"reward {fin.loc['Q-learning', 'total_reward']:.0f}")
+    c2.metric("PPO, last 30 episodes", f"reward {fin.loc['PPO', 'total_reward']:.0f}")
+
+    st.markdown("#### Final results: 200 seeds per scenario and policy (Python RL model, contract v2.5)")
+    st.caption("Access is the share of care requests seen within the distance and wait standards; differences are in "
+               "percentage points. Same seeds for every policy.")
+    cs = cmp_sum[cmp_sum.scenario == scenario].set_index("policy").reindex(POLICIES)
+    tbl = pd.DataFrame({
+        "Realized access": (cs.access * 100).map("{:.2f}%".format),
+        "95% interval": [f"{lo*100:.2f}% to {hi*100:.2f}%" for lo, hi in zip(cs.access_ci95_low, cs.access_ci95_high)],
+        "Points vs Earliest appointment": [f"{d*100:+.2f} ({lo*100:+.2f} to {hi*100:+.2f})"
+                                           for d, lo, hi in zip(cs.diff_vs_EARLIEST_SLOT, cs.diff_vs_EARLIEST_SLOT_ci95_low,
+                                                                cs.diff_vs_EARLIEST_SLOT_ci95_high)],
+        "Equity gap (points)": (cs.need_gap * 100).map("{:.2f}".format),
+        f"Average wait ({WAIT_UNIT})": cs.avg_wait_days.map("{:.2f}".format),
+        "Gave up": (cs.gave_up_rate * 100).map("{:.2f}%".format)})
+    st.dataframe(tbl, width="stretch")
+    allc = cmp_sum.copy()
+    allc["half"] = (allc.access_ci95_high - allc.access_ci95_low) / 2
+    fcr = go.Figure()
+    for pol in POLICIES:
+        gg = allc[allc.policy == pol].set_index("scenario").reindex(SCENARIOS)
+        fcr.add_trace(go.Bar(x=[LAB[x] for x in SCENARIOS], y=gg.access, name=pol, marker_color=POLICY_COLORS[pol],
+                             error_y=dict(type="data", array=gg.half, color="#191919", thickness=1.5)))
+    fcr.update_layout(barmode="group", title="Realized access, all scenarios (bars = 95% interval)")
+    fcr.update_yaxes(range=[0.80, 0.93])
+    st.plotly_chart(style(fcr, height=360, y_title="Realized access", y_fmt=".0%", hover="closest"), width="stretch")
+    st.caption("The vertical axis starts at 80% so the differences are visible.")
+
+    st.markdown(f"#### KPIs side by side - {LAB[scenario]}")
+    sub = mc[mc.scenario == scenario].groupby("policy")[list(labels)].mean().reindex(POLICIES)
+    # Equity check. Preferred: paired comparison over the Monte Carlo seeds (same seeds for every policy).
+    # A policy is rejected only if its gap (standard minus higher-need access) is WIDER than baseline's
+    # with 95% confidence (lower end of the interval above zero).
+    verdict, change_txt, gap_txt = {}, {}, {}
+    if {"realized_access_higher", "realized_access_standard"} <= set(mc.columns):
+        e = mc[mc.scenario == scenario].copy()
+        e["gap"] = (e.realized_access_standard - e.realized_access_higher) * 100
+        piv = e.pivot(index="seed", columns="policy", values="gap")
+        for p in POLICIES:
+            if p not in piv.columns:
+                gap_txt[p], change_txt[p], verdict[p] = "", "", "no runs yet"
+                continue
+            gap_txt[p] = f"{piv[p].mean():.2f}"
+            if p == "Nearest provider":
+                verdict[p], change_txt[p] = "Baseline", ""
+                continue
+            diff = (piv[p] - piv["Nearest provider"]).dropna()
+            half = 1.96 * diff.std() / np.sqrt(len(diff))
+            change_txt[p] = f"{diff.mean():+.2f} (95%: {diff.mean() - half:+.2f} to {diff.mean() + half:+.2f})"
+            verdict[p] = ("REJECTED - gap is significantly wider than baseline" if diff.mean() - half > 0
+                          else "OK - gap not significantly wider than baseline")
+        gap_note = f"paired over {len(piv)} Monte Carlo seeds"
+    else:
+        g1 = ann[ann.scenario == scenario].set_index("policy").equity_gap.reindex(POLICIES) * 100
+        for p in POLICIES:
+            gap_txt[p] = f"{g1[p]:.2f}"
+            change_txt[p] = "" if p == "Nearest provider" else f"{g1[p] - g1['Nearest provider']:+.2f}"
+            verdict[p] = "Baseline" if p == "Nearest provider" else "single seed only - add equity columns to monte_carlo.csv"
+        gap_note = "single seed-42 run"
+    table = pd.DataFrame({
+        "Realized access": sub.realized_access.map("{:.1%}".format),
+        f"Wait ({WAIT_UNIT})": sub.avg_wait_days.map("{:.2f}".format),
+        "Gave up": sub.gave_up_rate.map("{:.2%}".format),
+        "Escalations / yr": sub.escalations.map("{:.0f}".format),
+        "Cost / member / mo": sub.cost_per_member_month.map("${:,.2f}".format),
+        "Equity gap (pts)": pd.Series(gap_txt),
+        "Gap change vs baseline (pts)": pd.Series(change_txt),
+        "Equity check": pd.Series(verdict)})
+    st.dataframe(table, width="stretch")
+    st.caption(f"Rule from our plan: a policy that widens the access gap for higher-need members compared "
+               f"with the baseline is rejected. Gap = standard-need access minus higher-need access, {gap_note}.")
+
+    # David's request: report the window after the group exit and the higher vs standard gap for each policy
+    st.markdown("#### After the group exit (seed-42 run, months from the exit to the end of the year)")
+    if EXIT_GROUP:
+        post = kpi[(kpi.scenario == scenario) & (kpi.month >= EXIT_MONTH)]
+        pw = post.groupby("policy").apply(
+            lambda g_: pd.Series(dict(
+                access=np.average(g_.realized_access.fillna(0), weights=np.maximum(g_.requests, 1)),
+                higher=np.average(g_.realized_access_higher.fillna(g_.realized_access).fillna(0), weights=np.maximum(g_.requests, 1)),
+                standard=np.average(g_.realized_access_standard.fillna(g_.realized_access).fillna(0), weights=np.maximum(g_.requests, 1)),
+                wait=g_.avg_wait_days.mean(), gave_up=np.average(g_.gave_up_rate.fillna(0), weights=np.maximum(g_.requests, 1)))),
+            include_groups=False).reindex([p for p in POLICIES if p in set(post.policy)])
+        st.dataframe(pd.DataFrame({
+            "Realized access": pw.access.map("{:.1%}".format),
+            "Higher-need": pw.higher.map("{:.1%}".format), "Standard-need": pw.standard.map("{:.1%}".format),
+            "Gap (pts)": ((pw.standard - pw.higher) * 100).map("{:.1f}".format),
+            f"Avg wait ({WAIT_UNIT})": pw.wait.map("{:.1f}".format), "Gave up": pw.gave_up.map("{:.1%}".format)}),
+            width="stretch")
+        st.caption("If the learned policies only tie the Earliest-appointment rule, that is a finding: they discover the "
+                   "earliest-appointment rule on their own, and routing cannot create capacity, so recovery after an exit "
+                   "depends on recruiting and slots.")
+    else:
+        st.info("Pick a scenario with a group exit (Inputs tab) to see the window after the exit.")
+
+# --------------------------------------------------------------------------- 5. Experiments
+with tab_exp:
+    st.subheader("Simulation experiments")
+    t_opt, t_cmp, t_mc, t_sens, t_cal = st.tabs(["Optimization", "Compare runs", "Monte Carlo", "Sensitivity", "Calibration and validation"])
+
+    with t_opt:
+        st.markdown("**Goal:** minimize total cost (analysts + recruits + extra appointment slots) while realized access "
+                    "after the group exit stays at or above the target (90% in the contract). "
+                    "`recruitSuccess` is fixed at 0.6 because the plan can't control it.")
+        o = opt.copy()
+        o["Result"] = np.where(o.feasible, "Meets access target", "Misses access target")
+        feas = o[o.feasible]
+        fo = px.scatter(o, x="realized_access_after_exit", y="total_cost", color="Result",
+                        color_discrete_map={"Meets access target": "#257de0", "Misses access target": "#b0b0b0"},
+                        hover_data=["iteration", "apptsPerWeekScale", "networkAnalysts", "gapThreshold"],
+                        title="Each dot is one design tried")
+        fo.update_traces(marker=dict(size=10, line=dict(width=2, color="#ffffff")))
+        if len(feas):
+            best = feas.sort_values("total_cost").iloc[0]
+            fo.add_trace(go.Scatter(x=[best.realized_access_after_exit], y=[best.total_cost], mode="markers",
+                                    name="Cheapest design that meets the target",
+                                    marker=dict(size=18, symbol="star", color="#f47230", line=dict(width=2, color="#ffffff"))))
+            st.success(f"Cheapest design that meets the target: appointments scale **{best.apptsPerWeekScale}**, analysts "
+                       f"**{int(best.networkAnalysts)}**, gap threshold **{int(best.gapThreshold)}** -> total cost "
+                       f"**${best.total_cost:,.0f}**, realized access after the exit **{best.realized_access_after_exit:.1%}**.")
+        else:
+            st.warning("No design met the access target in these runs.")
+        fo.update_xaxes(title="Realized access after the exit")
+        st.plotly_chart(style(fo, height=360, hover="closest", y_title="Total cost ($)", y_fmt=",.0f"), width="stretch")
+        st.dataframe(o.sort_values(["feasible", "total_cost"], ascending=[False, True]).head(10).drop(columns="Result"),
+                     hide_index=True, width="stretch")
+
+    with t_cmp:
+        st.markdown(f"Same scenario (**{LAB[scenario]}**), same seed for every policy (one saved run each; "
+                    f"see Monte Carlo for many seeds).")
+        c = cmp_runs[cmp_runs.scenario == scenario]
+        st.dataframe(c.drop(columns="scenario").set_index("policy").reindex(POLICIES).round(4), width="stretch")
+
+    with t_mc:
+        mm = mc[mc.scenario == scenario]
+        st.markdown(f"**{mm.seed.nunique()} replications** for **{LAB[scenario]}**.")
+        fmc = px.box(mm, x="policy", y="realized_access", color="policy", color_discrete_map=POLICY_COLORS,
+                     category_orders={"policy": POLICIES}, points="outliers")
+        st.plotly_chart(style(fmc, height=340, y_title="Realized access", y_fmt=".1%", legend=False, hover="closest"), width="stretch")
+        gg = mm.groupby("policy")["realized_access"].agg(["mean", "std", "count"]).reindex(POLICIES)
+        half = 1.96 * gg["std"] / np.sqrt(gg["count"])
+        st.dataframe(pd.DataFrame({"Mean": gg["mean"].map("{:.2%}".format), "95% interval low": (gg["mean"] - half).map("{:.2%}".format),
+                                   "95% interval high": (gg["mean"] + half).map("{:.2%}".format),
+                                   "Replications": gg["count"].astype(int)}), width="stretch")
+
+    with t_sens:
+        st.markdown("Realized access as one input changes (line = mean, band = 5th to 95th percentile).")
+        pars = list(dict.fromkeys(sens.parameter))
+        n_rows = int(np.ceil(len(pars) / 3))
+        fs = make_subplots(rows=n_rows, cols=3, subplot_titles=pars, vertical_spacing=0.16)
+        for k, par in enumerate(pars):
+            s_ = sens[sens.parameter == par].sort_values("value")
+            rr, cc = k // 3 + 1, k % 3 + 1
+            fs.add_trace(go.Scatter(x=list(s_.value) + list(s_.value[::-1]),
+                                    y=list(s_.realized_access_p95) + list(s_.realized_access_p05[::-1]),
+                                    fill="toself", fillcolor="rgba(37,125,224,0.15)", line=dict(width=0),
+                                    hoverinfo="skip", showlegend=False), row=rr, col=cc)
+            fs.add_trace(go.Scatter(x=s_.value, y=s_.realized_access_mean, mode="lines+markers",
+                                    line=dict(color="#257de0", width=2), marker=dict(size=8), showlegend=False), row=rr, col=cc)
+        fs.update_yaxes(tickformat=".1%", gridcolor=GRID)
+        fs.update_xaxes(gridcolor=GRID)
+        fs.update_layout(template="plotly_white", height=260 * n_rows, margin=dict(l=10, r=10, t=50, b=10), hovermode="x")
+        st.plotly_chart(fs, width="stretch")
+        rg = sens.groupby("parameter").realized_access_mean.agg(lambda x: x.max() - x.min()).sort_values(ascending=False)
+        st.dataframe(pd.DataFrame({"Change in mean access across the range (pts)": (rg * 100).round(2)}), width="stretch")
+
+    with t_cal:
+        st.markdown("**Calibration:** day-one checks against the AI Part 1 planner.")
+        c_ = calib.copy()
+        c_["difference"] = (c_.model_value - c_.target).round(3)
+        st.dataframe(c_, hide_index=True, width="stretch")
+        st.markdown("**Validation:** outside benchmarks the model was never tuned on.")
+        st.dataframe(bench, hide_index=True, width="stretch",
+                     column_config={"url": st.column_config.LinkColumn("Source link")})
+
+# --------------------------------------------------------------------------- 6. Report
+with tab_report:
+    st.subheader("Report")
+    if IS_SAMPLE:
+        st.info("Draft layout. Numbers come from SAMPLE data - rewrite after the real runs.")
+    mcm = mc.groupby(["scenario", "policy"]).realized_access.mean().unstack()
+    n_seeds = int(mc.groupby(["scenario", "policy"]).seed.nunique().min())
+    b_near, b_earl = mcm.loc["baseline", "Nearest provider"], mcm.loc["baseline", "Earliest appointment"]
+    w_near = mcm.loc["exit_westchester", "Nearest provider"]
+    p_near = mcm.loc["exit_pinecrest", "Nearest provider"]
+    base = ann[(ann.scenario == "baseline") & (ann.policy == "Nearest provider")].iloc[0]
+    sv = sens.set_index(["parameter", "value"]).realized_access_mean
+    asc = sens[sens.parameter == "apptsPerWeekScale"].set_index("value").realized_access_mean
+    bg = sens[sens.parameter == "backgroundShare"].set_index("value").realized_access_mean
+    rs = sens[sens.parameter == "recruitSuccess"].set_index("value").realized_access_mean
+    best_opt = opt.realized_access_after_exit.max()
+    st.caption(f"Draft written from the saved model runs ({n_seeds} Monte Carlo seeds per scenario and policy). "
+               "Team: edit the wording before the final.")
+    st.markdown("### What did the model reveal that was not obvious before?")
+    st.markdown(
+        f"- On paper the network covers **{base.geo_adequacy:.1%}** of members (distance only), but realized access is "
+        f"about **{b_near:.1%}**: open appointment slots and panel seats, not just distance, decide who gets care.\n"
+        f"- Losing the largest group (Westchester) drops realized access to **{w_near:.1%}** under the nearest-provider rule, "
+        f"more than losing Pinecrest (**{p_near:.1%}**).\n"
+        f"- Access depends on how full provider calendars already are (`backgroundShare`, the share of slots taken by patients outside our 600 members): it stays near "
+        f"{bg.loc[0.60]:.0%} to {bg.loc[0.80]:.0%} up to 0.80, then falls to {bg.loc[0.90]:.0%} at 0.90 and {bg.loc[0.95]:.0%} at 0.95.\n"
+        f"- More appointment slots help up to a point: access rises from {asc.loc[0.5]:.0%} at half the slots to "
+        f"{asc.loc[1.5]:.0%} at 1.5 times, then levels off.\n"
+        f"- Recruiting new providers barely moves access ({rs.loc[0.2]:.1%} at 20% success, {rs.loc[1.0]:.1%} at 100%).\n"
+        f"- Not one of the {len(opt)} designs tried reached the 90% target after the exit; the best reached "
+        f"**{best_opt:.1%}**.")
+    st.markdown("### What decisions or policies could improve the system?")
+    st.markdown(
+        f"- Routing members to the earliest open appointment raises baseline access from **{b_near:.1%}** to "
+        f"**{b_earl:.1%}** with no added providers. The learned policies (Q-learning, PPO) land close to it but do not beat it; "
+        "see the RL tab for the 200-seed results and the equity check.\n"
+        "- Protecting appointment slots matters more than recruiting: keep slots open before adding more providers.\n"
+        "- Watch how full provider calendars already are. Once more than about 85% of slots are taken by other patients, access drops sharply.")
+    st.markdown("### Recommendations for stakeholders")
+    st.markdown(
+        "- Members: offer the earliest open appointment and show wait times, not only the nearest office.\n"
+        "- Providers and clinics: keep new-patient slots open; panel-full status is what turns a nearby provider into a miss.\n"
+        "- Provider Relations / network development: plan for the loss of a large group before it happens; "
+        "Westchester is the largest exposure.\n"
+        "- Regulators and leadership: the 90% target after a large exit was not met by any design tried here, so decide "
+        "whether the target or the levers need to change.")
+    st.markdown("### Limitations")
+    st.markdown("- Providers, locations and acceptance status come from public directories; members, panel sizes, seats "
+                "and appointment slots are made up.\n- Distances use a 1-mile grid, not road routing.\n"
+                "- A synthetic model cannot show that a real plan is compliant.\n- Calibration is not validation; see the validation tab.")
