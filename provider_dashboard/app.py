@@ -26,55 +26,94 @@ from plotly.subplots import make_subplots
 
 st.set_page_config(page_title="Provider Network Access and Cost", page_icon="🏥", layout="wide")
 
-# --------------------------------------------------------------------------- look and feel
+# --------------------------------------------------------------------------- look and feel (dark, glass, neon)
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+:root { --bg:#060a13; --panel:rgba(148,163,184,0.06); --line:rgba(125,211,252,0.16); --cyan:#22d3ee; --violet:#a78bfa;
+        --ink:#e6edf7; --muted:#94a3b8; }
 html, body, [class*="css"], .stMarkdown, .stCaption, button, input, select, textarea { font-family: 'Inter', sans-serif; }
+h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif !important; letter-spacing: -0.01em; color: var(--ink); }
+[data-testid="stAppViewContainer"] {
+  background:
+    radial-gradient(1100px 600px at 8% -10%, rgba(34,211,238,0.13), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, rgba(167,139,250,0.14), transparent 60%),
+    linear-gradient(rgba(148,163,184,0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(148,163,184,0.045) 1px, transparent 1px) 0 0 / 44px 44px,
+    var(--bg);
+}
+[data-testid="stHeader"] { background: rgba(6,10,19,0.6); backdrop-filter: blur(8px); }
 .block-container { padding-top: 3.4rem; max-width: 1500px; }
-h1, h2, h3, h4 { letter-spacing: -0.01em; }
 
-/* Hero banner */
-.hero { background: linear-gradient(120deg, #0b2545 0%, #134074 55%, #1d6fb8 100%); color: #ffffff;
-        border-radius: 18px; padding: 28px 34px 24px 34px; margin-bottom: 18px; position: relative; overflow: hidden;
-        box-shadow: 0 10px 30px rgba(11, 37, 69, 0.25); }
-.hero:after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
-              background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%); }
-.hero h1 { color: #ffffff; font-size: 2.3rem; font-weight: 800; margin: 0 0 6px 0; padding: 0; }
-.hero p { color: #dbe7f5; font-size: 1.02rem; margin: 0 0 14px 0; max-width: 1000px; }
-.badge { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
-         color: #ffffff; border-radius: 999px; padding: 3px 12px; margin: 0 6px 6px 0; font-size: 0.80rem; font-weight: 500; }
+/* Hero */
+.hero { position: relative; overflow: hidden; border-radius: 22px; padding: 30px 34px 24px 34px; margin-bottom: 18px;
+        background: linear-gradient(135deg, rgba(15,23,42,0.85), rgba(15,23,42,0.55));
+        border: 1px solid var(--line); backdrop-filter: blur(14px);
+        box-shadow: 0 0 0 1px rgba(34,211,238,0.05), 0 20px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05); }
+.hero:before { content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1px; pointer-events: none;
+               background: linear-gradient(120deg, rgba(34,211,238,0.7), rgba(167,139,250,0.15) 40%, rgba(167,139,250,0.7));
+               -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+               -webkit-mask-composite: xor; mask-composite: exclude; }
+.hero:after { content: ""; position: absolute; right: -120px; top: -140px; width: 420px; height: 420px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(34,211,238,0.22), transparent 65%); filter: blur(10px); }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; letter-spacing: 0.18em; color: var(--cyan);
+           text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.pulse { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,0.7);
+         animation: pulse 1.8s infinite; display: inline-block; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,0.6); } 70% { box-shadow: 0 0 0 10px rgba(52,211,153,0); }
+                   100% { box-shadow: 0 0 0 0 rgba(52,211,153,0); } }
+.hero h1 { font-family: 'Space Grotesk', sans-serif !important; font-size: 2.7rem; font-weight: 700; margin: 0 0 8px 0; padding: 0;
+           background: linear-gradient(90deg, #f8fafc 0%, #7dd3fc 45%, #c4b5fd 100%); -webkit-background-clip: text;
+           background-clip: text; color: transparent; }
+.hero p { color: #b6c2d6; font-size: 1.02rem; margin: 0 0 16px 0; max-width: 1020px; line-height: 1.55; }
+.badge { display: inline-block; background: rgba(34,211,238,0.07); border: 1px solid rgba(34,211,238,0.30);
+         color: #cffafe; border-radius: 8px; padding: 4px 11px; margin: 0 6px 6px 0; font-size: 0.74rem;
+         font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
 
-/* Headline finding cards */
-.kgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 4px 0 22px 0; }
+/* Headline cards */
+.kgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 4px 0 24px 0; }
 @media (max-width: 1100px) { .kgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.kcard { background: #ffffff; border: 1px solid #e3e8ef; border-left: 6px solid var(--accent); border-radius: 14px;
-         padding: 14px 16px 12px 16px; box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06); }
-.klabel { color: #5b6573; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-.kvalue { color: #101828; font-size: 1.75rem; font-weight: 800; margin: 2px 0 2px 0; }
-.knote { color: #475467; font-size: 0.86rem; line-height: 1.35; }
+.kcard { position: relative; overflow: hidden; background: linear-gradient(160deg, rgba(15,23,42,0.85), rgba(15,23,42,0.55));
+         border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 14px 18px; backdrop-filter: blur(12px);
+         transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.kcard:before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+                background: linear-gradient(90deg, var(--accent), transparent); }
+.kcard:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 0 24px -6px var(--accent); }
+.klabel { color: var(--muted); font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+          font-family: 'JetBrains Mono', monospace; }
+.kvalue { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: clamp(1.25rem, 1.9vw, 1.8rem); white-space: nowrap; font-weight: 700; margin: 6px 0 4px 0;
+          text-shadow: 0 0 18px var(--accent); }
+.kvalue .unit { font-size: 0.55em; opacity: 0.85; margin-left: 4px; text-shadow: none; }
+.knote { color: #aab6c8; font-size: 0.85rem; line-height: 1.4; }
 
-/* Tabs as pills */
+/* Tabs */
 .stTabs [role="tablist"] { gap: 8px; border-bottom: none !important; flex-wrap: wrap; box-shadow: none !important; }
 .stTabs [role="tablist"] > div:not([data-testid="stTab"]) { display: none; }
-.stTabs [data-testid="stTab"] { background: #e9eef6; border-radius: 999px; padding: 7px 18px; height: auto;
-                                border: none !important; transition: background 0.15s; }
-.stTabs [data-testid="stTab"]:hover { background: #d6e1f0; }
-.stTabs [data-testid="stTab"] p { font-weight: 600; color: #344054; margin: 0; }
-.stTabs [data-testid="stTab"][aria-selected="true"] { background: #134074; }
-.stTabs [data-testid="stTab"][aria-selected="true"] p { color: #ffffff !important; }
+.stTabs [data-testid="stTab"] { background: rgba(148,163,184,0.06); border: 1px solid rgba(148,163,184,0.16) !important;
+                                border-radius: 10px; padding: 7px 18px; height: auto; transition: all 0.15s; }
+.stTabs [data-testid="stTab"]:hover { border-color: rgba(34,211,238,0.5) !important; background: rgba(34,211,238,0.07); }
+.stTabs [data-testid="stTab"] p { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: #cbd5e1; margin: 0; }
+.stTabs [data-testid="stTab"][aria-selected="true"] { background: linear-gradient(90deg, rgba(34,211,238,0.22), rgba(167,139,250,0.22));
+                                                      border-color: rgba(34,211,238,0.7) !important;
+                                                      box-shadow: 0 0 18px -4px rgba(34,211,238,0.7); }
+.stTabs [data-testid="stTab"][aria-selected="true"] p { color: #f8fafc !important; }
 
-/* Metric tiles as cards */
-div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 12px 14px;
-                              box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05); }
-div[data-testid="stMetricLabel"] p { font-weight: 600; color: #5b6573; }
-div[data-testid="stMetricValue"] { font-weight: 700; }
+/* Metric tiles */
+div[data-testid="stMetric"] { background: linear-gradient(160deg, rgba(15,23,42,0.85), rgba(15,23,42,0.5));
+                              border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(10px); }
+div[data-testid="stMetricLabel"] p { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem !important; color: var(--muted);
+                                     text-transform: uppercase; letter-spacing: 0.08em; }
+div[data-testid="stMetricValue"] { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #f1f5f9; font-size: 1.7rem; }
+.modebar { background: transparent !important; }
+.modebar-btn path { fill: #64748b !important; }
 
-/* Charts and tables sit on white cards */
-div[data-testid="stPlotlyChart"] { background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px;
-                                   box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04); }
-div[data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; }
-.foot { color: #667085; font-size: 0.82rem; text-align: center; padding: 8px 0 18px 0; }
+/* Charts, tables, alerts */
+div[data-testid="stPlotlyChart"] { background: linear-gradient(160deg, rgba(15,23,42,0.80), rgba(15,23,42,0.50));
+                                   border: 1px solid var(--line); border-radius: 16px; padding: 8px; backdrop-filter: blur(10px); }
+div[data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+div[data-testid="stAlert"] { border-radius: 12px; border: 1px solid var(--line); backdrop-filter: blur(8px); }
+hr { border-color: rgba(148,163,184,0.15) !important; }
+.foot { color: #64748b; font-size: 0.78rem; text-align: center; padding: 8px 0 18px 0; font-family: 'JetBrains Mono', monospace; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -86,20 +125,20 @@ PACK = DATA / "pack"
 POLICY_LABEL = {"BASELINE": "Nearest provider", "EARLIEST_SLOT": "Earliest appointment",
                 "QTABLE": "Q-learning", "PPO": "PPO"}
 POLICIES = list(POLICY_LABEL.values())
-POLICY_COLORS = {"Nearest provider": "#257de0", "Earliest appointment": "#5b6b7b",
-                 "Q-learning": "#f47230", "PPO": "#00b894"}
+POLICY_COLORS = {"Nearest provider": "#38bdf8", "Earliest appointment": "#c084fc",
+                 "Q-learning": "#fb923c", "PPO": "#34d399"}
 SCENARIO_LABEL = {"baseline": "Baseline", "exit_pinecrest": "Pinecrest exit",
                   "exit_westchester": "Westchester exit (largest group)", "growth_20": "20% enrollment growth",
                   "exit_pinecrest_growth_20": "Pinecrest exit + 20% growth"}
-MEASURE_COLORS = {"Geographic adequacy": "#257de0", "Appointment availability": "#f47230",
-                  "Realized access": "#00b894"}
+MEASURE_COLORS = {"Geographic adequacy": "#38bdf8", "Appointment availability": "#fb923c",
+                  "Realized access": "#34d399"}
 # Same colors and words as the 3D map legend in AnyLogic (seats LEFT, not share used).
-SEAT_COLORS = {"2 or more seats left": "#0aac23", "1 seat left": "#fbb315",
-               "Panel full": "#dc3c3d", "Left the network": "#8a8a8a",
-               "Recruited provider": "#8e5bd9"}
+SEAT_COLORS = {"2 or more seats left": "#22c55e", "1 seat left": "#facc15",
+               "Panel full": "#ef4444", "Left the network": "#64748b",
+               "Recruited provider": "#a855f7"}
 SEAT_SYMBOLS = {"2 or more seats left": "circle", "1 seat left": "square",
                 "Panel full": "diamond", "Left the network": "x", "Recruited provider": "star"}
-INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
+INK, MUTED, GRID = "#cbd5e1", "#94a3b8", "rgba(148,163,184,0.13)"
 # Contract v2.5: waits are business days (42 CFR 422.112(a)(6)(i)(C)). Keep equal to the AnyLogic slider label.
 WAIT_UNIT = "business days"
 
@@ -173,12 +212,14 @@ LAB = {sc: SCENARIO_LABEL.get(sc, sc) for sc in SCENARIOS}
 
 
 def style(fig, height=330, y_title=None, y_fmt=None, legend=True, hover="x unified"):
-    fig.update_layout(template="plotly_white", height=height, margin=dict(l=14, r=14, t=52, b=10),
+    fig.update_layout(template="plotly_dark", height=height, margin=dict(l=14, r=14, t=52, b=10),
                       font=dict(family="Inter, sans-serif", color=INK, size=13), legend_title_text="", hovermode=hover,
-                      title_font=dict(size=15, color="#101828"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#ffffff",
+                      title_font=dict(family="Space Grotesk, sans-serif", size=15, color="#f1f5f9"),
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                      hoverlabel=dict(bgcolor="#0f172a", bordercolor="#22d3ee", font=dict(color="#e2e8f0")),
                       showlegend=legend, legend=dict(orientation="h", y=-0.28))
-    fig.update_xaxes(gridcolor=GRID, linecolor="#c2c2c2")
-    fig.update_yaxes(gridcolor=GRID, linecolor="#c2c2c2", title=y_title, tickformat=y_fmt)
+    fig.update_xaxes(gridcolor=GRID, linecolor="rgba(148,163,184,0.35)", zerolinecolor=GRID)
+    fig.update_yaxes(gridcolor=GRID, linecolor="rgba(148,163,184,0.35)", zerolinecolor=GRID, title=y_title, tickformat=y_fmt)
     return fig
 
 
@@ -203,6 +244,7 @@ ann = year_summary(kpi)
 n_mc_seeds = int(mc.groupby(["scenario", "policy"]).seed.nunique().min())
 st.markdown(f"""
 <div class="hero">
+  <div class="eyebrow"><span class="pulse"></span>Simulation results // South Florida Medicaid network</div>
   <h1>Provider Network Access and Cost</h1>
   <p>A South Florida Medicaid network from Fort Lauderdale to Homestead, simulated for one year in AnyLogic.
   When a provider group leaves or enrollment grows, which levers keep members seen on time: smarter routing,
@@ -225,22 +267,22 @@ _cards = []
 _w = mc.pivot_table(index=["scenario", "seed"], columns="policy", values="realized_access")
 if {"Earliest appointment", "Nearest provider"} <= set(_w.columns):
     _gain = ((_w["Earliest appointment"] - _w["Nearest provider"]) * 100).groupby(level=0).mean()
-    _cards.append(kcard("Smarter routing, no added cost", f"+{_gain.min():.1f} to +{_gain.max():.1f} pts",
-                        f"Earliest-appointment routing vs nearest provider, in every scenario ({n_mc_seeds} seeds each)", "#00b894"))
+    _cards.append(kcard("Smarter routing, no added cost", f"+{_gain.min():.1f} to +{_gain.max():.1f}<span class='unit'>pts</span>",
+                        f"Earliest-appointment routing vs nearest provider, in every scenario ({n_mc_seeds} seeds each)", "#34d399"))
 _pl = plans.set_index(["policy", "plan"])
 _ro = "Recruiting only (no extra slots)"
 if ("Earliest appointment", _ro) in _pl.index:
     r_ = _pl.loc[("Earliest appointment", _ro)]
     _cards.append(kcard("Best value plan", f"{r_.access:.1%}",
-                        f"Earliest-appointment routing plus recruiting, about ${r_.cost / 1000:,.0f}K a year (Pinecrest exit, 20 seeds)", "#257de0"))
+                        f"Earliest-appointment routing plus recruiting, about ${r_.cost / 1000:,.0f}K a year (Pinecrest exit, 20 seeds)", "#38bdf8"))
 _paid = plans[(plans.policy == "Nearest provider") & (plans.plan.str.contains("everyone")) & (plans.plan != _ro)]
 if len(_paid) and ("Nearest provider", _ro) in _pl.index:
     p_, b_ = _paid.sort_values("cost").iloc[-1], _pl.loc[("Nearest provider", _ro)]
-    _cards.append(kcard("Paying everyone for extra slots", f"{(p_.access - b_.access) * 100:+.1f} pts",
-                        f"for ${p_.cost / 1e6:,.2f}M vs ${b_.cost / 1000:,.0f}K, because other patients fill most new slots", "#f47230"))
+    _cards.append(kcard("Paying everyone for extra slots", f"{(p_.access - b_.access) * 100:+.1f}<span class='unit'>pts</span>",
+                        f"for ${p_.cost / 1e6:,.2f}M vs ${b_.cost / 1000:,.0f}K, because other patients fill most new slots", "#fb923c"))
 _best = plans.sort_values("access").iloc[-1]
-_cards.append(kcard("90% access target", f"{_best.access:.1%} best",
-                    f"No plan averaged 90% after the exit. Best: {_best.plan.lower()} with {_best.policy.lower()} routing", "#c84f6e"))
+_cards.append(kcard("90% access target", f"{_best.access:.1%}<span class='unit'>best</span>",
+                    f"No plan averaged 90% after the exit. Best: {_best.plan.lower()} with {_best.policy.lower()} routing", "#f472b6"))
 st.markdown('<div class="kgrid">' + "".join(_cards) + "</div>", unsafe_allow_html=True)
 if IS_SAMPLE:
     st.warning("SAMPLE DATA - made by a Python stand-in so the dashboard could be built before the AnyLogic "
@@ -287,7 +329,7 @@ with tab_inputs:
     show["exitGroup"] = show["exitGroup"].fillna("")
 
     st.caption("What each saved scenario means. The highlighted row is the one the KPIs, RL comparison and Experiments tabs are showing.")
-    st.dataframe(show.style.apply(lambda r: ["background-color: #e8f1fb; font-weight: 600" if r["scenario"] == scenario else "" for _ in r], axis=1)
+    st.dataframe(show.style.apply(lambda r: ["background-color: rgba(34,211,238,0.16); color: #f8fafc; font-weight: 600" if r["scenario"] == scenario else "" for _ in r], axis=1)
                  .format({"backgroundShare": "{:.2f}", "growthPct": "{:.0f}"}),
                  hide_index=True, width="stretch")
 
@@ -403,16 +445,16 @@ with tab_kpis:
     eq["group"] = eq["group"].map({"realized_access_higher": "Higher-need members",
                                    "realized_access_standard": "Standard-need members"})
     fe = px.line(eq, x="month", y="share", color="group", markers=True,
-                 color_discrete_map={"Higher-need members": "#f47230", "Standard-need members": "#257de0"},
+                 color_discrete_map={"Higher-need members": "#fb923c", "Standard-need members": "#38bdf8"},
                  title=f"Equity check: realized access by need tier ({policy})")
     fe.update_traces(line=dict(width=2), marker=dict(size=7))
     fe.update_xaxes(dtick=1, title="Month")
     a.plotly_chart(style(vline(fe), y_fmt=".1%"), width="stretch")
     fp = make_subplots(specs=[[{"secondary_y": False}]])
-    fp.add_bar(x=m_sel.month, y=m_sel.recruits_activated, name="Recruits activated", marker_color="#8e5bd9",
-               marker_line_color="#ffffff", marker_line_width=2)
+    fp.add_bar(x=m_sel.month, y=m_sel.recruits_activated, name="Recruits activated", marker_color="#a855f7",
+               marker_line_color="#060a13", marker_line_width=2)
     fp.add_trace(go.Scatter(x=m_sel.month, y=m_sel.active_providers, name="Active providers (right axis)",
-                            mode="lines+markers", line=dict(color="#257de0", width=2), yaxis="y2"))
+                            mode="lines+markers", line=dict(color="#38bdf8", width=2), yaxis="y2"))
     fp.update_layout(yaxis2=dict(overlaying="y", side="right", title="Active providers", showgrid=False, tickformat="d"),
                      title=f"Network size and recruiting ({policy})")
     fp.update_xaxes(dtick=1, title="Month")
@@ -429,13 +471,13 @@ with tab_kpis:
     if len(esc):
         fx = px.bar(esc, x="month", y="escalations", color="specialty", barmode="stack",
                     title=f"Escalated requests by specialty ({policy})",
-                    color_discrete_sequence=["#257de0", "#f47230", "#00b894", "#8d5fd3", "#c84f6e", "#0f8fb5", "#7a7a28"])
-        fx.update_traces(marker_line_color="#ffffff", marker_line_width=2,
+                    color_discrete_sequence=["#38bdf8", "#fb923c", "#34d399", "#c084fc", "#f472b6", "#22d3ee", "#facc15"])
+        fx.update_traces(marker_line_color="#060a13", marker_line_width=2,
                          hovertemplate="<b>%{fullData.name}</b><br>Month %{x}: %{y} escalated<extra></extra>")
         fx.update_xaxes(dtick=1, title="Month")
         st.plotly_chart(style(fx, y_title="Requests", hover="closest"), width="stretch")
     else:
-        fe = go.Figure(go.Bar(x=m_sel.month, y=m_sel.escalations, marker_color="#c84f6e", marker_line_color="#ffffff", marker_line_width=2,
+        fe = go.Figure(go.Bar(x=m_sel.month, y=m_sel.escalations, marker_color="#f472b6", marker_line_color="#060a13", marker_line_width=2,
                               hovertemplate="Month %{x}: %{y} escalated<extra></extra>"))
         fe.update_layout(title=f"Escalations per month ({policy}) - the by-specialty split was not exported for this run")
         fe.update_xaxes(dtick=1, title="Month")
@@ -453,8 +495,13 @@ with tab_kpis:
         return [[w_, n_], [el_, n_], [el_, sl_], [w_, sl_], [w_, n_]]
 
     _wet = [[_cell(r_, c_)] for r_, c_ in zip(*np.where(_grid == 1))]
+    _box = [[[META["lon_west"] - 1, META["lat_north"] + 1], [META["lon_west"] + 2, META["lat_north"] + 1],
+             [META["lon_west"] + 2, META["lat_north"] - 2], [META["lon_west"] - 1, META["lat_north"] - 2],
+             [META["lon_west"] - 1, META["lat_north"] + 1]]]
     PLAIN_LAYERS = [
-        dict(sourcetype="geojson", type="fill", color="#bcd5ea", opacity=1.0, below="traces", fill=dict(outlinecolor="#bcd5ea"),
+        dict(sourcetype="geojson", type="fill", color="#0f172a", opacity=1.0, below="traces",
+             source={"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": _box}}),
+        dict(sourcetype="geojson", type="fill", color="#0c4a6e", opacity=1.0, below="traces", fill=dict(outlinecolor="#0c4a6e"),
              source={"type": "Feature", "properties": {}, "geometry": {"type": "MultiPolygon", "coordinates": _wet}},
              )]
     pr = providers.set_index("provider_id").copy()
@@ -526,7 +573,7 @@ with tab_kpis:
         """spec = list of specialties; when given, the figure carries a Play button that animates months 1-12 in the browser."""
         fm = go.Figure()
         fm.add_trace(go.Scattermap(lat=zips.map_lat, lon=zips.map_lon, mode="text", text=zips.area,
-                                   textfont=dict(size=11, color="#555555"), hoverinfo="skip", showlegend=False))
+                                   textfont=dict(size=11, color="#94a3b8"), hoverinfo="skip", showlegend=False))
         for t in status_traces(shown):
             fm.add_trace(t)
         if selected is not None and selected in shown.index:
@@ -534,17 +581,17 @@ with tab_kpis:
             fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
                                        marker=dict(size=26, color="rgba(25,25,25,0)")))
             fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
-                                       marker=dict(size=19, color="#191919")))
+                                       marker=dict(size=19, color="#f8fafc")))
             fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
                                        marker=dict(size=13, color=SEAT_COLORS[r.status])))
-        fm.update_layout(template="plotly_white", height=720, margin=dict(l=0, r=0, t=0, b=0), hovermode="closest",
-                         map=dict(style="carto-positron" if street else "white-bg", layers=[] if street else PLAIN_LAYERS,
+        fm.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", height=720, margin=dict(l=0, r=0, t=0, b=0), hovermode="closest",
+                         map=dict(style="carto-darkmatter" if street else "white-bg", layers=[] if street else PLAIN_LAYERS,
                                   center=dict(lat=25.83, lon=-80.30), zoom=9.0),
-                         legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(255,255,255,0.85)"), legend_title_text="")
+                         legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(6,10,19,0.80)", font=dict(color="#e2e8f0")), legend_title_text="")
         if spec is not None:
             tr_idx = list(range(1, 1 + len(SEAT_COLORS)))
             label = lambda k: [dict(text=f"<b>Month {k}</b>", x=0.99, y=0.99, xref="paper", yref="paper", xanchor="right",
-                                    yanchor="top", showarrow=False, font=dict(size=16), bgcolor="rgba(255,255,255,0.85)")]
+                                    yanchor="top", showarrow=False, font=dict(size=16, color="#e2e8f0"), bgcolor="rgba(6,10,19,0.80)")]
             fm.update_layout(annotations=label(mo))
             frames = []
             for k in range(1, 13):
@@ -554,7 +601,7 @@ with tab_kpis:
             fm.frames = frames
             fm.update_layout(updatemenus=[dict(
                 type="buttons", direction="left", x=0.01, y=0.99, xanchor="left", yanchor="top", showactive=False,
-                bgcolor="white", bordercolor="#bbbbbb", pad=dict(l=6, r=6, t=4, b=4),
+                bgcolor="#0f172a", bordercolor="#22d3ee", font=dict(color="#e2e8f0"), pad=dict(l=6, r=6, t=4, b=4),
                 buttons=[dict(label="Play the year", method="animate",
                               args=[[str(k) for k in range(1, 13)],
                                     dict(frame=dict(duration=900, redraw=True), transition=dict(duration=0),
@@ -627,7 +674,7 @@ with tab_scen:
     for k, pol in enumerate(POLICIES):
         gg = g[g.policy == pol].set_index("scenario").reindex(SCENARIOS)
         fb.add_trace(go.Scatter(x=np.arange(len(SCENARIOS)) + (k - 1.5) * 0.15, y=gg["mean"], mode="markers", name=pol,
-                                marker=dict(size=12, color=POLICY_COLORS[pol], line=dict(width=2, color="#ffffff")),
+                                marker=dict(size=12, color=POLICY_COLORS[pol], line=dict(width=2, color="#060a13")),
                                 error_y=dict(type="data", array=gg["half"], color=POLICY_COLORS[pol], thickness=2)))
     fb.update_xaxes(tickvals=list(range(len(SCENARIOS))), ticktext=[LAB[x] for x in SCENARIOS])
     fb.update_layout(title=f"{labels[metric]} by scenario (dots = mean of {int(g['count'].max())} runs, bars = 95% interval)")
@@ -707,7 +754,7 @@ with tab_rl:
     for pol in POLICIES:
         gg = allc[allc.policy == pol].set_index("scenario").reindex(SCENARIOS)
         fcr.add_trace(go.Bar(x=[LAB[x] for x in SCENARIOS], y=gg.access, name=pol, marker_color=POLICY_COLORS[pol],
-                             error_y=dict(type="data", array=gg.half, color="#191919", thickness=1.5)))
+                             error_y=dict(type="data", array=gg.half, color="#94a3b8", thickness=1.5)))
     fcr.update_layout(barmode="group", title="Realized access, all scenarios (bars = 95% interval)")
     fcr.update_yaxes(range=[0.80, 0.93])
     st.plotly_chart(style(fcr, height=360, y_title="Realized access", y_fmt=".0%", hover="closest"), width="stretch")
@@ -805,14 +852,14 @@ with tab_exp:
                 # log axis: annotation x positions are given as log10 of the value
                 fp_.add_annotation(x=np.log10(b_.x), y=b_.access, ax=np.log10(a_.x), ay=a_.access,
                                    xref="x", yref="y", axref="x", ayref="y", standoff=9, startstandoff=9,
-                                   showarrow=True, arrowhead=3, arrowsize=1.3, arrowwidth=2, arrowcolor="#00b894", text="")
+                                   showarrow=True, arrowhead=3, arrowsize=1.3, arrowwidth=2, arrowcolor="#22d3ee", text="")
         for pol_ in ["Nearest provider", "Earliest appointment"]:
             g_ = pv_[pv_.policy == pol_]
             if not len(g_):
                 continue
             fp_.add_trace(go.Scatter(
                 x=g_.x, y=g_.access, mode="markers", name=f"{pol_} routing",
-                marker=dict(size=16, color=POLICY_COLORS[pol_], line=dict(width=2, color="#ffffff")),
+                marker=dict(size=16, color=POLICY_COLORS[pol_], line=dict(width=2, color="#060a13")),
                 error_y=dict(type="data", symmetric=False, array=g_.p95 - g_.access, arrayminus=g_.access - g_.p05,
                              color=POLICY_COLORS[pol_], thickness=1.5, width=6),
                 customdata=np.stack([g_.plan, g_.accepting, g_.extra_slots, g_.feasible, g_.cost], axis=1),
@@ -820,12 +867,11 @@ with tab_exp:
                               "Providers accepting extra hours: %{customdata[1]:.0f}<br>Extra slots: %{customdata[2]:,.0f}<br>"
                               "Seeds reaching 90%: %{customdata[3]:.0%}<extra></extra>"))
         fp_.add_trace(go.Scatter(x=top_.x * 1.07, y=top_.access + 0.0012, mode="text", text=top_.short, textposition="top right",
-                                 textfont=dict(size=12, color="#344054"), hoverinfo="skip", showlegend=False))
-        fp_.add_hline(y=0.90, line_dash="dash", line_color="#c0392b", annotation_text="90% target", annotation_position="top left")
+                                 textfont=dict(size=12, color="#cbd5e1"), hoverinfo="skip", showlegend=False))
+        fp_.add_hline(y=0.90, line_dash="dash", line_color="#f472b6", annotation_text="90% target", annotation_position="top left")
         fp_.update_xaxes(type="log", title="Total cost per year (log scale)", tickvals=[1e5, 2.5e5, 5e5, 1e6],
                          ticktext=["$100K", "$250K", "$500K", "$1M"], range=[np.log10(7.5e4), np.log10(1.7e6)])
-        fp_.update_layout(title="Cost vs realized access after the exit (dots = mean of 20 seeds, bars = 5th to 95th "
-                                "percentile, arrows = switching to earliest-appointment routing)")
+        fp_.update_layout(title="Cost vs realized access after the exit")
         st.plotly_chart(style(fp_, height=460, y_title="Realized access after the exit", y_fmt=".1%", hover="closest"),
                         width="stretch")
         show_ = plans.sort_values(["policy", "cost"], ascending=[False, True]).rename(columns={
@@ -836,7 +882,8 @@ with tab_exp:
                                          "Access after exit": "{:.1%}", "5th pct": "{:.1%}", "95th pct": "{:.1%}",
                                          "Seeds reaching 90%": "{:.0%}"}),
                      hide_index=True, width="stretch")
-        st.caption("Reading it: every arrow points up, so earliest-appointment routing helps every plan at no extra cost. "
+        st.caption("Dots are the mean of 20 seeds, bars run from the 5th to the 95th percentile, and arrows show the switch to "
+                   "earliest-appointment routing. Every arrow points up, so earliest-appointment routing helps every plan at no extra cost. "
                    "Moving right (paying for more slots) helps much less, because providers' other patients take most of "
                    "the new slots.")
 
@@ -848,22 +895,22 @@ with tab_exp:
         o["Result"] = np.where(o.feasible, "Meets access target", "Misses access target")
         feas = o[o.feasible]
         fo = px.scatter(o, x="realized_access_after_exit", y="total_cost", color="Result",
-                        color_discrete_map={"Meets access target": "#257de0", "Misses access target": "#b0b0b0"},
+                        color_discrete_map={"Meets access target": "#22d3ee", "Misses access target": "#475569"},
                         hover_data=[c_ for c_ in ["iteration", "apptsPerWeekScale", "networkAnalysts", "gapThreshold",
                                                   "slot_price", "target_share", "providers_accepting"] if c_ in o.columns],
                         title="Each dot is one design tried (seed 42 only; see Plan check for 20-seed averages)")
-        fo.update_traces(marker=dict(size=10, line=dict(width=2, color="#ffffff")))
+        fo.update_traces(marker=dict(size=10, line=dict(width=1.5, color="#060a13")))
         if len(feas):
             best = feas.sort_values("total_cost").iloc[0]
             fo.add_trace(go.Scatter(x=[best.realized_access_after_exit], y=[best.total_cost], mode="markers",
                                     name="Cheapest design that meets the target",
-                                    marker=dict(size=18, symbol="star", color="#f47230", line=dict(width=2, color="#ffffff"))))
+                                    marker=dict(size=18, symbol="star", color="#facc15", line=dict(width=1.5, color="#060a13"))))
             st.success(f"Cheapest design that meets the target: appointments scale **{best.apptsPerWeekScale}**, analysts "
                        f"**{int(best.networkAnalysts)}**, gap threshold **{int(best.gapThreshold)}** -> total cost "
                        f"**${best.total_cost:,.0f}**, realized access after the exit **{best.realized_access_after_exit:.1%}**.")
         else:
             st.warning("No design met the access target in these runs.")
-        fo.add_vline(x=0.90, line_dash="dash", line_color="#c0392b", annotation_text="90% target",
+        fo.add_vline(x=0.90, line_dash="dash", line_color="#f472b6", annotation_text="90% target",
                      annotation_position="top right")
         fo.update_xaxes(title="Realized access after the exit", tickformat=".0%")
         st.plotly_chart(style(fo, height=360, hover="closest", y_title="Total cost ($)", y_fmt=",.0f"), width="stretch")
@@ -898,13 +945,14 @@ with tab_exp:
             rr, cc = k // 3 + 1, k % 3 + 1
             fs.add_trace(go.Scatter(x=list(s_.value) + list(s_.value[::-1]),
                                     y=list(s_.realized_access_p95) + list(s_.realized_access_p05[::-1]),
-                                    fill="toself", fillcolor="rgba(37,125,224,0.15)", line=dict(width=0),
+                                    fill="toself", fillcolor="rgba(34,211,238,0.14)", line=dict(width=0),
                                     hoverinfo="skip", showlegend=False), row=rr, col=cc)
             fs.add_trace(go.Scatter(x=s_.value, y=s_.realized_access_mean, mode="lines+markers",
-                                    line=dict(color="#257de0", width=2), marker=dict(size=8), showlegend=False), row=rr, col=cc)
+                                    line=dict(color="#22d3ee", width=2.5), marker=dict(size=8, color="#22d3ee"), showlegend=False), row=rr, col=cc)
         fs.update_yaxes(tickformat=".1%", gridcolor=GRID)
         fs.update_xaxes(gridcolor=GRID)
-        fs.update_layout(template="plotly_white", height=260 * n_rows, margin=dict(l=10, r=10, t=50, b=10), hovermode="x")
+        fs.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                         font=dict(family="Inter, sans-serif", color=INK), height=260 * n_rows, margin=dict(l=10, r=10, t=50, b=10), hovermode="x")
         st.plotly_chart(fs, width="stretch")
         rg = sens.groupby("parameter").realized_access_mean.agg(lambda x: x.max() - x.min()).sort_values(ascending=False)
         st.dataframe(pd.DataFrame({"Change in mean access across the range (pts)": (rg * 100).round(2)}), width="stretch")
