@@ -155,10 +155,19 @@ with tab_inputs:
     dist = np.abs(settings["growthPct"].to_numpy(float) - growth) / 30.0
     dist = dist + np.where(saved_exit == ("" if exit_pick == "None" else exit_pick), 0, 1.0)
     closest = SCENARIOS[int(np.argmin(dist))]
-    override = st.selectbox("Or pick a saved scenario directly", ["Use the closest match"] + SCENARIOS,
-                            format_func=lambda x: x if x == "Use the closest match" else LAB[x], key="scenario_override")
-    scenario = closest if override == "Use the closest match" else override
-    st.success(f"Showing saved run: **{LAB[scenario]}** with **{policy}**.")
+    scenario = closest
+    exact = float(dist.min()) == 0.0
+    if exact:
+        st.success(f"Showing saved run: **{LAB[scenario]}** with **{policy}**.")
+    else:
+        st.warning(f"No saved run matches that exact mix, so the closest one is used: **{LAB[scenario]}** with **{policy}**.")
+    _cur = ann[(ann.scenario == scenario) & (ann.policy == policy)].iloc[0]
+    _ref = ann[(ann.scenario == scenario) & (ann.policy == "Nearest provider")].iloc[0]
+    q1, q2, q3, q4 = st.columns(4)
+    q1.metric("Realized access", f"{_cur.realized_access:.1%}", f"{(_cur.realized_access - _ref.realized_access) * 100:+.1f} pts vs Nearest provider")
+    q2.metric(f"Average wait ({WAIT_UNIT})", f"{_cur.avg_wait_days:.1f}", f"{_cur.avg_wait_days - _ref.avg_wait_days:+.1f} vs Nearest provider", delta_color="inverse")
+    q3.metric("Gave-up rate", f"{_cur.gave_up_rate:.1%}", f"{(_cur.gave_up_rate - _ref.gave_up_rate) * 100:+.1f} pts vs Nearest provider", delta_color="inverse")
+    q4.metric("Cost per member per month", f"${_cur.cost_per_member_month:,.0f}")
     show = settings.copy()
     show["exitDay"] = show["exitDay"].map(lambda v: "" if pd.isna(v) else str(int(v)))
     show["exitGroup"] = show["exitGroup"].fillna("")
@@ -374,7 +383,7 @@ with tab_kpis:
             g = df[df.status == status]
             out.append(go.Scattermap(
                 lat=g.map_lat, lon=g.map_lon, mode="markers", name=f"{status} ({len(g)})",
-                marker=dict(size=(9 + 3 * np.minimum(g.used, 5)).to_numpy(), color=SEAT_COLORS[status], opacity=0.95),
+                marker=dict(size=(6 + 1.5 * np.minimum(g.used, 4)).to_numpy(), color=SEAT_COLORS[status], opacity=0.95),
                 customdata=np.stack([g.index, g.specialty, g.group_name, g.seats_left, g.seats, g["name"]], axis=1),
                 hovertemplate="<b>%{customdata[5]}</b> - %{customdata[1]}<br>%{customdata[0]} - %{customdata[2]}<br>"
                               "%{customdata[3]} of %{customdata[4]} new-patient seats left<extra></extra>"))
@@ -449,7 +458,7 @@ with tab_kpis:
         m1.warning("No specialty selected, so there are no dots. Pick at least one specialty on the right.")
     if map_note:
         m1.info(map_note)
-    m1.caption(f"Month {mo}: {len(shown)} of {len(shown_all)} providers shown. Bigger dots = more new patients booked so far. Click a dot to see that provider, or press Play the year on the map. "
+    m1.caption(f"Month {mo}: {len(shown)} of {len(shown_all)} providers shown. Bigger dots = more new patients booked so far (small to large). Click a dot to see that provider, or press Play the year on the map. "
                "Dots sit in their 1-mile grid cell, as in the model, not at the office address. Provider names are made up.")
     with m2:
         options = ["(none)"] + list(shown.sort_index().index)
