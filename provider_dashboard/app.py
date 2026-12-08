@@ -24,7 +24,59 @@ import plotly.graph_objects as go
 import streamlit as st
 from plotly.subplots import make_subplots
 
-st.set_page_config(page_title="Provider Network Access and Cost", layout="wide")
+st.set_page_config(page_title="Provider Network Access and Cost", page_icon="🏥", layout="wide")
+
+# --------------------------------------------------------------------------- look and feel
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, [class*="css"], .stMarkdown, .stCaption, button, input, select, textarea { font-family: 'Inter', sans-serif; }
+.block-container { padding-top: 3.4rem; max-width: 1500px; }
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
+
+/* Hero banner */
+.hero { background: linear-gradient(120deg, #0b2545 0%, #134074 55%, #1d6fb8 100%); color: #ffffff;
+        border-radius: 18px; padding: 28px 34px 24px 34px; margin-bottom: 18px; position: relative; overflow: hidden;
+        box-shadow: 0 10px 30px rgba(11, 37, 69, 0.25); }
+.hero:after { content: ""; position: absolute; right: -60px; top: -60px; width: 260px; height: 260px; border-radius: 50%;
+              background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%); }
+.hero h1 { color: #ffffff; font-size: 2.3rem; font-weight: 800; margin: 0 0 6px 0; padding: 0; }
+.hero p { color: #dbe7f5; font-size: 1.02rem; margin: 0 0 14px 0; max-width: 1000px; }
+.badge { display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+         color: #ffffff; border-radius: 999px; padding: 3px 12px; margin: 0 6px 6px 0; font-size: 0.80rem; font-weight: 500; }
+
+/* Headline finding cards */
+.kgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 4px 0 22px 0; }
+@media (max-width: 1100px) { .kgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kcard { background: #ffffff; border: 1px solid #e3e8ef; border-left: 6px solid var(--accent); border-radius: 14px;
+         padding: 14px 16px 12px 16px; box-shadow: 0 2px 10px rgba(16, 24, 40, 0.06); }
+.klabel { color: #5b6573; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.kvalue { color: #101828; font-size: 1.75rem; font-weight: 800; margin: 2px 0 2px 0; }
+.knote { color: #475467; font-size: 0.86rem; line-height: 1.35; }
+
+/* Tabs as pills */
+.stTabs [role="tablist"] { gap: 8px; border-bottom: none !important; flex-wrap: wrap; box-shadow: none !important; }
+.stTabs [role="tablist"] > div:not([data-testid="stTab"]) { display: none; }
+.stTabs [data-testid="stTab"] { background: #e9eef6; border-radius: 999px; padding: 7px 18px; height: auto;
+                                border: none !important; transition: background 0.15s; }
+.stTabs [data-testid="stTab"]:hover { background: #d6e1f0; }
+.stTabs [data-testid="stTab"] p { font-weight: 600; color: #344054; margin: 0; }
+.stTabs [data-testid="stTab"][aria-selected="true"] { background: #134074; }
+.stTabs [data-testid="stTab"][aria-selected="true"] p { color: #ffffff !important; }
+
+/* Metric tiles as cards */
+div[data-testid="stMetric"] { background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 12px 14px;
+                              box-shadow: 0 2px 8px rgba(16, 24, 40, 0.05); }
+div[data-testid="stMetricLabel"] p { font-weight: 600; color: #5b6573; }
+div[data-testid="stMetricValue"] { font-weight: 700; }
+
+/* Charts and tables sit on white cards */
+div[data-testid="stPlotlyChart"] { background: #ffffff; border: 1px solid #e3e8ef; border-radius: 14px; padding: 6px;
+                                   box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04); }
+div[data-testid="stDataFrame"] { border-radius: 12px; overflow: hidden; }
+.foot { color: #667085; font-size: 0.82rem; text-align: center; padding: 8px 0 18px 0; }
+</style>
+""", unsafe_allow_html=True)
 
 DATA = Path(__file__).parent / "data"
 OUT = DATA / "outputs"
@@ -78,6 +130,28 @@ cmp_sum = relabel(load(str(EXP / "compare_runs_summary.csv")))   # real: Andy's 
 sens = load(str(EXP / "sensitivity.csv"))
 opt = load(str(EXP / "optimization.csv"))
 opt["feasible"] = opt["feasible"].astype(bool)
+# PlanCheck: chosen plans rerun on 20 seeds (Pinecrest exit). The files have no policy column, so each routing rule has its own file.
+_pc = [load(str(EXP / "plan_check.csv")).assign(policy="Nearest provider")]
+if (EXP / "plan_check_earliest.csv").exists():
+    _pc.append(load(str(EXP / "plan_check_earliest.csv")).assign(policy="Earliest appointment"))
+plan_check = pd.concat(_pc, ignore_index=True)
+
+
+def plan_label(r):
+    if r.slot_price <= 15:
+        return "Recruiting only (no extra slots)"
+    who = "everyone" if r.target_share >= 1 else f"top {r.target_share:.0%} busiest"
+    return f"${r.slot_price:.0f} per slot, {r.apptsPerWeekScale:g}x, {who}"
+
+
+plan_check["plan"] = plan_check.apply(plan_label, axis=1)
+plans = (plan_check.groupby(["policy", "plan"])
+         .agg(runs=("seed", "size"), cost=("total_cost", "mean"), accepting=("providers_accepting", "mean"),
+              extra_slots=("extra_slots", "mean"), access=("realized_access_after_exit", "mean"),
+              p05=("realized_access_after_exit", lambda s: s.quantile(0.05)),
+              p95=("realized_access_after_exit", lambda s: s.quantile(0.95)),
+              feasible=("feasible", "mean"))
+         .reset_index())
 calib = load(str(EXP / "calibration.csv"))
 settings = load(str(DATA / "scenario_settings.csv"))
 providers = load(str(PACK / "providers.csv"), dtype={"zip": str})
@@ -99,8 +173,9 @@ LAB = {sc: SCENARIO_LABEL.get(sc, sc) for sc in SCENARIOS}
 
 
 def style(fig, height=330, y_title=None, y_fmt=None, legend=True, hover="x unified"):
-    fig.update_layout(template="plotly_white", height=height, margin=dict(l=10, r=10, t=40, b=10),
-                      font=dict(color=INK, size=13), legend_title_text="", hovermode=hover,
+    fig.update_layout(template="plotly_white", height=height, margin=dict(l=14, r=14, t=52, b=10),
+                      font=dict(family="Inter, sans-serif", color=INK, size=13), legend_title_text="", hovermode=hover,
+                      title_font=dict(size=15, color="#101828"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="#ffffff",
                       showlegend=legend, legend=dict(orientation="h", y=-0.28))
     fig.update_xaxes(gridcolor=GRID, linecolor="#c2c2c2")
     fig.update_yaxes(gridcolor=GRID, linecolor="#c2c2c2", title=y_title, tickformat=y_fmt)
@@ -125,9 +200,48 @@ def year_summary(df):
 ann = year_summary(kpi)
 
 # --------------------------------------------------------------------------- header
-st.title("Provider Network Access and Cost")
-st.caption("South Florida Medicaid network, Fort Lauderdale to Homestead. One simulated year: "
-           "Nearest-provider and earliest-appointment rules vs Q-learning vs PPO.")
+n_mc_seeds = int(mc.groupby(["scenario", "policy"]).seed.nunique().min())
+st.markdown(f"""
+<div class="hero">
+  <h1>Provider Network Access and Cost</h1>
+  <p>A South Florida Medicaid network from Fort Lauderdale to Homestead, simulated for one year in AnyLogic.
+  When a provider group leaves or enrollment grows, which levers keep members seen on time: smarter routing,
+  paid extra appointment slots, recruiting, or more network analysts?</p>
+  <span class="badge">CAI4830C Simulation for Applied AI</span>
+  <span class="badge">AnyLogic 8.9 discrete-event + agent-based</span>
+  <span class="badge">Q-learning and PPO routing</span>
+  <span class="badge">{n_mc_seeds}-seed Monte Carlo</span>
+  <span class="badge">Synthetic members, public provider directories</span>
+</div>
+""", unsafe_allow_html=True)
+
+
+def kcard(label, value, note, accent):
+    return (f'<div class="kcard" style="--accent:{accent}"><div class="klabel">{label}</div>'
+            f'<div class="kvalue">{value}</div><div class="knote">{note}</div></div>')
+
+
+_cards = []
+_w = mc.pivot_table(index=["scenario", "seed"], columns="policy", values="realized_access")
+if {"Earliest appointment", "Nearest provider"} <= set(_w.columns):
+    _gain = ((_w["Earliest appointment"] - _w["Nearest provider"]) * 100).groupby(level=0).mean()
+    _cards.append(kcard("Smarter routing, no added cost", f"+{_gain.min():.1f} to +{_gain.max():.1f} pts",
+                        f"Earliest-appointment routing vs nearest provider, in every scenario ({n_mc_seeds} seeds each)", "#00b894"))
+_pl = plans.set_index(["policy", "plan"])
+_ro = "Recruiting only (no extra slots)"
+if ("Earliest appointment", _ro) in _pl.index:
+    r_ = _pl.loc[("Earliest appointment", _ro)]
+    _cards.append(kcard("Best value plan", f"{r_.access:.1%}",
+                        f"Earliest-appointment routing plus recruiting, about ${r_.cost / 1000:,.0f}K a year (Pinecrest exit, 20 seeds)", "#257de0"))
+_paid = plans[(plans.policy == "Nearest provider") & (plans.plan.str.contains("everyone")) & (plans.plan != _ro)]
+if len(_paid) and ("Nearest provider", _ro) in _pl.index:
+    p_, b_ = _paid.sort_values("cost").iloc[-1], _pl.loc[("Nearest provider", _ro)]
+    _cards.append(kcard("Paying everyone for extra slots", f"{(p_.access - b_.access) * 100:+.1f} pts",
+                        f"for ${p_.cost / 1e6:,.2f}M vs ${b_.cost / 1000:,.0f}K, because other patients fill most new slots", "#f47230"))
+_best = plans.sort_values("access").iloc[-1]
+_cards.append(kcard("90% access target", f"{_best.access:.1%} best",
+                    f"No plan averaged 90% after the exit. Best: {_best.plan.lower()} with {_best.policy.lower()} routing", "#c84f6e"))
+st.markdown('<div class="kgrid">' + "".join(_cards) + "</div>", unsafe_allow_html=True)
 if IS_SAMPLE:
     st.warning("SAMPLE DATA - made by a Python stand-in so the dashboard could be built before the AnyLogic "
                "model exists. The providers, map and members are David's real data pack; the results are not "
@@ -669,7 +783,62 @@ with tab_rl:
 # --------------------------------------------------------------------------- 5. Experiments
 with tab_exp:
     st.subheader("Simulation experiments")
-    t_opt, t_cmp, t_mc, t_sens, t_cal = st.tabs(["Optimization", "Compare runs", "Monte Carlo", "Sensitivity", "Calibration and validation"])
+    t_plan, t_opt, t_cmp, t_mc, t_sens, t_cal = st.tabs(["Plan check (20 seeds)", "Optimization search", "Compare runs",
+                                                         "Monte Carlo", "Sensitivity", "Calibration and validation"])
+
+    with t_plan:
+        st.markdown("**Which plan buys the most access after the Pinecrest exit?** Each plan was rerun on the same 20 seeds "
+                    "under both routing rules. The optimization search ranks designs on seed 42 alone, so this is the honest "
+                    "comparison. Extra appointment slots are offered at a price per slot; providers say yes along an S-curve "
+                    "(nobody at $15, everybody at $50), and only those who say yes add slots.")
+        fp_ = go.Figure()
+        SHIFT = {"Nearest provider": 0.965, "Earliest appointment": 1.035}   # nudge the two routing rules apart on the log axis
+        pv_ = plans.copy()
+        pv_["x"] = pv_.cost * pv_.policy.map(SHIFT)
+        pv_["short"] = pv_.plan.str.replace(" (no extra slots)", "", regex=False).str.replace(", 1.25x", "", regex=False) \
+                                .str.replace(", 1.2x", "", regex=False).str.replace(" per slot", "", regex=False)
+        top_ = pv_.sort_values("access").groupby("plan").tail(1).set_index("plan")
+        for plan_ in pv_.plan.unique():
+            pp_ = pv_[pv_.plan == plan_].set_index("policy")
+            if {"Nearest provider", "Earliest appointment"} <= set(pp_.index):
+                a_, b_ = pp_.loc["Nearest provider"], pp_.loc["Earliest appointment"]
+                # log axis: annotation x positions are given as log10 of the value
+                fp_.add_annotation(x=np.log10(b_.x), y=b_.access, ax=np.log10(a_.x), ay=a_.access,
+                                   xref="x", yref="y", axref="x", ayref="y", standoff=9, startstandoff=9,
+                                   showarrow=True, arrowhead=3, arrowsize=1.3, arrowwidth=2, arrowcolor="#00b894", text="")
+        for pol_ in ["Nearest provider", "Earliest appointment"]:
+            g_ = pv_[pv_.policy == pol_]
+            if not len(g_):
+                continue
+            fp_.add_trace(go.Scatter(
+                x=g_.x, y=g_.access, mode="markers", name=f"{pol_} routing",
+                marker=dict(size=16, color=POLICY_COLORS[pol_], line=dict(width=2, color="#ffffff")),
+                error_y=dict(type="data", symmetric=False, array=g_.p95 - g_.access, arrayminus=g_.access - g_.p05,
+                             color=POLICY_COLORS[pol_], thickness=1.5, width=6),
+                customdata=np.stack([g_.plan, g_.accepting, g_.extra_slots, g_.feasible, g_.cost], axis=1),
+                hovertemplate="<b>%{customdata[0]}</b><br>Realized access after the exit: %{y:.1%}<br>Cost: $%{customdata[4]:,.0f}<br>"
+                              "Providers accepting extra hours: %{customdata[1]:.0f}<br>Extra slots: %{customdata[2]:,.0f}<br>"
+                              "Seeds reaching 90%: %{customdata[3]:.0%}<extra></extra>"))
+        fp_.add_trace(go.Scatter(x=top_.x * 1.07, y=top_.access + 0.0012, mode="text", text=top_.short, textposition="top right",
+                                 textfont=dict(size=12, color="#344054"), hoverinfo="skip", showlegend=False))
+        fp_.add_hline(y=0.90, line_dash="dash", line_color="#c0392b", annotation_text="90% target", annotation_position="top left")
+        fp_.update_xaxes(type="log", title="Total cost per year (log scale)", tickvals=[1e5, 2.5e5, 5e5, 1e6],
+                         ticktext=["$100K", "$250K", "$500K", "$1M"], range=[np.log10(7.5e4), np.log10(1.7e6)])
+        fp_.update_layout(title="Cost vs realized access after the exit (dots = mean of 20 seeds, bars = 5th to 95th "
+                                "percentile, arrows = switching to earliest-appointment routing)")
+        st.plotly_chart(style(fp_, height=460, y_title="Realized access after the exit", y_fmt=".1%", hover="closest"),
+                        width="stretch")
+        show_ = plans.sort_values(["policy", "cost"], ascending=[False, True]).rename(columns={
+            "policy": "Routing", "plan": "Plan", "runs": "Seeds", "cost": "Mean cost", "accepting": "Providers accepting",
+            "extra_slots": "Extra slots", "access": "Access after exit", "p05": "5th pct", "p95": "95th pct",
+            "feasible": "Seeds reaching 90%"})
+        st.dataframe(show_.style.format({"Mean cost": "${:,.0f}", "Providers accepting": "{:.0f}", "Extra slots": "{:,.0f}",
+                                         "Access after exit": "{:.1%}", "5th pct": "{:.1%}", "95th pct": "{:.1%}",
+                                         "Seeds reaching 90%": "{:.0%}"}),
+                     hide_index=True, width="stretch")
+        st.caption("Reading it: every arrow points up, so earliest-appointment routing helps every plan at no extra cost. "
+                   "Moving right (paying for more slots) helps much less, because providers' other patients take most of "
+                   "the new slots.")
 
     with t_opt:
         st.markdown("**Goal:** minimize total cost (analysts + recruits + extra appointment slots) while realized access "
@@ -680,8 +849,9 @@ with tab_exp:
         feas = o[o.feasible]
         fo = px.scatter(o, x="realized_access_after_exit", y="total_cost", color="Result",
                         color_discrete_map={"Meets access target": "#257de0", "Misses access target": "#b0b0b0"},
-                        hover_data=["iteration", "apptsPerWeekScale", "networkAnalysts", "gapThreshold"],
-                        title="Each dot is one design tried")
+                        hover_data=[c_ for c_ in ["iteration", "apptsPerWeekScale", "networkAnalysts", "gapThreshold",
+                                                  "slot_price", "target_share", "providers_accepting"] if c_ in o.columns],
+                        title="Each dot is one design tried (seed 42 only; see Plan check for 20-seed averages)")
         fo.update_traces(marker=dict(size=10, line=dict(width=2, color="#ffffff")))
         if len(feas):
             best = feas.sort_values("total_cost").iloc[0]
@@ -783,12 +953,21 @@ with tab_report:
         f"- Recruiting new providers barely moves access ({rs.loc[0.2]:.1%} at 20% success, {rs.loc[1.0]:.1%} at 100%).\n"
         f"- Not one of the {len(opt)} designs tried reached the 90% target after the exit; the best reached "
         f"**{best_opt:.1%}**.")
+    plan_text = ""
+    if ("Earliest appointment", _ro) in _pl.index and len(_paid):
+        _r1, _r0 = _pl.loc[("Earliest appointment", _ro)], _pl.loc[("Nearest provider", _ro)]
+        _pp = _paid.sort_values("cost").iloc[-1]
+        plan_text = (f"- Smart routing beats buying capacity. Over 20 seeds after the Pinecrest exit, earliest-appointment "
+                     f"routing with recruiting reaches **{_r1.access:.1%}** for about **${_r1.cost / 1000:,.0f}K**, while paying "
+                     f"every provider $50 per extra slot with nearest-provider routing reaches **{_pp.access:.1%}** for "
+                     f"**${_pp.cost / 1e6:,.2f}M**. Once routing is smart, paid slots add about half a point at several times the cost.\n")
     st.markdown("### What decisions or policies could improve the system?")
     st.markdown(
         f"- Routing members to the earliest open appointment raises baseline access from **{b_near:.1%}** to "
         f"**{b_earl:.1%}** with no added providers. The learned policies (Q-learning, PPO) land close to it but do not beat it; "
         "see the RL tab for the 200-seed results and the equity check.\n"
         "- Protecting appointment slots matters more than recruiting: keep slots open before adding more providers.\n"
+        + plan_text +
         "- Watch how full provider calendars already are. Once more than about 85% of slots are taken by other patients, access drops sharply.")
     st.markdown("### Recommendations for stakeholders")
     st.markdown(
@@ -804,6 +983,7 @@ with tab_report:
                 "- A synthetic model cannot show that a real plan is compliant.\n- Calibration is not validation; see the validation tab.")
 
 st.divider()
-st.caption("CAI4830C group project, Miami Dade College. Synthetic members, panel sizes and appointment slots; providers and "
-           "locations from public directories; provider names are made up. Results are saved runs of the simulation "
-           "model, not live runs. Policy comparison: 4 routing rules (nearest provider, earliest appointment, Q-learning, PPO).")
+st.markdown('<div class="foot">CAI4830C group project, Miami Dade College. '
+            'Synthetic members, panel sizes and appointment slots; providers and locations from public directories; '
+            'provider names are made up. Results are saved runs of the AnyLogic model, not live runs.</div>',
+            unsafe_allow_html=True)
