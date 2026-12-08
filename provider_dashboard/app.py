@@ -176,6 +176,8 @@ with tab_inputs:
     picks = {}
     for k_, p_ in enumerate(shown_pars):
         lab_, lo_, hi_, df_, stp_ = WHATIF[p_]
+        tv_ = sens[sens.parameter == p_].value   # only offer values the sensitivity runs actually cover
+        lo_, hi_ = max(lo_, float(tv_.min())), min(hi_, float(tv_.max()))
         with cols_[k_ % 3]:
             picks[p_] = st.slider(lab_, lo_, hi_, df_, stp_)
     est = 0.0
@@ -187,10 +189,12 @@ with tab_inputs:
         est += dlt
         if abs(dlt) > 1e-9:
             parts.append(f"{WHATIF[p_][0]}: {dlt * 100:+.1f} pts")
-    sens_ref = sens[sens.parameter == "growthPct"].sort_values("value")
-    ref_acc = float(np.interp(0, sens_ref.value, sens_ref.realized_access_mean)) if len(sens_ref) else np.nan
+    # Starting point = the sensitivity runs' own result at the default settings (the same for every input).
+    ref_acc = float(np.mean([np.interp(WHATIF[p_][3], sens[sens.parameter == p_].sort_values("value").value,
+                                       sens[sens.parameter == p_].sort_values("value").realized_access_mean)
+                             for p_ in shown_pars])) if shown_pars else np.nan
     e1, e2 = st.columns(2)
-    e1.metric("Estimated realized access (Pinecrest exit, PPO)", f"{(ref_acc + est):.1%}",
+    e1.metric("Estimated realized access (setting used in the sensitivity runs)", f"{(ref_acc + est):.1%}",
               f"{est * 100:+.1f} pts vs defaults", delta_color="normal")
     e2.markdown("**Where the change comes from:** " + ("; ".join(parts) if parts else "all inputs are at their defaults."))
     st.caption("Each input is read from the sensitivity runs on its own and the changes are added, so treat it as a "
