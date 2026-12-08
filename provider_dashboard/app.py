@@ -320,10 +320,29 @@ with tab_kpis:
                          hovertemplate="<b>%{fullData.name}</b><br>Month %{x}: %{y} escalated<extra></extra>")
         fx.update_xaxes(dtick=1, title="Month")
         st.plotly_chart(style(fx, y_title="Requests", hover="closest"), width="stretch")
+    else:
+        fe = go.Figure(go.Bar(x=m_sel.month, y=m_sel.escalations, marker_color="#c84f6e", marker_line_color="#ffffff", marker_line_width=2,
+                              hovertemplate="Month %{x}: %{y} escalated<extra></extra>"))
+        fe.update_layout(title=f"Escalations per month ({policy}) - the by-specialty split was not exported for this run")
+        fe.update_xaxes(dtick=1, title="Month")
+        st.plotly_chart(style(fe, y_title="Escalations", legend=False, hover="closest"), width="stretch")
 
     # ----- network map: street map, click a provider, play the months
     st.markdown("#### Network map (green 2+ seats left, yellow 1, red panel full, purple recruited, gray left the network)")
     META = json.load(open(PACK / "grid_meta.json"))
+    # Plain (offline) background: land and water drawn from the model's own 1-mile county grid (1 = water).
+    _grid = pd.read_csv(PACK / "county_grid.csv", header=None).to_numpy()
+
+    def _cell(r_, c_):
+        n_ = META["lat_north"] - r_ * META["cell_deg_lat"]; w_ = META["lon_west"] + c_ * META["cell_deg_lon"]
+        sl_, el_ = n_ - META["cell_deg_lat"], w_ + META["cell_deg_lon"]
+        return [[w_, n_], [el_, n_], [el_, sl_], [w_, sl_], [w_, n_]]
+
+    _wet = [[_cell(r_, c_)] for r_, c_ in zip(*np.where(_grid == 1))]
+    PLAIN_LAYERS = [
+        dict(sourcetype="geojson", type="fill", color="#bcd5ea", opacity=1.0, below="traces", fill=dict(outlinecolor="#bcd5ea"),
+             source={"type": "Feature", "properties": {}, "geometry": {"type": "MultiPolygon", "coordinates": _wet}},
+             )]
     pr = providers.set_index("provider_id").copy()
     # Dots sit at the center of their 1-mile grid cell (the model's own position), nudged a little so dots in one cell don't stack.
     jit = np.random.default_rng(42).uniform(-0.3, 0.3, size=(len(pr), 2))
@@ -383,7 +402,7 @@ with tab_kpis:
             g = df[df.status == status]
             out.append(go.Scattermap(
                 lat=g.map_lat, lon=g.map_lon, mode="markers", name=f"{status} ({len(g)})",
-                marker=dict(size=(6 + 1.5 * np.minimum(g.used, 4)).to_numpy(), color=SEAT_COLORS[status], opacity=0.95),
+                marker=dict(size=(8 + 2 * np.minimum(g.used, 4)).to_numpy(), color=SEAT_COLORS[status], opacity=0.95),
                 customdata=np.stack([g.index, g.specialty, g.group_name, g.seats_left, g.seats, g["name"]], axis=1),
                 hovertemplate="<b>%{customdata[5]}</b> - %{customdata[1]}<br>%{customdata[0]} - %{customdata[2]}<br>"
                               "%{customdata[3]} of %{customdata[4]} new-patient seats left<extra></extra>"))
@@ -405,7 +424,7 @@ with tab_kpis:
             fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
                                        marker=dict(size=13, color=SEAT_COLORS[r.status])))
         fm.update_layout(template="plotly_white", height=720, margin=dict(l=0, r=0, t=0, b=0), hovermode="closest",
-                         map=dict(style="carto-positron" if street else "white-bg",
+                         map=dict(style="carto-positron" if street else "white-bg", layers=[] if street else PLAIN_LAYERS,
                                   center=dict(lat=25.83, lon=-80.30), zoom=9.0),
                          legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(255,255,255,0.85)"), legend_title_text="")
         if spec is not None:
@@ -437,7 +456,7 @@ with tab_kpis:
 
     c_a, c_b = st.columns([4, 1.6])
     mo = c_a.slider("Show the network at the end of month", 1, 12, 12, key="map_month")
-    street = c_b.toggle("Street map", value=True, help="Needs internet. Turn off to show the dots on a plain background.")
+    street = c_b.toggle("Street map", value=True, help="On: a street map (needs internet). Off: a plain map with land and water from the model grid.")
     m1, m2 = st.columns([3, 2])
     all_specs = sorted(network_state(12).specialty.unique())
     with m2:
