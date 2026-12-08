@@ -163,16 +163,10 @@ with tab_inputs:
     show["exitDay"] = show["exitDay"].map(lambda v: "" if pd.isna(v) else str(int(v)))
     show["exitGroup"] = show["exitGroup"].fillna("")
 
-    def _pick_row():
-        ev_ = st.session_state.get("scen_table")
-        rows_ = (ev_.get("selection", {}).get("rows", []) if isinstance(ev_, dict)
-                 else getattr(getattr(ev_, "selection", None), "rows", []))
-        if rows_:
-            st.session_state["scenario_override"] = SCENARIOS[rows_[0]]
-
-    st.caption("Click a row (left edge) to pick that saved scenario.")
-    st.dataframe(show, hide_index=True, width="stretch", key="scen_table", on_select=_pick_row,
-                 selection_mode="single-row")
+    st.caption("What each saved scenario means. The highlighted row is the one the KPIs, RL comparison and Experiments tabs are showing.")
+    st.dataframe(show.style.apply(lambda r: ["background-color: #e8f1fb; font-weight: 600" if r["scenario"] == scenario else "" for _ in r], axis=1)
+                 .format({"backgroundShare": "{:.2f}", "growthPct": "{:.0f}"}),
+                 hide_index=True, width="stretch")
 
     st.markdown("#### Step 2 - What if another input changes? (estimate from the sensitivity analysis)")
     WHATIF = {"apptsPerWeekScale": ("Appointments per week scale", 0.5, 2.0, 1.0, 0.25),
@@ -328,8 +322,27 @@ with tab_kpis:
     start = members.set_index("member_id")["start_provider_id"]
     seated0 = members.start_provider_id.value_counts()
 
+    # The request log has only some of the saved runs. Use the exact run if it was logged; otherwise another policy
+    # in the same scenario (and say so); otherwise show day-one seats only.
+    have = set(reqlog.run_id.unique())
+    exact = [r_ for r_ in m_sel.run_id.unique() if r_ in have]
+    same_scen = [r_ for r_ in kpi[kpi.scenario == scenario].run_id.unique() if r_ in have]
+    if exact:
+        map_runs, map_note = exact, None
+    elif same_scen:
+        map_runs = same_scen[:1]
+        map_policy = kpi[kpi.run_id == map_runs[0]].policy.iloc[0]
+        map_note = (f"The model did not export a request log for {policy} in this scenario, so the map uses the "
+                    f"{map_policy} run of the same scenario.")
+    else:
+        map_runs = []
+        map_note = ("The model did not export a request log for this scenario, so the map shows day-one seats only "
+                    "and does not change by month.")
+    map_log = reqlog[reqlog.run_id.isin(map_runs)].copy()
+    map_log["month"] = np.minimum(12, (map_log.request_day // 30.4167 + 1)).astype(int)
+
     def network_state(mo):
-        log = rl_[(rl_.month <= mo) & rl_.outcome.isin(["seen", "escalated_seen"]) & rl_.provider_id.notna()].copy()
+        log = map_log[(map_log.month <= mo) & rl_.outcome.isin(["seen", "escalated_seen"]) & rl_.provider_id.notna()].copy()
         log["start"] = log.member_id.map(start)
         newpat = log[log.provider_id != log.start].drop_duplicates(["provider_id", "member_id"])
         used = newpat.groupby("provider_id").size()
@@ -354,20 +367,25 @@ with tab_kpis:
         shown["status"] = shown.apply(cat, axis=1)
         return shown
 
-    def map_fig(shown, mo, street, selected=None):
-        fm = go.Figure()
-        fm.add_trace(go.Scattermap(lat=zips.map_lat, lon=zips.map_lon, mode="text", text=zips.area,
-                                   textfont=dict(size=11, color="#555555"), hoverinfo="skip", showlegend=False))
+    def status_traces(df):
+        out = []
         for status in SEAT_COLORS:
-            g = shown[shown.status == status]
-            if not len(g):
-                continue
-            fm.add_trace(go.Scattermap(
+            g = df[df.status == status]
+            out.append(go.Scattermap(
                 lat=g.map_lat, lon=g.map_lon, mode="markers", name=f"{status} ({len(g)})",
-                marker=dict(size=11, color=SEAT_COLORS[status], opacity=0.95),
+                marker=dict(size=(9 + 3 * np.minimum(g.used, 5)).to_numpy(), color=SEAT_COLORS[status], opacity=0.95),
                 customdata=np.stack([g.index, g.specialty, g.group_name, g.seats_left, g.seats, g["name"]], axis=1),
                 hovertemplate="<b>%{customdata[5]}</b> - %{customdata[1]}<br>%{customdata[0]} - %{customdata[2]}<br>"
                               "%{customdata[3]} of %{customdata[4]} new-patient seats left<extra></extra>"))
+        return out
+
+    def map_fig(shown, mo, street, selected=None, spec=None):
+        """spec = list of specialties; when given, the figure carries a Play button that animates months 1-12 in the browser."""
+        fm = go.Figure()
+        fm.add_trace(go.Scattermap(lat=zips.map_lat, lon=zips.map_lon, mode="text", text=zips.area,
+                                   textfont=dict(size=11, color="#555555"), hoverinfo="skip", showlegend=False))
+        for t in status_traces(shown):
+            fm.add_trace(t)
         if selected is not None and selected in shown.index:
             r = shown.loc[selected]
             fm.add_trace(go.Scattermap(lat=[r.map_lat], lon=[r.map_lon], mode="markers", hoverinfo="skip", showlegend=False,
@@ -380,32 +398,45 @@ with tab_kpis:
                          map=dict(style="carto-positron" if street else "white-bg",
                                   center=dict(lat=25.83, lon=-80.30), zoom=9.0),
                          legend=dict(orientation="h", y=0.01, x=0.01, bgcolor="rgba(255,255,255,0.85)"), legend_title_text="")
+        if spec is not None:
+            tr_idx = list(range(1, 1 + len(SEAT_COLORS)))
+            label = lambda k: [dict(text=f"<b>Month {k}</b>", x=0.99, y=0.99, xref="paper", yref="paper", xanchor="right",
+                                    yanchor="top", showarrow=False, font=dict(size=16), bgcolor="rgba(255,255,255,0.85)")]
+            fm.update_layout(annotations=label(mo))
+            frames = []
+            for k in range(1, 13):
+                fk = network_state(k)
+                frames.append(go.Frame(name=str(k), data=status_traces(fk[fk.specialty.isin(spec)]), traces=tr_idx,
+                                       layout=go.Layout(annotations=label(k))))
+            fm.frames = frames
+            fm.update_layout(updatemenus=[dict(
+                type="buttons", direction="left", x=0.01, y=0.99, xanchor="left", yanchor="top", showactive=False,
+                bgcolor="white", bordercolor="#bbbbbb", pad=dict(l=6, r=6, t=4, b=4),
+                buttons=[dict(label="Play the year", method="animate",
+                              args=[[str(k) for k in range(1, 13)],
+                                    dict(frame=dict(duration=900, redraw=True), transition=dict(duration=0),
+                                         fromcurrent=False, mode="immediate")]),
+                         dict(label="Pause", method="animate",
+                              args=[[None], dict(frame=dict(duration=0, redraw=False), transition=dict(duration=0),
+                                                 mode="immediate")])])])
         return fm
 
     zips = zips.copy()
     zips["map_lat"] = META["lat_north"] - (zips.grid_row + 0.5) * META["cell_deg_lat"]
     zips["map_lon"] = META["lon_west"] + (zips.grid_col + 0.5) * META["cell_deg_lon"]
 
-    c_a, c_b, c_c = st.columns([4, 1.4, 1.2])
+    c_a, c_b = st.columns([4, 1.6])
     mo = c_a.slider("Show the network at the end of month", 1, 12, 12, key="map_month")
     street = c_b.toggle("Street map", value=True, help="Needs internet. Turn off to show the dots on a plain background.")
-    play = c_c.button("Play the year", help="Steps through months 1 to 12")
     m1, m2 = st.columns([3, 2])
     all_specs = sorted(network_state(12).specialty.unique())
     with m2:
         sp = st.multiselect("Specialty (the map shows only these)", all_specs, default=all_specs, key="map_spec")
     slot = m1.empty()
-    if play:
-        for k in range(1, 13):
-            frame = network_state(k)
-            slot.plotly_chart(map_fig(frame[frame.specialty.isin(sp)], k, street), width="stretch", key=f"play_frame_{k}")
-            slot.caption(f"Month {k}")
-            time.sleep(0.7)
-        mo = 12
     shown_all = network_state(mo)
     shown = shown_all[shown_all.specialty.isin(sp)]
     chosen = st.session_state.get("pick_provider")
-    ev = slot.plotly_chart(map_fig(shown, mo, street, selected=chosen), key="netmap", on_select="rerun",
+    ev = slot.plotly_chart(map_fig(shown, mo, street, selected=chosen, spec=sp), key="netmap", on_select="rerun",
                            selection_mode="points", width="stretch")
     pts = ev.selection.points if (ev is not None and getattr(ev, "selection", None)) else []
     if pts and pts[0].get("customdata"):
@@ -415,7 +446,9 @@ with tab_kpis:
             st.rerun()
     if not sp:
         m1.warning("No specialty selected, so there are no dots. Pick at least one specialty on the right.")
-    m1.caption(f"Month {mo}: {len(shown)} of {len(shown_all)} providers shown. Click a dot to see that provider. "
+    if map_note:
+        m1.info(map_note)
+    m1.caption(f"Month {mo}: {len(shown)} of {len(shown_all)} providers shown. Bigger dots = more new patients booked so far. Click a dot to see that provider, or press Play the year on the map. "
                "Dots sit in their 1-mile grid cell, as in the model, not at the office address. Provider names are made up.")
     with m2:
         options = ["(none)"] + list(shown.sort_index().index)
