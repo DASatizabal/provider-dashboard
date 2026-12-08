@@ -70,7 +70,7 @@ def relabel(df: pd.DataFrame) -> pd.DataFrame:
 
 
 kpi = relabel(load(str(OUT / "kpi_monthly.csv"))).drop_duplicates(["run_id", "month"])   # one run was exported twice
-reqlog = relabel(load(str(OUT / "requests_log.csv")))
+reqlog = relabel(load(str(OUT / "requests_log.csv"))).drop_duplicates(["run_id", "request_id"])
 rl = relabel(load(str(OUT / "rl_training_log.csv")))
 mc = relabel(load(str(EXP / "monte_carlo.csv")))
 cmp_runs = relabel(load(str(EXP / "compare_runs.csv")))
@@ -307,9 +307,10 @@ with tab_kpis:
         fx = px.bar(esc, x="month", y="escalations", color="specialty", barmode="stack",
                     title=f"Escalated requests by specialty ({policy})",
                     color_discrete_sequence=["#257de0", "#f47230", "#00b894", "#8d5fd3", "#c84f6e", "#0f8fb5", "#7a7a28"])
-        fx.update_traces(marker_line_color="#ffffff", marker_line_width=2)
+        fx.update_traces(marker_line_color="#ffffff", marker_line_width=2,
+                         hovertemplate="<b>%{fullData.name}</b><br>Month %{x}: %{y} escalated<extra></extra>")
         fx.update_xaxes(dtick=1, title="Month")
-        st.plotly_chart(style(fx, y_title="Requests"), width="stretch")
+        st.plotly_chart(style(fx, y_title="Requests", hover="closest"), width="stretch")
 
     # ----- network map: street map, click a provider, play the months
     st.markdown("#### Network map (green 2+ seats left, yellow 1, red panel full, purple recruited, gray left the network)")
